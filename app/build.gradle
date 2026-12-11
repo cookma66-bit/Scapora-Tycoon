@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.cookdesigns.scaporatycoon'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.cookdesigns.scaporatycoon.release'
+        minSdk 23
+        targetSdk 35
+        versionCode 4
+        versionName '0.4.0'
+    }
+    signingConfigs {
+        if (System.getenv('SCAPORA_KEYSTORE')) {
+            release {
+                storeFile file(System.getenv('SCAPORA_KEYSTORE'))
+                storePassword System.getenv('SCAPORA_STORE_PASSWORD')
+                keyAlias System.getenv('SCAPORA_KEY_ALIAS')
+                keyPassword System.getenv('SCAPORA_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.test' }
+        release {
+            if (System.getenv('SCAPORA_KEYSTORE')) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+}
