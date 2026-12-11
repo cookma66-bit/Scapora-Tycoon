@@ -1,0 +1,79 @@
+name: Build and publish Scapora Tycoon APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: scapora-android
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build signed release or separate test APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SCAPORA_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          SCAPORA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SCAPORA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          version=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          test -n "$version"
+          if [[ -n "$KEYSTORE_B64" ]]; then
+            test -n "$SCAPORA_STORE_PASSWORD"
+            test -n "$SCAPORA_KEY_ALIAS"
+            test -n "$SCAPORA_KEY_PASSWORD"
+            umask 077
+            export SCAPORA_KEYSTORE="$RUNNER_TEMP/scapora.jks"
+            trap 'rm -f "$SCAPORA_KEYSTORE"' EXIT
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$SCAPORA_KEYSTORE"
+            gradle :app:assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk dist/Scapora-Tycoon.apk
+            echo "RELEASE_TAG=v$version-$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+            echo "RELEASE_KIND=release" >> "$GITHUB_ENV"
+          else
+            if [[ -n "$SCAPORA_STORE_PASSWORD$SCAPORA_KEY_ALIAS$SCAPORA_KEY_PASSWORD" ]]; then
+              echo "Signing secrets incomplete"; exit 1
+            fi
+            gradle :app:assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk dist/Scapora-Tycoon-Test.apk
+            echo "RELEASE_TAG=v$version-test-$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+            echo "RELEASE_KIND=test" >> "$GITHUB_ENV"
+          fi
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scapora-tycoon-apk
+          path: dist/*.apk
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          notes="Signierte Android-Version. Offline spielbar."
+          if [[ "$RELEASE_KIND" == test ]]; then
+            args+=(--prerelease)
+            notes="Test-APK mit eigenem Paketnamen und temporärer Debug-Signatur. Updates können eine Neuinstallation erfordern. Spielstand vorher sichern."
+          fi
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/*.apk --clobber
+          else
+            gh release create "$RELEASE_TAG" dist/*.apk --target "$GITHUB_SHA" --title "Scapora Tycoon $RELEASE_TAG" --notes "$notes" "${args[@]}"
+          fi
