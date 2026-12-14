@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedAt": "2026-12-14",
+  "language": "de",
+  "species": [
+    {
+      "id": "sc-0001",
+      "name": "Guppy",
+      "scientificName": "Poecilia reticulata",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Gold"
+        },
+        {
+          "id": "m-002",
+          "name": "Rot"
+        },
+        {
+          "id": "m-003",
+          "name": "Blau"
+        },
+        {
+          "id": "m-004",
+          "name": "Wild"
+        },
+        {
+          "id": "m-005",
+          "name": "Cobra"
+        },
+        {
+          "id": "m-006",
+          "name": "Tuxedo"
+        }
+      ],
+      "description": "Ein lebendgebärender Zahnkarpfen mit zahlreichen Zuchtformen. Pflanzen bieten Jungtieren Deckung.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          7,
+          8
+        ],
+        "ghD": [
+          8,
+          18
+        ],
+        "khD": [
+          5,
+          15
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 5,
+        "diet": "Allesfresser; Futter mit pflanzlichem Anteil und geeignete Kleinstlebewesen.",
+        "breeding": "Lebendgebärend.",
+        "social": "Soziale Haltung; OATA empfiehlt mindestens drei Tiere und bei gemischten Gruppen einen Weibchenüberschuss.",
+        "scope": "OATA-Gruppenempfehlungen für Guppys und Mollys, keine individuell geprüften Mindestmaße."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "sources": [
+          {
+            "title": "OATA – Haltung von Guppys und Mollys",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+            "checkedAt": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sc-0002",
+      "name": "Neocaridina",
+      "scientificName": "Neocaridina davidi",
+      "category": "shrimp",
+      "aliases": [
+        "Neocaridina davidi"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Red Sakura"
+        },
+        {
+          "id": "m-002",
+          "name": "Blue Dream"
+        },
+        {
+          "id": "m-003",
+          "name": "Wild"
+        },
+        {
+          "id": "m-004",
+          "name": "Rili"
+        },
+        {
+          "id": "m-005",
+          "name": "Yellow Fire"
+        },
+        {
+          "id": "m-006",
+          "name": "Orange Sakura"
+        },
+        {
+          "id": "m-007",
+          "name": "Blue Jelly"
+        },
+        {
+          "id": "m-008",
+          "name": "Carbon Rili"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0003",
+      "name": "Turmdeckelschnecke",
+      "scientificName": "Melanoides tuberculata",
+      "category": "snail",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Braun"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0004",
+      "name": "Platy",
+      "scientificName": "Xiphophorus maculatus",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Sunset"
+        },
+        {
+          "id": "m-002",
+          "name": "Wagtail"
+        },
+        {
+          "id": "m-003",
+          "name": "Mickey Mouse"
+        },
+        {
+          "id": "m-004",
+          "name": "Coral"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0005",
+      "name": "Zwergpanzerwels",
+      "scientificName": "Gastrodermus pygmaeus (Corydoras pygmaeus)",
+      "category": "fish",
+      "aliases": [
+        "Corydoras pygmaeus"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Silber"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0006",
+      "name": "Endler-Guppy",
+      "scientificName": "Poecilia wingei",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Tiger"
+        },
+        {
+          "id": "m-002",
+          "name": "Japan Blue"
+        },
+        {
+          "id": "m-003",
+          "name": "Orange"
+        }
+      ],
+      "description": "Ein kleiner lebendgebärender Zahnkarpfen. Sehr kleine Futterpartikel können für diese Art geeignet sein.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          7,
+          8
+        ],
+        "ghD": [
+          8,
+          18
+        ],
+        "khD": [
+          5,
+          15
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 2.5,
+        "diet": "Allesfresser; Futter mit pflanzlichem Anteil und geeignete Kleinstlebewesen.",
+        "breeding": "Lebendgebärend.",
+        "social": "Soziale Haltung; OATA empfiehlt mindestens drei Tiere und bei gemischten Gruppen einen Weibchenüberschuss.",
+        "scope": "OATA-Gruppenempfehlungen für Guppys und Mollys, keine individuell geprüften Mindestmaße."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "sources": [
+          {
+            "title": "OATA – Haltung von Guppys und Mollys",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+            "checkedAt": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sc-0007",
+      "name": "Neonsalmler",
+      "scientificName": "Paracheirodon innesi",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Neon"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0008",
+      "name": "Zebrabärbling",
+      "scientificName": "Danio rerio",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Zebra"
+        },
+        {
+          "id": "m-002",
+          "name": "Goldzebra"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0009",
+      "name": "Kampffisch",
+      "scientificName": "Betta splendens",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Rubin"
+        },
+        {
+          "id": "m-002",
+          "name": "Royal Blue"
+        },
+        {
+          "id": "m-003",
+          "name": "Koi"
+        }
+      ],
+      "description": "Der Siamesische Kampffisch besitzt ein Labyrinthorgan zur Luftatmung. Männchen dürfen nicht zusammen gehalten werden.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": [
+          4,
+          12
+        ],
+        "khD": [
+          3,
+          10
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 7,
+        "diet": "Artgerechtes Bettafutter; Futtermenge an Bedarf anpassen.",
+        "breeding": null,
+        "social": "Männchen nicht zusammen halten.",
+        "scope": "Orientierungswerte der OATA für nachgezüchtete Bettas, keine vollständige artspezifische Haltungsprüfung."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "sources": [
+          {
+            "title": "OATA – Haltung von Bettas",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/",
+            "checkedAt": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sc-0010",
+      "name": "Antennenwels",
+      "scientificName": "Ancistrus sp.",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Braun"
+        },
+        {
+          "id": "m-002",
+          "name": "Albino"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0011",
+      "name": "Ohrgitterharnischwels",
+      "scientificName": "Otocinclus sp.",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Oto"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0012",
+      "name": "Dornauge",
+      "scientificName": "Pangio semicincta",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Gebändert"
+        },
+        {
+          "id": "m-002",
+          "name": "Dunkelbraun"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0013",
+      "name": "Bienengarnele",
+      "scientificName": "Caridina logemanni",
+      "category": "shrimp",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Crystal Red"
+        },
+        {
+          "id": "m-002",
+          "name": "Crystal Black"
+        },
+        {
+          "id": "m-003",
+          "name": "Taiwan Bee"
+        },
+        {
+          "id": "m-004",
+          "name": "Snow White"
+        },
+        {
+          "id": "m-005",
+          "name": "Blue Bolt"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0014",
+      "name": "Amanogarnele",
+      "scientificName": "Caridina multidentata",
+      "category": "shrimp",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Transparent"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0015",
+      "name": "Rennschnecke",
+      "scientificName": "Vittina sp.",
+      "category": "snail",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Zebrahaus"
+        },
+        {
+          "id": "m-002",
+          "name": "Tigerschnecke"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0016",
+      "name": "Tylomelania",
+      "scientificName": "Tylomelania sp.",
+      "category": "snail",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Orangefuß"
+        },
+        {
+          "id": "m-002",
+          "name": "Gelbfuß"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0017",
+      "name": "Oranger Zwergflusskrebs",
+      "scientificName": "Cambarellus patzcuarensis",
+      "category": "cray",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "CPO Orange"
+        },
+        {
+          "id": "m-002",
+          "name": "Natur"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0018",
+      "name": "Molly",
+      "scientificName": "Poecilia sphenops",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Black Molly"
+        },
+        {
+          "id": "m-002",
+          "name": "Dalmatiner"
+        },
+        {
+          "id": "m-003",
+          "name": "Goldmolly"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0019",
+      "name": "Schwertträger",
+      "scientificName": "Xiphophorus hellerii",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Roter Schwertträger"
+        },
+        {
+          "id": "m-002",
+          "name": "Grüner Schwertträger"
+        },
+        {
+          "id": "m-003",
+          "name": "Koi-Schwertträger"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0020",
+      "name": "Panda-Panzerwels",
+      "scientificName": "Hoplisoma panda",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Panda"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0021",
+      "name": "Metallpanzerwels",
+      "scientificName": "Osteogaster aenea",
+      "category": "fish",
+      "aliases": [
+        "Bronze-Panzerwels"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Bronze"
+        },
+        {
+          "id": "m-002",
+          "name": "Albino-Metall"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0022",
+      "name": "Honiggurami",
+      "scientificName": "Trichogaster chuna",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Honig"
+        },
+        {
+          "id": "m-002",
+          "name": "Natur-Honig"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0023",
+      "name": "Siamesische Rüsselbarbe",
+      "scientificName": "Crossocheilus oblongus",
+      "category": "fish",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Rüsselbarbe"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0024",
+      "name": "Posthornschnecke",
+      "scientificName": "Planorbella duryi",
+      "category": "snail",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Rot-Posthorn"
+        },
+        {
+          "id": "m-002",
+          "name": "Blau-Posthorn"
+        },
+        {
+          "id": "m-003",
+          "name": "Rosa-Posthorn"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    },
+    {
+      "id": "sc-0025",
+      "name": "Geweihschnecke",
+      "scientificName": "Clithon sp.",
+      "category": "snail",
+      "aliases": [],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Gelb-Schwarz"
+        },
+        {
+          "id": "m-002",
+          "name": "Dunkel-Geweih"
+        }
+      ],
+      "description": null,
+      "care": null,
+      "images": [],
+      "review": {
+        "status": "draft",
+        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
+        "sources": []
+      }
+    }
+  ]
+}
