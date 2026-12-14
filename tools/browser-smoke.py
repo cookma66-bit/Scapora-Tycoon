@@ -21,6 +21,17 @@ try {
  draw(10000);check(lastFrame08===10000,'classic frame');
  t.fedDay=-1;t.hunger=80;care('feed');check(s.cash===initial-.5,'feeding cost');
  feedAge13(t,20);check(feedingMotion13(animal('guppy','Gold','m'),t,24,100,200).y<55,'surface motion');
+ const fedCash=s.cash, fedHunger=t.hunger, oldEffect=feedEffect10;
+ document.querySelector("button[onclick=\"care('feed')\"]").click();
+ check(feedEffect10!==oldEffect&&s.cash===fedCash&&t.hunger===fedHunger,'visual replay without second charge');
+ feedAge13(t,30);check(feedingMotion13(t.animals[0],t,32,100,200).y<55,'replay rise');
+ const previousDay=s.day;
+ document.querySelector("button[onclick=\"advanceTurn()\"]").click();
+ check(s.day===previousDay+3,'actual advance button');
+ check(document.getElementById('night15').classList.contains('active'),'night overlay');
+ const autoCash=s.cash;
+ document.querySelector("button[onclick=\"care('feed')\"]").click();
+ check(s.cash===autoCash && feedEffect10.start===null,'feeding replay after automatic care');
  tab('shop');check(document.querySelectorAll('#shoplist canvas').length>0,'shop');
  tab('room');check(document.querySelectorAll('#roomGrid canvas').length>0,'room');
  tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
