@@ -20,3 +20,6 @@ Lokalen Editor öffnen, Katalog importieren, Entwurf bearbeiten, JSON exportiere
 
 ## Integration
 Tycoon: ausschließlich geprüfte Lexikonfelder per ID anzeigen; Simulation, Kaufregeln und Spielstand bleiben unabhängig. Studio: erst Datenstruktur des vorhandenen Quellcodes abgleichen; nur freigegebene, passende Daten für Besatzberatung verwenden. Beide Apps brauchen keine Atlas-Installation.
+
+## Atlas 0.2.0
+Mobile Fotokarten, Detailfotos, Variantenraster, begrenzte Ergebnisanzahl pro Seite und zusätzliche optionale quellengestützte Felder. Noch keine neuen Fotos oder Haltungswerte. Siehe [Admin-Architektur](ADMIN-ARCHITECTURE.md). Die öffentliche Katalogrevision bleibt unverändert.
