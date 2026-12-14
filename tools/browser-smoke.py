@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Run the actual game in Chromium, not a mocked Canvas."""
+import pathlib, subprocess, tempfile, os, shutil, re, sys
+source = pathlib.Path("app/src/main/assets/index.html").read_text()
+assert 'Sicherer Start' in source
+chrome = next((p for p in (shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser")) if p), None)
+if not chrome:
+    raise RuntimeError("Chromium not installed")
+test = r"""
+<script>
+(async()=>{
+try {
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ check(s.renderStyle11==='classic' && s.graphics10==='eco','safe defaults');
+ check(!document.getElementById('shoplist').innerHTML,'lazy shop');
+ check(!document.getElementById('selllist').innerHTML,'lazy market');
+ check(!document.getElementById('roomGrid').innerHTML,'lazy room');
+ const initial=s.cash, t=T(), errors=window.__smokeErrors;
+ // Use real DOM and canvas. Keep the tests synchronous to avoid artificial background timers.
+ visible14=true;
+ draw(10000);check(lastFrame08===10000,'classic frame');
+ t.fedDay=-1;t.hunger=80;care('feed');check(s.cash===initial-.5,'feeding cost');
+ feedAge13(t,20);check(feedingMotion13(animal('guppy','Gold','m'),t,24,100,200).y<55,'surface motion');
+ tab('shop');check(document.querySelectorAll('#shoplist canvas').length>0,'shop');
+ tab('room');check(document.querySelectorAll('#roomGrid canvas').length>0,'room');
+ tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
+ tab('profile');check(document.getElementById('dex').innerHTML.length>0,'profile');
+ tab('aquarium');
+ t.animals=Array.from({length:250},()=>animal('guppy','Gold','m'));render();
+ check(document.getElementById('individualPager14').textContent.includes('9'),'individual pagination');
+ check(document.getElementById('individuals').querySelectorAll('button').length<=60,'bounded DOM');
+ check(visibleAnimals14(t,24).length===24,'bounded animals');
+ setRenderStyle11('ultra');visible14=true;draw(11000);
+ check(ultraFrame12>0,'actual detailed frame');
+ check(canvas.width===720,'eco resolution');
+ setRenderStyle11('classic');visible14=true;draw(12000);
+ check(s.renderStyle11==='classic','fallback');
+ check(errors.length===0,errors.join('; '));
+ document.body.dataset.smoke='PASS';
+} catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
+})();
+</script>
+"""
+# Create isolated temporary browser profile and a disposable copy of the game.
+source = source.replace("<script>", "<script>window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(e.message));</script><script>",1)
+source = source.replace("</body>",test+"</body>",1)
+with tempfile.TemporaryDirectory() as tmp:
+    path=pathlib.Path(tmp)/"test.html"
+    path.write_text(source)
+    result=subprocess.run([chrome,"--headless","--disable-gpu","--no-sandbox","--disable-dev-shm-usage","--no-first-run","--user-data-dir="+tmp+"/profile","--window-size=412,915","--virtual-time-budget=3000","--dump-dom",path.as_uri()],capture_output=True,text=True,timeout=60)
+    match=re.search(r'<body[^>]*data-smoke="([^"]+)"[^>]*>',result.stdout)
+    print("Chrome return:",result.returncode)
+    if not match or match.group(1)!="PASS":
+        print(match.group(0) if match else result.stdout[-3000:])
+        print(result.stderr[-2000:])
+        raise SystemExit(1)
+    print("PASS: real Chromium canvas, safe startup, navigation, feeding, 250-animal pagination, detailed rendering and fallback.")
