@@ -1,7 +1,8 @@
 /* Scapora Species v1: shared read-only catalog client, no game rules. */
 (function(root){
 "use strict";
-const categories=["fish","shrimp","snail","cray","plant"];
+const categories=["fish","shrimp","snail","cray","plant"]; // crab requires coordinated consumer upgrade
+const factKeys=["origin","habitat","lifespan","tankDimensions","groupSize","compatibility","sexDifferences","difficulty","zone","specialNotes"];
 function validate(d){
  if(!d||d.schemaVersion!==1||!Number.isSafeInteger(d.revision)||d.revision<1||!Array.isArray(d.species)||d.species.length>10000)throw Error("Ungültige Katalogversion");
  const ids=new Set();
@@ -12,6 +13,8 @@ function validate(d){
   ids.add(x.id);
   for(const s of x.review.sources)if(!s||!str(s.title,200)||!/^https:\/\//.test(s.url)||!str(s.checkedAt,20))throw Error("Ungültige Quelle");
   for(const im of x.images)if(!im||!/^https:\/\//.test(im.url)||!str(im.credit)||!str(im.license)||!/^https:\/\//.test(im.licenseUrl))throw Error("Bildlizenz fehlt");
+  for(const im of x.images){if(im.morphId!=null&&!x.morphs.some(m=>m.id===im.morphId))throw Error("Unbekannte Farbform beim Bild");}
+  if(x.facts!=null){if(typeof x.facts!=="object"||Array.isArray(x.facts))throw Error("Ungültige Zusatzinformationen");for(const [k,f] of Object.entries(x.facts)){if(!factKeys.includes(k))throw Error("Unbekanntes Zusatzfeld");if(f===null)continue;if(x.review.status==="draft"||!f||!str(f.value,5000)||!Array.isArray(f.sourceUrls)||!f.sourceUrls.length||!f.sourceUrls.every(u=>x.review.sources.some(s=>s.url===u)))throw Error("Zusatzfeld ohne geprüfte Quelle: "+k);}}
   if(x.description!==null&&!str(x.description,5000))throw Error("Beschreibung ungültig");
   if(x.review.status==="draft"&&x.care!==null)throw Error("Ungeprüfte Haltungswerte dürfen nicht publiziert werden");
   if(x.review.status!=="draft"&&(!x.review.sources.length||!x.care))throw Error("Quellen fehlen");
