@@ -1,5 +1,5 @@
-const CACHE="scapora-atlas-shell-v2";
-const shell=["./","./index.html","./icon.svg","./manifest.webmanifest","../shared/species-client.js","../species/v1/catalog.json"].map(p=>new URL(p,self.location.href).href);
+const CACHE="scapora-atlas-shell-v3";
+const shell=["./","./index.html","../icon.svg","../manifest.webmanifest","../shared/species-client.js","../species/v1/catalog.json"].map(p=>new URL(p,self.location.href).href);
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("scapora-atlas-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!shell.includes(e.request.url)&&!(e.request.mode==="navigate"&&e.request.url.startsWith(self.registration.scope)))return;e.respondWith((async()=>{let c=await caches.open(CACHE);try{let r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{let cached=await c.match(e.request);return cached||(e.request.mode==="navigate"?await c.match(shell[0]):null)||new Response("Offline",{status:503})}})())});

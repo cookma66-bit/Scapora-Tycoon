@@ -1,0 +1,5 @@
+const CACHE="scapora-home-shell-v1";
+const shell=["./","./index.html","./icon.svg","./manifest.webmanifest","./shared/species-client.js","./species/v1/catalog.json"].map(p=>new URL(p,self.location.href).href);
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("scapora-home-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!shell.includes(e.request.url))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||(e.request.mode==="navigate"?await c.match(shell[0]):null)||new Response("Offline",{status:503})}})())});
