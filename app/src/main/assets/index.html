@@ -645,7 +645,7 @@ function buildScene11(t){let key=sceneKey11(t),old=sceneCache11.get(t);if(old?.k
  c.fillStyle=grad11(c,0,0,0,H,[[0,palette[0]],[.44,palette[1]],[1,palette[2]]]);c.fillRect(0,0,W,H);
  c.fillStyle=radial11(c,W*.44,-20,W*.72,[[0,'#d9f3c23d'],[.62,'#87c6aa14'],[1,'#00000000']]);c.fillRect(0,0,W,H);
  // Out-of-focus background foliage.
- c.save();if(!eco)c.filter='blur(3px)';for(let j=0;j<14;j++){let x=rand()*W,ht=45+rand()*115;plant11(c,j%2?'vallis':'java',x,342,ht,rand,.24);}c.restore();tech11(c,t);
+ c.save();if(!eco)c.filter='blur(3px)';for(let j=0;j<Math.min(14,t.plants*3);j++){let x=plantX10(t,j),ht=45+rand()*115;plant11(c,t.plantKinds[Math.floor(j/3)]||'java',x,342,ht,rand,.24);}c.restore();tech11(c,t);
  let gp={sand:['#d4c19a','#988564','#5b4e39'],gravel:['#afa18b','#766f5f','#3e4035'],soil:['#7c6752','#4c3b30','#27221c']}[t.decor.substrate];
  let edge=x=>330+Math.sin(x*.013)*10+Math.sin(x*.043)*4;
  c.beginPath();c.moveTo(0,edge(0));for(let x=0;x<=W;x+=8)c.lineTo(x,edge(x));c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fillStyle=grad11(c,0,320,0,H,[[0,gp[0]],[.45,gp[1]],[1,gp[2]]]);c.fill();c.save();c.clip();for(let i=0;i<(eco?1000:3300);i++){let x=rand()*W,y=edge(x)+rand()*(H-edge(x)),p=(y-320)/85,r=(t.decor.substrate==='sand'?.35:t.decor.substrate==='soil'?1:1.2)+rand()*(t.decor.substrate==='sand'?1.5:4)*p;ell11(c,x,y,r,r*(.42+rand()*.4),gp[i%3]);if(i%5===0)ell11(c,x-.4,y-.5,r*.45,r*.22,'#f3dfb03e');}c.restore();
@@ -660,7 +660,7 @@ function position11(a,time,t){let sp=species[a.type],r=seed(a.id),phase=r*62,f=s
  if(sp.group&&!low){let a0=time*.47+seed(a.type)*6;x=360+Math.sin(a0)*198+(r-.5)*150;y=130+Math.sin(time*.57+seed(a.type)*6)*43+(r-.5)*85;dir=Math.cos(a0)>=0?1:-1;}
  if(feedEffect10?.tank===t&&feedEffect10.until>time&&!low){let k=Math.min(.7,(feedEffect10.until-time)/4);x=x*(1-k)+(360+(r-.5)*140)*k;y=y*(1-k)+62*k;}
  let scale=({guppy:.91,endler:.7,platy:1.05,neon:.68,zebra:.86,betta:1.25,ancistrus:1.35,oto:.7,cory:.92,kuhli:1.08,shrimp:.6,amano:.85,cray:1.05,snail:.58,nerite:.76,rabbit:1})[f]||1;
- let young=mature(a)?1:clamp(.27+a.age/sp.mature*.62,.27,.87);return {a,x,y,dir,depth,scale:scale*young*depth,low,frame:Math.floor(time*(low?7:12)+phase)%6};
+ let young=mature(a)?1:clamp(.27+a.age/sp.mature*.62,.27,.87);return {a,x,y,dir,depth,scale:scale*young*depth*clamp(Math.pow(54/t.liters,.23),.53,1.12),low,frame:Math.floor(time*(low?7:12)+phase)%6};
 }
 function drawAnimalSprite11(c,p){let {a,x,y,dir,scale,low,depth,frame}=p,cv=sprite11(a,frame);c.save();c.translate(x,y);if(low){ell11(c,0,9,19*scale,3.5*scale,'#0b171b50');}c.scale(dir*scale,scale);c.globalAlpha=.82+Math.min(1,depth)*.18;c.drawImage(cv,-76,-47,152,94);c.restore();if(a.ill)ell11(c,x,y-18*scale,2.6,2.6,'#ff9b80');}
 function water11(c,time,t){let eco=s.graphics10==='eco';c.save();c.globalCompositeOperation='screen';
