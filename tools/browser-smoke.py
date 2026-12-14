@@ -16,6 +16,11 @@ try {
  check(!document.getElementById('selllist').innerHTML,'lazy market');
  check(!document.getElementById('roomGrid').innerHTML,'lazy room');
  const initial=s.cash, t=T(), errors=window.__smokeErrors;
+ check(!document.getElementById('individuals').innerHTML&& !document.getElementById('lab').innerHTML,'lazy aquarium details');
+ check(!document.getElementById('aqTab134_care').hidden,'care default');
+ toggleAq134('water');check(document.getElementById('lab').textContent.includes('Nitrit'),'water detail');
+ toggleAq134('water');switchAq134('design');toggleAq134('graphics');check(document.getElementById('graphicsQuality134').querySelector('select'),'graphics settings');
+ switchAq134('care');
  // Use real DOM and canvas. Keep the tests synchronous to avoid artificial background timers.
  visible14=true;
  draw(10000);check(lastFrame08===10000,'classic frame');
@@ -54,6 +59,7 @@ try {
  tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
  tab('profile');check(document.getElementById('dex').innerHTML.length>0,'profile');
  tab('aquarium');
+ switchAq134('stock');toggleAq134('individuals');
  t.animals=Array.from({length:250},()=>animal('guppy','Gold','m'));render();
  check(document.getElementById('individualPager14').textContent.includes('9'),'individual pagination');
  check(document.getElementById('individuals').querySelectorAll('button').length<=60,'bounded DOM');
