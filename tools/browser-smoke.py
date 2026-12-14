@@ -45,6 +45,12 @@ try {
  check(document.querySelectorAll('#shoplist .shopVariant132').length===1&&shopOpen132==='endler','search morph');
  document.getElementById('speciesSearch').value='';renderShop08();
  tab('room');check(document.querySelectorAll('#roomGrid canvas').length>0,'room');
+ roomViewChange133('animals');
+ check(!document.getElementById('roomAnimals133').hidden&&document.getElementById('roomTanks133').hidden,'inventory tab');
+ document.querySelector('#inventoryGroup133_guppy button').click();
+ check(document.querySelectorAll('#inventoryList133 .inventoryAnimal133').length>0,'inventory group');
+ check(document.getElementById('inventoryList133').textContent.includes('Grade'),'inventory grades');
+ roomViewChange133('tanks');
  tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
  tab('profile');check(document.getElementById('dex').innerHTML.length>0,'profile');
  tab('aquarium');
