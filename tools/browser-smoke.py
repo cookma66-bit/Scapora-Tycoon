@@ -25,6 +25,9 @@ try {
  document.querySelector("button[onclick=\"care('feed')\"]").click();
  check(feedEffect10!==oldEffect&&s.cash===fedCash&&t.hunger===fedHunger,'visual replay without second charge');
  feedAge13(t,30);check(feedingMotion13(t.animals[0],t,32,100,200).y<55,'replay rise');
+ check(feedingMotion13(t.animals[0],t,38.3,100,200).y>85,'gradual return after flakes');
+ check(feedingMotion13(t.animals[0],t,40,100,200)===null,'normal swimming restored');
+ check(!document.getElementById('feedingHud13'),'no feeding overlay');
  const previousDay=s.day;
  document.querySelector("button[onclick=\"advanceTurn()\"]").click();
  check(s.day===previousDay+3,'actual advance button');
