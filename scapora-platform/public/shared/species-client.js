@@ -1,0 +1,30 @@
+/* Scapora Species v1: shared read-only catalog client, no game rules. */
+(function(root){
+"use strict";
+const categories=["fish","shrimp","snail","cray","plant"];
+function validate(d){
+ if(!d||d.schemaVersion!==1||!Number.isSafeInteger(d.revision)||d.revision<1||!Array.isArray(d.species)||d.species.length>10000)throw Error("Ungültige Katalogversion");
+ const ids=new Set();
+ const str=(s,max=500)=>typeof s==="string"&&s.trim().length>0&&s.length<=max;
+ const range=(v,lo,hi)=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isFinite(n)&&n>=lo&&n<=hi)&&v[0]<=v[1];
+ for(const x of d.species){
+  if(!x||!/^sc-[0-9]{4,8}$/.test(x.id)||ids.has(x.id)||!str(x.name,100)||!str(x.scientificName,200)||!categories.includes(x.category)||!Array.isArray(x.aliases)||!x.aliases.every(a=>str(a,200))||!Array.isArray(x.morphs)||!x.morphs.every(m=>m&&/^m-[0-9]{3,8}$/.test(m.id)&&str(m.name,100))||new Set(x.morphs.map(m=>m.id)).size!==x.morphs.length||!Array.isArray(x.images)||!x.review||!["draft","partial","verified"].includes(x.review.status)||!Array.isArray(x.review.sources))throw Error("Ungültiger Art-Datensatz");
+  ids.add(x.id);
+  for(const s of x.review.sources)if(!s||!str(s.title,200)||!/^https:\/\//.test(s.url)||!str(s.checkedAt,20))throw Error("Ungültige Quelle");
+  for(const im of x.images)if(!im||!/^https:\/\//.test(im.url)||!str(im.credit)||!str(im.license)||!/^https:\/\//.test(im.licenseUrl))throw Error("Bildlizenz fehlt");
+  if(x.description!==null&&!str(x.description,5000))throw Error("Beschreibung ungültig");
+  if(x.review.status==="draft"&&x.care!==null)throw Error("Ungeprüfte Haltungswerte dürfen nicht publiziert werden");
+  if(x.review.status!=="draft"&&(!x.review.sources.length||!x.care))throw Error("Quellen fehlen");
+  if(x.care){const c=x.care;for(const [k,lo,hi] of [["temperatureC",0,45],["ph",0,14],["ghD",0,80],["khD",0,80]])if(c[k]!=null&&!range(c[k],lo,hi))throw Error("Ungültiger Wertebereich: "+k);for(const k of ["minTankLiters","adultSizeCm"])if(c[k]!=null&&(!Number.isFinite(c[k])||c[k]<=0))throw Error("Ungültige Größe");}
+ }
+ return d;
+}
+function readCached(storage,key="scapora.species.v1"){try{return validate(JSON.parse(storage.getItem(key)))}catch{return null}}
+async function refresh(url,{storage=null,key="scapora.species.v1",current=null,signal}={}){
+ let cached=current|| (storage?readCached(storage,key):null);
+ try{const response=await fetch(url,{cache:"no-cache",signal});if(!response.ok)throw Error("HTTP "+response.status);const d=validate(await response.json());if(cached&&d.revision<cached.revision)return {data:cached,status:"cached",error:"Ältere Serverversion ignoriert"};if(storage)try{storage.setItem(key,JSON.stringify(d))}catch{}return {data:d,status:"online"};}
+ catch(e){if(cached)return {data:cached,status:"cached",error:String(e.message||e)};throw e}
+}
+function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){const q=query.trim().toLocaleLowerCase("de");return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&(!q||[x.name,x.scientificName,...x.aliases,...x.morphs.map(m=>m.name)].join(" ").toLocaleLowerCase("de").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
+root.ScaporaSpecies={validate,readCached,refresh,select};
+})(typeof globalThis!=="undefined"?globalThis:this);
