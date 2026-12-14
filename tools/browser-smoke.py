@@ -35,7 +35,15 @@ try {
  const autoCash=s.cash;
  document.querySelector("button[onclick=\"care('feed')\"]").click();
  check(s.cash===autoCash && feedEffect10.start===null,'feeding replay after automatic care');
- tab('shop');check(document.querySelectorAll('#shoplist canvas').length>0,'shop');
+ tab('shop');check(document.querySelectorAll('#shoplist canvas').length===25,'grouped shop');
+ check(document.querySelectorAll('#shoplist .shopVariant132').length===0,'collapsed by default');
+ document.querySelector('#shopGroup132_endler button').click();
+ check(document.querySelectorAll('#shoplist .shopVariant132').length===3,'expand endler');
+ document.querySelector('#shopGroup132_guppy button').click();
+ check(document.querySelectorAll('#shoplist .shopVariants132').length===1,'single open group');
+ document.getElementById('speciesSearch').value='Japan Blue';renderShop08();
+ check(document.querySelectorAll('#shoplist .shopVariant132').length===1&&shopOpen132==='endler','search morph');
+ document.getElementById('speciesSearch').value='';renderShop08();
  tab('room');check(document.querySelectorAll('#roomGrid canvas').length>0,'room');
  tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
  tab('profile');check(document.getElementById('dex').innerHTML.length>0,'profile');
