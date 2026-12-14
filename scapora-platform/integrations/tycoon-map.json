@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "game": "Scapora Tycoon",
+  "species": {
+    "guppy": "sc-0001",
+    "shrimp": "sc-0002",
+    "snail": "sc-0003",
+    "platy": "sc-0004",
+    "cory": "sc-0005",
+    "endler": "sc-0006",
+    "neon": "sc-0007",
+    "zebra": "sc-0008",
+    "betta": "sc-0009",
+    "ancistrus": "sc-0010",
+    "oto": "sc-0011",
+    "kuhli": "sc-0012",
+    "caridina": "sc-0013",
+    "amano": "sc-0014",
+    "nerite": "sc-0015",
+    "rabbit": "sc-0016",
+    "cray": "sc-0017",
+    "molly": "sc-0018",
+    "sword": "sc-0019",
+    "panda": "sc-0020",
+    "bronze": "sc-0021",
+    "honey": "sc-0022",
+    "sae": "sc-0023",
+    "ramshorn": "sc-0024",
+    "hornsnail": "sc-0025"
+  }
+}
