@@ -85,6 +85,14 @@ try {
  check(observeMode10 && !document.getElementById('observeInfo135').hidden,'observation open');
  draw(13000);check(observeFrames135>0 && canvas.width===1080,'observation real canvas');
  check(observeScene135.tank===T(),'current aquarium');
+ observeZoom135();observeCam135.z=2;
+ const rect145=canvas.getBoundingClientRect(),evt145=(x,y)=>({clientX:x,clientY:y,pointerId:1,button:0,isPrimary:true,preventDefault(){}});
+ observePointerDown145(evt145(rect145.left+rect145.width*.5,rect145.top+rect145.height*.5));
+ observePointerMove145(evt145(rect145.left+rect145.width*.25,rect145.top+rect145.height*.25));
+ observePointerUp145(evt145(rect145.left+rect145.width*.25,rect145.top+rect145.height*.25));
+ check(observePan145.x>360&&observePan145.y>202.5&&!observeDrag145,'observation pan');
+ drawObservation135(13100);check(observeCam135.x>360&&observeCam135.y>202.5,'camera retains pan');
+ observeZoom135();
  check(!!observeScene135.layers.caustic,'cached water light texture');
  const detailLayer144=observeScene135.layers.caustic;
  check(JSON.stringify(s)===savedObservation,'observation read only');
