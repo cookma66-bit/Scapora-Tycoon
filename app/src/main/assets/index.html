@@ -1127,18 +1127,19 @@ function renderGenes136(t){
 }
 
 function snailShopLabel137(type){return type==='ramshorn'?'Zwitter':type==='snail'?'Geschlecht zufällig · meist weiblich':'Geschlecht zufällig';}
-function sexLabel137(a){return a.type==='ramshorn'?'Zwitter':hiddenSex138(a.type)?'Geschlecht unbekannt':(a.sex==='m'?'♂':'♀');}
+function sexLabel137(a){return a.type==='ramshorn'?'Zwitter':hiddenSex138(a.type)||!mature(a)?'Geschlecht unbekannt':(a.sex==='m'?'♂':'♀');}
 function sexGroup137(g){return g[0].type==='ramshorn'?'Zwitter':hiddenSex138(g[0].type)?'Geschlecht unbekannt':g.filter(a=>a.sex==='m').length+' ♂ / '+g.filter(a=>a.sex==='w').length+' ♀';}
 
 /* Biological categories; numerical time, chance and brood limits are gameplay approximations. */
-const storageRules138={guppy:[180,5],endler:[150,4],platy:[150,4],molly:[180,4],sword:[180,4],ramshorn:[90,4],nerite:[90,3],hornsnail:[90,3]};
-function hiddenSex138(type){return species[type].category==='snail'||['neon','sae','kuhli','oto','amano'].includes(type);}
+const storageRules138={guppy:[180,5],endler:[150,4],platy:[150,4],molly:[180,4],sword:[180,4],ramshorn:[90,4],nerite:[90,3],hornsnail:[90,3],cray:[60,1]};
+function hiddenSex138(type){return species[type].category==='snail'||['neon','sae','kuhli','oto'].includes(type);}
 function snapshot138(a){return {id:a.id,type:a.type,color:a.color,generation:a.generation||0,line:a.line||null,quality:qualityScore(a),traits:{...(a.traits||baseTraits(a))}};}
 function validParent138(a,type){return a&&a.type===type&&typeof a.id==='string'&&/^\w+$/.test(a.id)&&species[type].colors.includes(a.color);}
 function cleanDonors138(list,type){return (Array.isArray(list)?list:[]).filter(p=>p&&validParent138(p.parent,type)&&Number.isFinite(p.weight)&&p.weight>0).slice(0,4);}
 function initReproduction138(){
  species.ramshorn.breed='egg';species.ramshorn.facts='Zwitter; Paarung und Eigelege, selten Selbstbefruchtung. Samenspeicherung als vereinfachtes Gattungsmodell. Zeitwerte sind Spielannahmen.';
  species.snail.facts='Getrennte Geschlechter; überwiegend Jungfernzeugung, gelegentliche sexuelle Fortpflanzung. Häufigkeiten sind Spielannahmen.';
+ if(!species.cray.facts.includes('Samenspeicherung als'))species.cray.facts+=' Samenspeicherung als vereinfachte Familienannahme für Cambaridae.';
  for(let t of s.tanks){t.neriteCaps138=Math.max(0,Math.min(200,Math.floor(Number(t.neriteCaps138)||0)));
  for(let a of t.animals){
   if(a.type==='ramshorn')a.sex='z';
@@ -1155,6 +1156,7 @@ function initReproduction138(){
 function pool138(a){return (Array.isArray(a.sperm138)?a.sperm138:[]).filter(p=>p.until>=s.day&&p.uses>0);}
 function remember138(a,mates){
  let rule=storageRules138[a.type];if(!rule)return;
+ if(a.type==='cray'&&mates.length){a.sperm138=[{parent:snapshot138(pick(mates)),day:s.day,until:s.day+rule[0],uses:rule[1]}];return;}
  let pool=pool138(a),available=mates.slice(),chosen=[];
  while(available.length&&chosen.length<3){let i=Math.floor(Math.random()*available.length);chosen.push(available.splice(i,1)[0]);}
  for(let m of chosen){pool=pool.filter(x=>x.parent.id!==m.id);pool.unshift({parent:snapshot138(m),day:s.day,until:s.day+rule[0],uses:rule[1]});}
@@ -1173,6 +1175,7 @@ function child138(t,newborn,mother,mate,clone=false){
  child.origin='Nachzucht';child.generation=1+Math.max(mother.generation||0,mate?.generation||0);child.parents=clone||!mate||mate.id===mother.id?[mother.id]:[mother.id,mate.id];if(gradedType(child.type))inheritQuality(child,mother,mate||mother);newborn.push(child);
 }
 function reproduce138(t,h,l){
+ t.eggs??=[];
  let adults=t.animals.filter(mature),newborn=[],ready=!t.quarantine&&t.role09!=='display'&&safe(t)&&l<.8;
  t.neriteCaps138=Math.max(0,(t.neriteCaps138||0)-(s.day%7===0?1:0));
  for(let a of adults){
@@ -1181,7 +1184,7 @@ function reproduce138(t,h,l){
   if(sp.breed==='none'&&!caps)continue;
   let mates=adults.filter(b=>b!==a&&b.type===a.type&&(herm||b.sex==='m')&&!b.ill&&canPair(a,b));
   let good=ready&&!a.ill&&h>=72&&t.hunger<60&&fits(t,sp);
-  if(storage){a.sperm138=pool138(a);if(good&&mates.length&&(!a.gest&&!a.cooldown||s.day%7===0))remember138(a,mates);}
+  if(storage){a.sperm138=pool138(a);if(good&&mates.length&&(!a.gest&&!a.cooldown||a.type!=='cray'&&s.day%7===0))remember138(a,mates);}
   if(caps){if(good&&!a.cooldown&&pool138(a).length){let d=fertilize138(a);if(d.length){t.neriteCaps138=Math.min(200,t.neriteCaps138+rnd(2,6));a.cooldown=14;}}continue;}
   if(herm){
    let donors=[];
