@@ -63,7 +63,11 @@ try {
  check(document.getElementById('inventoryList133').textContent.includes('Grade'),'inventory grades');
  roomViewChange133('tanks');
  tab('market');check(document.getElementById('selllist').innerHTML.length>0,'market');
- tab('profile');check(document.getElementById('dex').innerHTML.length>0,'profile');
+ tab('profile');check(document.getElementById('profileOverview143').innerHTML.length>0,'profile overview');
+ check(!document.getElementById('dex').innerHTML,'lazy profile dex');
+ switchProfile143('knowledge');check(document.getElementById('dex').innerHTML.length>0,'profile dex');
+ toggleDex143('betta');check(document.getElementById('dex').textContent.includes('empfohlen 54 l'),'profile species detail');
+ switchProfile143('finance');toggleProfile143('finance');check(document.getElementById('finance09').textContent.includes('Einnahmen'),'profile finance');
  tab('aquarium');
  switchAq134('stock');toggleAq134('individuals');
  t.animals=Array.from({length:250},()=>animal('guppy','Gold','m'));render();
