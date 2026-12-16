@@ -93,6 +93,9 @@ try {
  const offspring=reproduce138(reproTank,100,.1);check(offspring.length>0&&offspring.every(x=>[dad1.id,dad2.id].includes(x.parents[1])),'birth after isolation');
  const snail1=animal('ramshorn','Rot-Posthorn',null,100),snail2=animal('ramshorn','Blau-Posthorn',null,100);reproTank.animals=[snail1,snail2];reproTank.eggs=[];
  check(snail1.sex==='z'&&reproduce138(reproTank,100,.1).length===0&&reproTank.eggs.length===2,'hermaphrodite egg clutches');
+ const betta139=animal('betta','Rubin','m',150),bedTank139=makeTank(54,true);bedTank139.bettaBed139=true;bedTank139.lightView10='day';bedTank139.animals=[betta139];
+ const pose139=position11(betta139,19-seed(betta139.id)*12,bedTank139);check(pose139.behavior?.kind==='rest'&&pose139.x===168,'betta rest leaf');
+ check(pos12(betta139,19-seed(betta139.id)*12,bedTank139).behavior?.kind==='rest','detailed betta rest');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
