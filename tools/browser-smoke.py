@@ -50,6 +50,8 @@ try {
  check(document.querySelectorAll('#shoplist .shopVariant132').length===3,'expand endler');
  document.querySelector('#shopGroup132_guppy button').click();
  check(document.querySelectorAll('#shoplist .shopVariants132').length===1,'single open group');
+ check(document.querySelector('#shoplist select[aria-label="Geschlecht"]'),'fish sex selection');
+ for(const type of ['snail','ramshorn','rabbit','nerite','hornsnail']){toggleShopGroup132(type);check(!document.querySelector('#shoplist select[aria-label="Geschlecht"]'),'no snail sex selection '+type);}
  document.getElementById('speciesSearch').value='Japan Blue';renderShop08();
  check(document.querySelectorAll('#shoplist .shopVariant132').length===1&&shopOpen132==='endler','search morph');
  document.getElementById('speciesSearch').value='';renderShop08();
