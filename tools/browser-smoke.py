@@ -102,6 +102,9 @@ try {
  check(Math.abs(s.cash-(cash140-.1))<.001&&!feedEmpty140(empty140,true),'microfeed cost and duplicate guard');
  const filter140=empty140.b1;tickBiofilter140(empty140,.002);
  check(empty140.b1>filter140&&empty140.tan>0,'food decomposition supports bacteria');
+ const bettaTank141=makeTank(30,true);
+ check(species.betta.min===30&&species.betta.recommendedLiters===54&&!animalBuyReason(bettaTank141,'betta',1),'betta minimum vs recommendation');
+ bettaTank141.liters=29;check(!!animalBuyReason(bettaTank141,'betta',1),'betta minimum enforced');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
