@@ -86,6 +86,13 @@ try {
  document.getElementById('observeBtn10').click();
  check(!observeMode10 && !observeScene135 && observeSprites135.size===0,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
+ const reproTank=makeTank(112,true), mom=animal('guppy','Rot','w',100), dad1=animal('guppy','Gold','m',100), dad2=animal('guppy','Blau','m',100);
+ reproTank.animals=[mom,dad1,dad2];reproduce138(reproTank,100,.1);
+ check(mom.brood138.length===2&&mom.sperm138.length===2,'multiple stored sires');
+ reproTank.animals=[mom];mom.gest=1;
+ const offspring=reproduce138(reproTank,100,.1);check(offspring.length>0&&offspring.every(x=>[dad1.id,dad2.id].includes(x.parents[1])),'birth after isolation');
+ const snail1=animal('ramshorn','Rot-Posthorn',null,100),snail2=animal('ramshorn','Blau-Posthorn',null,100);reproTank.animals=[snail1,snail2];reproTank.eggs=[];
+ check(snail1.sex==='z'&&reproduce138(reproTank,100,.1).length===0&&reproTank.eggs.length===2,'hermaphrodite egg clutches');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
