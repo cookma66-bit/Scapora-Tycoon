@@ -33,9 +33,13 @@ try {
  check(feedingMotion13(t.animals[0],t,38.3,100,200).y>85,'gradual return after flakes');
  check(feedingMotion13(t.animals[0],t,40,100,200)===null,'normal swimming restored');
  check(!document.getElementById('feedingHud13'),'no feeding overlay');
+ care('feed');feedAge13(t,50);check(feedEffect10!==null,'feeding active before skip');
  const previousDay=s.day;
  document.querySelector("button[onclick=\"advanceTurn()\"]").click();
  check(s.day===previousDay+3,'actual advance button');
+ check(feedEffect10===null && feedingMotion13(t.animals[0],t,51,100,200)===null,'skip ends feeding');
+ switchAq134('breed');toggleAq134('genes');check(document.querySelectorAll('#geneView08 .geneRow136').length>0,'grades before room unlock');
+ check(document.getElementById('geneView08').textContent.includes('Grade'),'grade values');switchAq134('care');
  check(document.getElementById('night15').classList.contains('active'),'night overlay');
  const autoCash=s.cash;
  document.querySelector("button[onclick=\"care('feed')\"]").click();
