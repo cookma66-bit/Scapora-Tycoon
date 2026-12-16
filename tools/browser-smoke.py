@@ -73,6 +73,11 @@ try {
  t.animals=Array.from({length:250},()=>animal('guppy','Gold','m'));render();
  check(document.getElementById('individualPager14').textContent.includes('9'),'individual pagination');
  check(document.getElementById('individuals').querySelectorAll('button').length<=60,'bounded DOM');
+ check(document.querySelectorAll('#individuals .individualCard146').length===30,'compact animal cards');
+ check(!document.querySelector('#individuals .individualBody146'),'closed controls');
+ toggleIndividual146(t.animals[0].id);
+ check(document.querySelectorAll('#individuals .individualBody146').length===1,'single expanded management');
+ check(document.querySelector('#individuals .individualBody146').textContent.includes('Eltern'),'animal details');
  check(visibleAnimals14(t,24).length===24,'bounded animals');
  setRenderStyle11('ultra');visible14=true;draw(11000);
  check(ultraFrame12>0,'actual detailed frame');
