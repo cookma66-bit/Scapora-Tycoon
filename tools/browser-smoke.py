@@ -105,6 +105,9 @@ try {
  const bettaTank141=makeTank(30,true);
  check(species.betta.min===30&&species.betta.recommendedLiters===54&&!animalBuyReason(bettaTank141,'betta',1),'betta minimum vs recommendation');
  bettaTank141.liters=29;check(!!animalBuyReason(bettaTank141,'betta',1),'betta minimum enforced');
+ const target142=makeTank(30,true);target142.decor={substrate:'sand',back:'green',wood:false,rocks:true};target142.eggs=[];s.tanks.push(target142);init04();
+ tab('shop');shopChoose142(String(s.tanks.length-1));check(screen==='shop'&&T()===target142,'shop target selector');
+ openTankSales142();check(screen==='market'&&marketView131==='sell'&&saleTank131===s.active,'stock to preselected sale');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
