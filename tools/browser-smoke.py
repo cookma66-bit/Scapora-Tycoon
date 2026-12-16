@@ -85,8 +85,11 @@ try {
  check(observeMode10 && !document.getElementById('observeInfo135').hidden,'observation open');
  draw(13000);check(observeFrames135>0 && canvas.width===1080,'observation real canvas');
  check(observeScene135.tank===T(),'current aquarium');
+ check(!!observeScene135.layers.caustic,'cached water light texture');
+ const detailLayer144=observeScene135.layers.caustic;
  check(JSON.stringify(s)===savedObservation,'observation read only');
  observeQuality135();draw(13200);check(canvas.width===720 && observeEco135,'observation eco');
+ check(detailLayer144.width===1,'observation detail resources freed');
  document.getElementById('observeBtn10').click();
  check(!observeMode10 && !observeScene135 && observeSprites135.size===0,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
