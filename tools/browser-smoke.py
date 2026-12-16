@@ -69,6 +69,17 @@ try {
  check(canvas.width===720,'eco resolution');
  setRenderStyle11('classic');visible14=true;draw(12000);
  check(s.renderStyle11==='classic','fallback');
+ check(!observeScene135 && observeSprites135.size===0,'observation lazy');
+ const savedObservation=JSON.stringify(s);
+ document.getElementById('observeBtn10').click();
+ check(observeMode10 && !document.getElementById('observeInfo135').hidden,'observation open');
+ draw(13000);check(observeFrames135>0 && canvas.width===1080,'observation real canvas');
+ check(observeScene135.tank===T(),'current aquarium');
+ check(JSON.stringify(s)===savedObservation,'observation read only');
+ observeQuality135();draw(13200);check(canvas.width===720 && observeEco135,'observation eco');
+ document.getElementById('observeBtn10').click();
+ check(!observeMode10 && !observeScene135 && observeSprites135.size===0,'observation cleanup');
+ check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
