@@ -96,6 +96,12 @@ try {
  const betta139=animal('betta','Rubin','m',150),bedTank139=makeTank(54,true);bedTank139.bettaBed139=true;bedTank139.lightView10='day';bedTank139.animals=[betta139];
  const pose139=position11(betta139,19-seed(betta139.id)*12,bedTank139);check(pose139.behavior?.kind==='rest'&&pose139.x===168,'betta rest leaf');
  check(pos12(betta139,19-seed(betta139.id)*12,bedTank139).behavior?.kind==='rest','detailed betta rest');
+ const empty140=makeTank(54),cash140=s.cash;
+ empty140.bioFood140=0;empty140.bioFeedDay140=-1;
+ check(feedEmpty140(empty140,true)&&empty140.bioFood140>0,'empty tank microfeed');
+ check(Math.abs(s.cash-(cash140-.1))<.001&&!feedEmpty140(empty140,true),'microfeed cost and duplicate guard');
+ const filter140=empty140.b1;tickBiofilter140(empty140,.002);
+ check(empty140.b1>filter140&&empty140.tan>0,'food decomposition supports bacteria');
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
