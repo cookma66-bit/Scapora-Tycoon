@@ -102,7 +102,9 @@ try {
  const detailLayer144=observeScene135.layers.caustic;
  check(JSON.stringify(s)===savedObservation,'observation read only');
  observeQuality135();draw(13200);check(canvas.width===720 && observeEco135,'observation eco');
- check(detailLayer144.width===1,'observation detail resources freed');
+ check(detailLayer144.width>1&&observeSceneCache1410.size===2,'bounded observation scene cache');
+ observeQuality135('detail');drawObservation135(13220);
+ check(observeScene135.layers.caustic===detailLayer144,'cached detail scene reused');
 
  // Nature mode: offline atlas decoding, real composited animals, selectable quality and independent viewer state.
  check(document.querySelectorAll('#observeQuality135 option').length===3,'three observation modes');
@@ -115,6 +117,16 @@ try {
  check(natureState149==='ready'&&natureAtlas149.naturalHeight===660,'real offline alpha atlas decoded');
  const frame149=natureFrames149;for(let i=0;i<4;i++)drawObservation135(13300+i*60);
  check(natureFrames149>frame149&&natureCache149.size===4,'real guppy and Neocaridina sprite rendering');
+ check(observeScene135.layers.caustic===detailLayer144,'nature and detail share aquarium layers');
+ const cachedAtlas1410=natureAtlas149,cachedTint1410=natureCache149.get('2|Blue Dream');
+ observeQuality135('detail');drawObservation135(13550);observeQuality135('nature');drawObservation135(13610);
+ check(natureAtlas149===cachedAtlas1410&&natureCache149.get('2|Blue Dream')===cachedTint1410&&observeScene135.layers.caustic===detailLayer144,'fast manual switch retains atlas, tint and geometry');
+ // Sample real grazing, feeding and returning trajectories with direction determined by displacement.
+ const originalEffect1410=feedEffect10;feedEffect10={tank:t,day:s.day,start:40,until:40+feedDuration13,hasSurface:true,hasBottom:true};
+ let prev1410=null,forward1410=0,left1410=0,right1410=0,feeding1410=0;
+ for(let i=0;i<800;i++){let time=20+i*.08,p=orientShrimp1410(observationPosition135(s149,time,t),prev1410,time);
+ if(p.feeding)feeding1410++;if(prev1410&&Math.abs(p.x-prev1410.x)>.035){check(Math.sign(p.x-prev1410.x)===p.turn,'shrimp faces actual motion');forward1410++;if(p.turn<0)left1410++;else right1410++;}prev1410=p;}
+ feedEffect10=originalEffect1410;check(forward1410>100&&left1410>0&&right1410>0&&feeding1410>0,'shrimp walks both directions and feeds');
  const sample149=natureCache149.get('0|Rot').getContext('2d').getImageData(0,0,480,220).data;
  let red149=0,green149=0,alpha149=0;for(let i=0;i<sample149.length;i+=4){if(sample149[i+3]>100){red149+=sample149[i];green149+=sample149[i+1];alpha149++;}}
  check(alpha149>1000&&red149>green149&&sample149[3]===0,'real tint and transparent cutout');
@@ -126,7 +138,7 @@ try {
  t.animals=oldAnimals149;
 
  document.getElementById('observeBtn10').click();
- check(!observeMode10 && !observeScene135 && observeSprites135.size===0,'observation cleanup');
+ check(!observeMode10 && !observeScene135 && observeSceneCache1410.size===0 && detailLayer144.width===1 && natureWarm1410===null && observeSprites135.size===0,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
  const reproTank=makeTank(112,true), mom=animal('guppy','Rot','w',100), dad1=animal('guppy','Gold','m',100), dad2=animal('guppy','Blau','m',100);
  reproTank.animals=[mom,dad1,dad2];reproduce138(reproTank,100,.1);

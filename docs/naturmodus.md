@@ -1,4 +1,4 @@
-# Naturmodus (0.14.9)
+# Naturmodus (0.14.10)
 
 - Independent graphical viewing layer; never mutates animal identities, age, genetics, care, inventory, tank parameters or day.
 - Three modes: eco (12 visible); detail (24); nature (18). Nature supports photographic 2.5D guppy and Neocaridina sprites; other species render using the existing detail renderer. Actual animal count stays unchanged. Performance downgrade: nature → detail → eco.
@@ -7,3 +7,9 @@
 - Artistic prompt (source atlas): Use case: photorealistic-natural, game asset sprite atlas. A single square transparent PNG with exactly three separate high-detail real freshwater aquarium animal cutouts from strict lateral side view facing RIGHT, each fully visible with transparent padding. Arrange one animal centered in each of three equal horizontal rows, with large empty transparent gaps between rows: top row adult male Poecilia reticulata (guppy), slender silver-iridescent body and unusually beautiful broad fan-shaped neutral gray translucent tail, finely patterned soft gray and clear dorsal fin; middle row adult female Poecilia reticulata, slightly fuller natural silver body and moderate small translucent gray rounded tail, subtle gravid spot, realistic fins; bottom row adult Neocaridina davidi dwarf shrimp, translucent neutral smoky-gray shell, clearly segmented curved abdomen, tiny black eye, slender legs and long fine forward antennae. Realistic macro photography, true anatomy and natural detailed texture; neutral grayscale/silver bodies and fins so the game can tint them to real morphs. Strictly horizontal swimming posture, heads right, tails left. Each animal separate, no shadows, no water, no background, no text, no labels, no border, no scene, no decorations. Make the three animals fill most of their own row's width without touching other rows or canvas edges; clean authentic transparency, including around fins and legs. Preserve natural shading. This is an offline animated game texture.
 
 Limitations: approximate individual patterns and animation; not full 3D or photorealistic whole tank, no new biological behavior. All other species retain detail rendering.
+
+## 0.14.10 – Performance und Bewegung
+
+- Detail und Natur verwenden dieselbe hochauflösende Becken-Geometrie. Ein Cache pro Auflösungsstufe (maximal zwei Szenen pro Beobachtung) und qualitätsgetrennte Tiertexturen vermeiden Neuaufbau bei manuellem Wechsel. Farnebel wird einmal pro Hintergrund zusammengesetzt; Bodengrund nutzt 2400 statt 3500 Partikel im hohen Modus.
+- Lokaler Atlas wird bei Bedarf bereits im Detailmodus geladen. Maximal vier tatsächlich sichtbare Farbvarianten werden nur in verfügbarer Browser-Leerlaufzeit vorbereitet; kein Netzwerk, kein zusätzlicher Prozess außerhalb der Beobachtung. Bei Schließen/automatischer Qualitätsreduktion werden die Ressourcen freigegeben.
+- Bei Garnelen bestimmt die tatsächliche Änderung der dargestellten Position die Blickrichtung (einschließlich Futter- und Weidebewegungen). Im Stillstand bleibt die letzte Orientierung erhalten; keine Änderung biologischer Simulationsdaten.
