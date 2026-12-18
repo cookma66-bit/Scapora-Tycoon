@@ -107,11 +107,14 @@ try {
  check(observeScene135.layers.caustic===detailLayer144,'cached detail scene reused');
 
  // Nature mode: offline atlas decoding, real composited animals, selectable quality and independent viewer state.
- check(document.querySelectorAll('#observeQuality135 option').length===3,'three observation modes');
+ check(document.querySelectorAll('#observeQuality135 button[data-mode]').length===3,'three direct observation modes');
+ check(document.querySelector('#observeQuality135 button[aria-pressed="true"]').dataset.mode==='detail','active quality highlighted');
+ const qualityRect1411=document.getElementById('observeQuality135').getBoundingClientRect(),canvasRect1411=canvas.getBoundingClientRect();
+ check(qualityRect1411.width>0&&qualityRect1411.bottom<=canvasRect1411.top+1,'portrait selector directly above aquarium');
  const oldAnimals149=t.animals;const g149=animal('guppy','Rot','m'),f149=animal('guppy','Blau','w'),s149=animal('shrimp','Blue Dream','w'),r149=animal('shrimp','Rili','w'),other149=animal('snail','Braun',null);
  s149.gest=3;t.animals=[g149,f149,s149,r149,other149];const natureSave149=JSON.stringify(s);
- const selector149=document.getElementById('observeQuality135');selector149.value='nature';selector149.dispatchEvent(new Event('change'));
- check(observeMode149==='nature'&&!observeEco135&&observeLimit149()===18,'nature selector');
+ const selector149=document.querySelector('#observeQuality135 button[data-mode="nature"]');selector149.click();
+ check(observeMode149==='nature'&&!observeEco135&&observeLimit149()===18&&selector149.getAttribute('aria-pressed')==='true','nature direct selector');
  observePaused135=true;
  if(natureState149!=='ready'){const img149=natureAtlas149;await new Promise((resolve,reject)=>{img149.addEventListener('load',resolve,{once:true});img149.addEventListener('error',()=>reject(Error('atlas decode')),{once:true});if(natureState149==='ready')resolve();});}
  check(natureState149==='ready'&&natureAtlas149.naturalHeight===660,'real offline alpha atlas decoded');
@@ -138,7 +141,7 @@ try {
  t.animals=oldAnimals149;
 
  document.getElementById('observeBtn10').click();
- check(!observeMode10 && !observeScene135 && observeSceneCache1410.size===0 && detailLayer144.width===1 && natureWarm1410===null && observeSprites135.size===0,'observation cleanup');
+ check(!observeMode10 && !observeScene135 && observeSceneCache1410.size===0 && detailLayer144.width===1 && natureWarm1410===null && observeSprites135.size===0&&document.getElementById('observeQuality135').hidden&&!observeClean1411,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
  const reproTank=makeTank(112,true), mom=animal('guppy','Rot','w',100), dad1=animal('guppy','Gold','m',100), dad2=animal('guppy','Blau','m',100);
  reproTank.animals=[mom,dad1,dad2];reproduce138(reproTank,100,.1);
@@ -258,3 +261,48 @@ with tempfile.TemporaryDirectory() as tmp:
         print(result.stderr[-2000:])
         raise SystemExit(1)
     print("PASS: real Chromium canvas, safe startup, navigation, feeding, 250-animal pagination, detailed rendering and fallback.")
+
+# Separate landscape viewport; real CSS layout and actual pointer interactions.
+landscape_test = r"""
+<script>
+(()=>{
+try{
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ check(matchMedia('(orientation: landscape)').matches,'landscape viewport');
+ document.getElementById('observeBtn10').click();
+ check(observeMode10&&!document.getElementById('observeClean1411').hidden,'landscape observation opens');
+ drawObservation135(13000);
+ const quality=document.getElementById('observeQuality135'),btn=[...quality.querySelectorAll('button')],rect=canvas.getBoundingClientRect(),hud=quality.getBoundingClientRect(),bottom=document.getElementById('observeInfo135').getBoundingClientRect();
+ check(btn.length===3&&btn.every(b=>b.getBoundingClientRect().width>0),'all three landscape buttons visible');
+ check(hud.top>=0&&hud.right<=innerWidth+1&&bottom.bottom<=innerHeight+1,'landscape controls within viewport');
+ check(rect.width/rect.height>1.75&&rect.width/rect.height<1.80&&rect.height>=innerHeight*.9,'large undistorted landscape canvas');
+ btn[0].click();check(observeMode149==='eco'&&btn[0].getAttribute('aria-pressed')==='true','landscape mode switch');
+ btn[1].click();check(observeMode149==='detail'&&btn[1].getAttribute('aria-pressed')==='true','landscape detail');
+ observeZoom135();observeCam135={x:390,y:220,z:2};observePan145={x:390,y:220};const focus=T().animals[0]?.id;observeFocus135=focus;
+ const camera=JSON.stringify(observeCam135),pan=JSON.stringify(observePan145);
+ observationOrientation1411();check(observeZoomTarget135===2&&JSON.stringify(observeCam135)===camera&&JSON.stringify(observePan145)===pan&&observeFocus135===focus,'rotation preserves camera, zoom and focus');
+ document.getElementById('observeClean1411').click();
+ check(observeClean1411&&getComputedStyle(quality).visibility==='hidden'&&getComputedStyle(document.getElementById('observeInfo135')).visibility==='hidden','hide controls');
+ const tap=()=>{const r=canvas.getBoundingClientRect(),evt={clientX:r.left+r.width*.5,clientY:r.top+r.height*.12,pointerId:1,button:0,isPrimary:true,preventDefault(){}};observePointerDown145(evt);observePointerUp145(evt);};
+ tap();check(!observeClean1411&&getComputedStyle(quality).visibility==='visible'&&observeFocus135===focus,'tap restores UI and tracking');
+ observePositions135=[];tap();check(observeClean1411,'empty water tap hides controls');tap();check(!observeClean1411,'second tap restores controls');
+ observePause135();check(observePaused135,'pause');tap();check(observeClean1411,'hide while paused');tap();check(!observeClean1411&&observePaused135,'restore while paused');
+ document.getElementById('observeBtn10').click();check(!observeMode10&&quality.hidden&&!observeClean1411,'exit landscape');
+ check(window.__smokeErrors.length===0,window.__smokeErrors.join('; '));document.body.dataset.smoke='PASS';
+}catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
+})();
+</script>
+"""
+# Reuse the exact game source, but do not inject the portrait test into this page.
+landscape_source = source.replace(test, landscape_test, 1)
+with tempfile.TemporaryDirectory() as tmp:
+    path=pathlib.Path(tmp)/"landscape.html"
+    path.write_text(landscape_source)
+    result=subprocess.run([chrome,"--headless","--disable-gpu","--no-sandbox","--disable-dev-shm-usage","--no-first-run","--user-data-dir="+tmp+"/profile","--window-size=915,412","--virtual-time-budget=2000","--dump-dom",path.as_uri()],capture_output=True,text=True,timeout=60)
+    match=re.search(r'<body[^>]*data-smoke="([^"]+)"[^>]*>',result.stdout)
+    print("Landscape Chrome return:",result.returncode)
+    if not match or match.group(1)!="PASS":
+        print(match.group(0) if match else result.stdout[-3000:])
+        print(result.stderr[-2000:])
+        raise SystemExit(1)
+    print("PASS: landscape layout, direct graphics buttons, camera preservation, clean view and paused tap recovery.")

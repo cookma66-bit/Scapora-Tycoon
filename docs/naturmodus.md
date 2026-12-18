@@ -1,4 +1,4 @@
-# Naturmodus (0.14.10)
+# Naturmodus (0.14.11)
 
 - Independent graphical viewing layer; never mutates animal identities, age, genetics, care, inventory, tank parameters or day.
 - Three modes: eco (12 visible); detail (24); nature (18). Nature supports photographic 2.5D guppy and Neocaridina sprites; other species render using the existing detail renderer. Actual animal count stays unchanged. Performance downgrade: nature → detail → eco.
@@ -13,3 +13,9 @@ Limitations: approximate individual patterns and animation; not full 3D or photo
 - Detail und Natur verwenden dieselbe hochauflösende Becken-Geometrie. Ein Cache pro Auflösungsstufe (maximal zwei Szenen pro Beobachtung) und qualitätsgetrennte Tiertexturen vermeiden Neuaufbau bei manuellem Wechsel. Farnebel wird einmal pro Hintergrund zusammengesetzt; Bodengrund nutzt 2400 statt 3500 Partikel im hohen Modus.
 - Lokaler Atlas wird bei Bedarf bereits im Detailmodus geladen. Maximal vier tatsächlich sichtbare Farbvarianten werden nur in verfügbarer Browser-Leerlaufzeit vorbereitet; kein Netzwerk, kein zusätzlicher Prozess außerhalb der Beobachtung. Bei Schließen/automatischer Qualitätsreduktion werden die Ressourcen freigegeben.
 - Bei Garnelen bestimmt die tatsächliche Änderung der dargestellten Position die Blickrichtung (einschließlich Futter- und Weidebewegungen). Im Stillstand bleibt die letzte Orientierung erhalten; keine Änderung biologischer Simulationsdaten.
+
+## 0.14.11 – Grafikleiste und Querformat
+
+- Drei direkte, barrierearm beschriftete Grafikschaltflächen mit aria-pressed-Zustand statt Dropdown. Hochformat: kompakter Becken-Viewer mit Grafikleiste direkt oberhalb. Querformat: größtmögliche unverzerrte 16:9-Ansicht und kompakte Bedienelemente als Overlays.
+- Im Querformat schaltet ein Tipp ins freie Wasser oder die Schaltfläche Ruheansicht die Bedienung aus. Erneutes Antippen bzw. Escape blendet sie ein. Ein Tipp auf ein Tier bei sichtbarer Bedienung verfolgt es weiterhin; Ziehen bleibt Kamerabewegung, sobald gezoomt. Drehung ins Hochformat stellt die Bedienung wieder her und lässt Zoom/Fokus unverändert.
+- Android verwaltet Orientierungs- und Größenänderungen ohne Neuerstellung der Activity; dieselbe WebView behält ihren Beobachtungszustand. Die Spielsimulation, Speicherung, Atlas-API und Grafik-Caches bleiben unverändert.
