@@ -111,19 +111,32 @@ try {
  check(document.querySelector('#observeQuality135 button[aria-pressed="true"]').dataset.mode==='detail','active quality highlighted');
  const qualityRect1411=document.getElementById('observeQuality135').getBoundingClientRect(),canvasRect1411=canvas.getBoundingClientRect();
  check(qualityRect1411.width>0&&qualityRect1411.bottom<=canvasRect1411.top+1,'portrait selector directly above aquarium '+JSON.stringify({quality:qualityRect1411.toJSON(),canvas:canvasRect1411.toJSON(),viewport:[innerWidth,innerHeight]}));
- const oldAnimals149=t.animals;const g149=animal('guppy','Rot','m'),f149=animal('guppy','Blau','w'),s149=animal('shrimp','Blue Dream','w'),r149=animal('shrimp','Rili','w'),other149=animal('snail','Braun',null);
- s149.gest=3;t.animals=[g149,f149,s149,r149,other149];const natureSave149=JSON.stringify(s);
+ const oldAnimals149=t.animals;const g149=animal('guppy','Rot','m'),f149=animal('guppy','Blau','w'),s149=animal('shrimp','Blue Dream','w'),sm1412=animal('shrimp','Blue Dream','m'),r149=animal('shrimp','Rili','w'),bm1412=animal('caridina','Crystal Red','m'),bf1412=animal('caridina','Crystal Red','w'),am1412=animal('amano','Transparent','m'),af1412=animal('amano','Transparent','w'),other149=animal('snail','Braun',null);
+ s149.gest=3;t.animals=[g149,f149,s149,sm1412,r149,bm1412,bf1412,am1412,af1412,other149];const natureSave149=JSON.stringify(s);
+ check(natureRow1412(s149)===3&&natureRow1412(sm1412)===2&&natureRow1412(bm1412)===4&&natureRow1412(bf1412)===5&&natureRow1412(am1412)===6&&natureRow1412(af1412)===7,'separate adult male and female sprite IDs');
+ check(natureRow1412(animal('shrimp','Blue Dream','w',10))===2,'juvenile female has slender body');
+ check(natureWidth1412(s149)>natureWidth1412(sm1412)&&natureEggs1412(s149)&&!natureEggs1412(sm1412),'female size and carrying state');
  const selector149=document.querySelector('#observeQuality135 button[data-mode="nature"]');selector149.click();
  check(observeMode149==='nature'&&!observeEco135&&observeLimit149()===18&&selector149.getAttribute('aria-pressed')==='true','nature direct selector');
  observePaused135=true;
  if(natureState149!=='ready'){const img149=natureAtlas149;await new Promise((resolve,reject)=>{img149.addEventListener('load',resolve,{once:true});img149.addEventListener('error',()=>reject(Error('atlas decode')),{once:true});if(natureState149==='ready')resolve();});}
- check(natureState149==='ready'&&natureAtlas149.naturalHeight===660,'real offline alpha atlas decoded');
- const frame149=natureFrames149;for(let i=0;i<4;i++)drawObservation135(13300+i*60);
- check(natureFrames149>frame149&&natureCache149.size===4,'real guppy and Neocaridina sprite rendering');
+ check(natureState149==='ready'&&natureAtlas149.naturalHeight===1760,'real offline alpha atlas decoded');
+ const frame149=natureFrames149;for(let i=0;i<8;i++)drawObservation135(13300+i*60);
+ check(natureFrames149>frame149&&natureCache149.size===9,'real guppy, Neocaridina, bee and Amano sprites');
+ const alphaPixels1412=(key)=>{const pixels=natureCache149.get(key).getContext('2d').getImageData(0,0,480,220).data;let n=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>100)n++;return n;};
+ check(alphaPixels1412('3|Blue Dream')>alphaPixels1412('2|Blue Dream')*1.2&&alphaPixels1412('5|Crystal Red')>alphaPixels1412('4|Crystal Red')*1.2&&alphaPixels1412('7|Transparent')>alphaPixels1412('6|Transparent')*1.2,'actual female silhouette larger');
+ check(natureCache149.get('3|Blue Dream')!==natureCache149.get('2|Blue Dream'),'sex-specific tint cache');
+ // Compare an actual transparent render with and without eggs at an identical position and phase.
+ const eggPose={a:s149,x:360,y:200,scale:1,turn:1,depth:1,pitch:0,low:false},rr1412=canvas.width/W;
+ const getEggPixels=()=>ctx.getImageData(Math.round(330*rr1412),Math.round(198*rr1412),Math.round(45*rr1412),Math.round(25*rr1412)).data;
+ const gest1412=s149.gest;s149.gest=0;ctx.clearRect(0,0,W,H);drawNatureAnimal149(eggPose,13.8);const noEgg1412=getEggPixels();
+ s149.gest=gest1412;ctx.clearRect(0,0,W,H);drawNatureAnimal149(eggPose,13.8);const withEgg1412=getEggPixels();
+ let changed1412=0;for(let i=0;i<noEgg1412.length;i++)if(noEgg1412[i]!==withEgg1412[i])changed1412++;
+ check(changed1412>60,'visible egg mass changes actual render');drawObservation135(13800);
  check(observeScene135.layers.caustic===detailLayer144,'nature and detail share aquarium layers');
- const cachedAtlas1410=natureAtlas149,cachedTint1410=natureCache149.get('2|Blue Dream');
+ const cachedAtlas1410=natureAtlas149,cachedTint1410=natureCache149.get('3|Blue Dream');
  observeQuality135('detail');drawObservation135(13550);observeQuality135('nature');drawObservation135(13610);
- check(natureAtlas149===cachedAtlas1410&&natureCache149.get('2|Blue Dream')===cachedTint1410&&observeScene135.layers.caustic===detailLayer144,'fast manual switch retains atlas, tint and geometry');
+ check(natureAtlas149===cachedAtlas1410&&natureCache149.get('3|Blue Dream')===cachedTint1410&&observeScene135.layers.caustic===detailLayer144,'fast manual switch retains atlas, tint and geometry');
  // Sample real grazing, feeding and returning trajectories with direction determined by displacement.
  const originalEffect1410=feedEffect10;feedEffect10={tank:t,day:s.day,start:40,until:40+feedDuration13,hasSurface:true,hasBottom:true};
  let prev1410=null,forward1410=0,left1410=0,right1410=0,feeding1410=0;
