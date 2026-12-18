@@ -175,6 +175,35 @@ try {
  const qCapacity147=makeTank(112,true);qCapacity147.quarantine=true;qCapacity147.animals=[animal('guppy','Gold','m'),animal('guppy','Rot','w')];
  check(quarantinePlan147(qCapacity147,full147).movable.length===0,'batch capacity guard');
 
+
+ // Alert links use the same priority as the label, open the relevant panel and scroll/focus without taking action.
+ const openAlertByClick148=(i,id)=>{
+   const button=document.querySelector('#alerts09 button[data-alert-tank="'+i+'"]');
+   check(!!button,'alert button '+i);button.click();
+   const el=document.getElementById(id);
+   check(screen==='aquarium'&&s.active===i&&document.activeElement===el&&el.classList.contains('alertDestination148'),'alert destination '+id);
+   const b=el.getBoundingClientRect(),nav=document.querySelector('.nav').getBoundingClientRect();
+   check(b.top>=-2&&b.bottom<=nav.top+2,'alert target visible '+id+' '+b.top+' '+b.bottom);
+ };
+ choose(destIdx147);switchAq134('stock');aqAlertsOpen134=true;render();
+ const cash148=s.cash,day148=s.day;
+ openAlertByClick148(srcIdx147,'aqHead134_health');
+ check(aqOpen134('health')&&document.getElementById('healthView').textContent.includes('25 % Genesung'),'health alert opens correct tank');
+ openAlertByClick148(srcIdx147,'aqHead134_health');check(aqOpen134('health'),'repeat does not collapse health');
+ d147.hunger=80;d147.nitrite=0;d147.tan=0;render();
+ const fed148=d147.fedDay;
+ openAlertByClick148(destIdx147,'feedBtn140');check(aqTab134==='care'&&d147.hunger===80&&d147.fedDay===fed148,'feeding alert is navigation only');
+ d147.animals=Array.from({length:35},()=>animal('guppy','Gold','m'));render();
+ openAlertByClick148(destIdx147,'alertStockAction148');check(aqOpen134('stock')&&d147.animals.length===35,'stock alert prioritised before feeding, no sale');
+ d147.animals=[ready147];d147.hunger=25;d147.nitrite=.2;render();
+ openAlertByClick148(destIdx147,'aqHead134_water');check(aqOpen134('water')&&d147.nitrite===.2,'water alert no automatic change');
+ d147.nitrite=.09;d147.tan=.09;d147.nitrate=100;render();
+ check(alertNeed148(d147).label==='Wohlbefinden niedrig','welfare alert');
+ openAlertByClick148(destIdx147,'aqHead134_water');check(aqOpen134('water')&&aqOpen134('health'),'welfare opens both checks');
+ d147.nitrite=0;d147.tan=0;d147.nitrate=2;render();
+ check(!alertNeed148(d147)&&!document.querySelector('#alerts09 button[data-alert-tank="'+destIdx147+'"]'),'resolved alert removed');
+ check(s.cash===cash148&&s.day===day148,'alerts do not spend money or advance time');
+
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
