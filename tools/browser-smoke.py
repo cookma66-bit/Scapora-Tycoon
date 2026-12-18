@@ -110,7 +110,7 @@ try {
  check(document.querySelectorAll('#observeQuality135 button[data-mode]').length===3,'three direct observation modes');
  check(document.querySelector('#observeQuality135 button[aria-pressed="true"]').dataset.mode==='detail','active quality highlighted');
  const qualityRect1411=document.getElementById('observeQuality135').getBoundingClientRect(),canvasRect1411=canvas.getBoundingClientRect();
- check(qualityRect1411.width>0&&qualityRect1411.bottom<=canvasRect1411.top+1,'portrait selector directly above aquarium');
+ check(qualityRect1411.width>0&&qualityRect1411.bottom<=canvasRect1411.top+1,'portrait selector directly above aquarium '+JSON.stringify({quality:qualityRect1411.toJSON(),canvas:canvasRect1411.toJSON(),viewport:[innerWidth,innerHeight]}));
  const oldAnimals149=t.animals;const g149=animal('guppy','Rot','m'),f149=animal('guppy','Blau','w'),s149=animal('shrimp','Blue Dream','w'),r149=animal('shrimp','Rili','w'),other149=animal('snail','Braun',null);
  s149.gest=3;t.animals=[g149,f149,s149,r149,other149];const natureSave149=JSON.stringify(s);
  const selector149=document.querySelector('#observeQuality135 button[data-mode="nature"]');selector149.click();
@@ -275,7 +275,7 @@ try{
  const quality=document.getElementById('observeQuality135'),btn=[...quality.querySelectorAll('button')],rect=canvas.getBoundingClientRect(),hud=quality.getBoundingClientRect(),bottom=document.getElementById('observeInfo135').getBoundingClientRect();
  check(btn.length===3&&btn.every(b=>b.getBoundingClientRect().width>0),'all three landscape buttons visible');
  check(hud.top>=0&&hud.right<=innerWidth+1&&bottom.bottom<=innerHeight+1,'landscape controls within viewport');
- check(rect.width/rect.height>1.75&&rect.width/rect.height<1.80&&rect.height>=innerHeight*.9,'large undistorted landscape canvas');
+ check(rect.width/rect.height>1.75&&rect.width/rect.height<1.80&&rect.height>=innerHeight*.9,'large undistorted landscape canvas '+JSON.stringify({canvas:rect.toJSON(),viewport:[innerWidth,innerHeight]}));
  btn[0].click();check(observeMode149==='eco'&&btn[0].getAttribute('aria-pressed')==='true','landscape mode switch');
  btn[1].click();check(observeMode149==='detail'&&btn[1].getAttribute('aria-pressed')==='true','landscape detail');
  observeZoom135();observeCam135={x:390,y:220,z:2};observePan145={x:390,y:220};const focus=T().animals[0]?.id;observeFocus135=focus;
