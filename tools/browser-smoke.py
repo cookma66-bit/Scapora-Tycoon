@@ -150,6 +150,23 @@ try {
  observeZoom135();check(observeZoomTarget135===2,'first zoom');observeZoom135();check(observeZoomTarget135===3,'nature macro');observeZoom135();check(observeZoomTarget135===1,'return overview');
  check(JSON.stringify(s)===natureSave149,'nature read-only simulation');
  const natureCv149=natureCache149.get('0|Rot');reduceObserve149();check(observeMode149==='detail'&&natureCv149.width===1&&natureState149==='idle','nature automatic fallback and release');
+ // Second atlas: only relevant pages are decoded, and all eight new models are actual canvas textures.
+ const fish1413=[animal('endler','Tiger','m'),animal('endler','Tiger','w'),animal('betta','Royal Blue','m'),animal('betta','Royal Blue','w'),animal('platy','Sunset','m'),animal('platy','Wagtail','w'),animal('sword','Roter Schwertträger','m'),animal('sword','Roter Schwertträger','w')];
+ t.animals=fish1413;const fishSave1413=JSON.stringify(s);observeQuality135('nature');observePaused135=true;
+ const page1413=naturePages1413.fish;
+ if(page1413.state!=='ready'){const img=page1413.img;await new Promise((resolve,reject)=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',()=>reject(Error('fish atlas decode')),{once:true});if(page1413.state==='ready')resolve();});}
+ check(page1413.state==='ready'&&page1413.img.naturalHeight===1760&&naturePages1413.base.state==='idle'&&natureAtlas149===null,'fish-only lazy atlas loading');
+ check(fish1413.every((a,i)=>natureRow1412(a)===8+i),'eight independent fish sex and species IDs');
+ check(natureRow1412(animal('sword','Roter Schwertträger','m',10))===15&&natureRow1412(animal('betta','Royal Blue','m',10))===11,'immature male lacks adult sword and long fins');
+ check(natureWidth1412(fish1413[2])>natureWidth1412(fish1413[3])&&natureWidth1412(fish1413[6])>natureWidth1412(fish1413[7]),'long fin and sword size');
+ const fishFrames1413=natureFrames149;for(let i=0;i<6;i++)drawObservation135(14000+i*60);
+ check(natureCache149.size===8&&fish1413.every(a=>natureCache149.has(natureKey1412(a)))&&natureFrames149>fishFrames1413,'all eight fish textures rendered');
+ check(JSON.stringify(s)===fishSave1413,'fish rendering read-only');
+ // Load the other page only when the tank contains an animal that uses it.
+ t.animals=[...fish1413,g149];const keepFish1413=page1413.img;ensureNature149();
+ if(naturePages1413.base.state!=='ready'){const img=natureAtlas149;await new Promise((resolve,reject)=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',()=>reject(Error('base atlas decode')),{once:true});if(naturePages1413.base.state==='ready')resolve();});}
+ drawObservation135(14500);check(page1413.img===keepFish1413&&natureState149==='ready'&&natureCache149.has('0|Rot'),'mixed tank loads second page without clearing fish sprites');
+ reduceObserve149();check(Object.values(naturePages1413).every(page=>page.state==='idle'&&!page.img)&&natureCache149.size===0,'both lazy pages released on downgrade');
  observeQuality135('eco');check(observeMode149==='eco'&&observeEco135,'explicit economy switch');
  t.animals=oldAnimals149;
 
