@@ -128,6 +128,53 @@ try {
  const target142=makeTank(30,true);target142.decor={substrate:'sand',back:'green',wood:false,rocks:true};target142.eggs=[];s.tanks.push(target142);init04();
  tab('shop');shopChoose142(String(s.tanks.length-1));check(screen==='shop'&&T()===target142,'shop target selector');
  openTankSales142();check(screen==='market'&&marketView131==='sell'&&saleTank131===s.active,'stock to preselected sale');
+
+ // Quarantine migration, deterministic healing, release and safe partial bulk transfers.
+ const q147=makeTank(112,true),d147=makeTank(112,true);
+ for(const tank of [q147,d147]){tank.decor={substrate:'sand',back:'blue',wood:false,rocks:false};tank.eggs=[];}
+ q147.quarantine=true;
+ const sick147=animal('guppy','Gold','m'),old147=animal('guppy','Rot','w'),ready147=animal('guppy','Blau','m'),wait147=animal('guppy','Gold','w'),wrong147=animal('molly','Black Molly','m');
+ sick147.ill='infection';sick147.illDays=0;sick147.recovery147=0;sick147.careUntil=s.day+5;sick147.releaseDay=s.day+7;
+ old147.ill='stress';old147.illDays=4;old147.releaseDay=s.day+2;
+ ready147.releaseDay=s.day;wait147.releaseDay=s.day+5;wrong147.releaseDay=s.day;
+ q147.animals=[sick147,old147,ready147,wait147,wrong147];
+ s.tanks.push(q147,d147);init04();check(old147.recovery147===20&&old147.releaseDay===s.day+2,'quarantine old save migration');
+ check(recoveryNext147(sick147,true,true,true)===34&&recoveryNext147(sick147,true,false,true)===15,'predictable healing with and without care');
+ check(recoveryNext147({...sick147,recovery147:90},false,true,true)===90,'poor conditions cannot finish recovery');
+ check(transferReason147(q147,d147,[sick147]).includes('nicht genesen'),'ill transfer blocked');
+ check(transferReason147(q147,d147,[wait147]).includes('5 Biotage'),'observation countdown');
+ check(quarantineStatus147(ready147).kind==='ready','release status');
+ const initDay147=s.day;const rand147=Math.random;Math.random=()=>.99;
+ for(let day=1;day<=3;day++){s.day=initDay147+day;tickHealth(q147,100);}
+ Math.random=rand147;
+ check(!sick147.ill&&sick147.releaseDay===initDay147+7,'healed but minimum stay retained');
+ check(!old147.ill&&old147.releaseDay>=initDay147+5,'post-recovery observation');
+ // Reintroduce one symptom for partial-batch coverage, not a random outcome.
+ old147.ill='infection';old147.recovery147=25;old147.illDays=1;
+ d147.gh=10; // Guppy fits; Molly minimum GH 12.
+ const snap147=JSON.stringify(s);
+ const plan147=quarantinePlan147(q147,d147);
+ check(plan147.movable.length===1&&plan147.movable[0]===ready147&&plan147.waiting===3&&plan147.blocked.length===1&&plan147.blocked[0].reason.includes('GH'),'mixed batch and water reason');
+ check(JSON.stringify(s)===snap147,'batch preview read-only');
+ d147.nitrite=.2;check(transferReason147(q147,d147,[ready147]).includes('nicht stabil'),'unstable target');d147.nitrite=0;
+ d147.animals=[animal('guppy','Gold','m')];d147.animals[0].ill='stress';check(transferReason147(q147,d147,[ready147]).includes('erkrankte Tiere'),'infected destination');d147.animals=[];
+ const srcIdx147=s.tanks.indexOf(q147),destIdx147=s.tanks.indexOf(d147);
+ openQuarantine147(srcIdx147);
+ check(aqOpen134('health')&&document.querySelectorAll('.qSummary147>div').length===3,'quarantine health panel');
+ check(document.getElementById('healthView').textContent.includes('25 % Genesung')&&document.getElementById('healthView').textContent.includes('Beobachtung'),'health progress and countdown UI');
+ chooseQuarantineTarget147(String(destIdx147));
+ check(!document.getElementById('quarantineBatchBtn147').disabled&&document.getElementById('healthView').textContent.includes('1 Tier umsetzen'),'batch preview UI');
+ const confirm147=window.confirm;window.confirm=()=>true;
+ document.getElementById('quarantineBatchBtn147').click();window.confirm=confirm147;
+ check(d147.animals.includes(ready147)&&q147.animals.length===4&&!q147.animals.includes(ready147),'batch mutation only eligible animal');
+ switchAq134('stock');if(!aqExpanded134.has('individuals'))toggleAq134('individuals');
+ toggleIndividual146(sick147.id);document.getElementById('dest'+sick147.id).value=String(destIdx147);transferHint147(sick147.id);
+ check(document.getElementById('transferBtn'+sick147.id).disabled&&document.getElementById('transferHint'+sick147.id).textContent.includes('4 Biotage'),'individual transfer hint');
+ // Repeated profiles must respect the capacity of prior simulated species.
+ const full147=makeTank(54,true);full147.decor=d147.decor;full147.animals=Array.from({length:12},()=>animal('guppy','Gold','m'));
+ const qCapacity147=makeTank(112,true);qCapacity147.quarantine=true;qCapacity147.animals=[animal('guppy','Gold','m'),animal('guppy','Rot','w')];
+ check(quarantinePlan147(qCapacity147,full147).movable.length===0,'batch capacity guard');
+
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
