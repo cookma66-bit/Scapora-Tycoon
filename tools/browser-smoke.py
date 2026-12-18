@@ -103,6 +103,28 @@ try {
  check(JSON.stringify(s)===savedObservation,'observation read only');
  observeQuality135();draw(13200);check(canvas.width===720 && observeEco135,'observation eco');
  check(detailLayer144.width===1,'observation detail resources freed');
+
+ // Nature mode: offline atlas decoding, real composited animals, selectable quality and independent viewer state.
+ check(document.querySelectorAll('#observeQuality135 option').length===3,'three observation modes');
+ const oldAnimals149=t.animals;const g149=animal('guppy','Rot','m'),f149=animal('guppy','Blau','w'),s149=animal('shrimp','Blue Dream','w'),r149=animal('shrimp','Rili','w'),other149=animal('snail','Braun',null);
+ s149.gest=3;t.animals=[g149,f149,s149,r149,other149];const natureSave149=JSON.stringify(s);
+ const selector149=document.getElementById('observeQuality135');selector149.value='nature';selector149.dispatchEvent(new Event('change'));
+ check(observeMode149==='nature'&&!observeEco135&&observeLimit149()===18,'nature selector');
+ observePaused135=true;
+ if(natureState149!=='ready'){const img149=natureAtlas149;await new Promise((resolve,reject)=>{img149.addEventListener('load',resolve,{once:true});img149.addEventListener('error',()=>reject(Error('atlas decode')),{once:true});if(natureState149==='ready')resolve();});}
+ check(natureState149==='ready'&&natureAtlas149.naturalHeight===660,'real offline alpha atlas decoded');
+ const frame149=natureFrames149;for(let i=0;i<4;i++)drawObservation135(13300+i*60);
+ check(natureFrames149>frame149&&natureCache149.size===4,'real guppy and Neocaridina sprite rendering');
+ const sample149=natureCache149.get('0|Rot').getContext('2d').getImageData(0,0,480,220).data;
+ let red149=0,green149=0,alpha149=0;for(let i=0;i<sample149.length;i+=4){if(sample149[i+3]>100){red149+=sample149[i];green149+=sample149[i+1];alpha149++;}}
+ check(alpha149>1000&&red149>green149&&sample149[3]===0,'real tint and transparent cutout');
+ check(natureSupported149(other149)===false&&document.getElementById('observeStock135').textContent.includes('Andere Arten'),'explicit fallback species');
+ observeZoom135();check(observeZoomTarget135===2,'first zoom');observeZoom135();check(observeZoomTarget135===3,'nature macro');observeZoom135();check(observeZoomTarget135===1,'return overview');
+ check(JSON.stringify(s)===natureSave149,'nature read-only simulation');
+ const natureCv149=natureCache149.get('0|Rot');reduceObserve149();check(observeMode149==='detail'&&natureCv149.width===1&&natureState149==='idle','nature automatic fallback and release');
+ observeQuality135('eco');check(observeMode149==='eco'&&observeEco135,'explicit economy switch');
+ t.animals=oldAnimals149;
+
  document.getElementById('observeBtn10').click();
  check(!observeMode10 && !observeScene135 && observeSprites135.size===0,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
