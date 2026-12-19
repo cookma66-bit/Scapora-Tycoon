@@ -154,6 +154,11 @@ try {
  const fish1413=[animal('endler','Tiger','m'),animal('endler','Tiger','w'),animal('betta','Royal Blue','m'),animal('betta','Royal Blue','w'),animal('platy','Sunset','m'),animal('platy','Wagtail','w'),animal('sword','Roter Schwertträger','m'),animal('sword','Roter Schwertträger','w')];
  t.animals=fish1413;const fishSave1413=JSON.stringify(s);observeQuality135('nature');observePaused135=true;
  const page1413=naturePages1413.fish;
+ const waitSheet18=page=>page.state==='ready'?Promise.resolve():new Promise((resolve,reject)=>{
+  page.img.addEventListener('load',resolve,{once:true});page.img.addEventListener('error',()=>reject(Error('Betta sheet decode')),{once:true});
+ });
+ await Promise.all([naturePages1413.long,naturePages1413.short].map(waitSheet18));
+ check(naturePages1413.long.img?.naturalHeight===1536&&naturePages1413.short.img?.naturalWidth===1024,'both Betta sheets loaded on demand');
  if(page1413.state!=='ready'){const img=page1413.img;await new Promise((resolve,reject)=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',()=>reject(Error('fish atlas decode')),{once:true});if(page1413.state==='ready')resolve();});}
  check(page1413.state==='ready'&&page1413.img.naturalHeight===1760&&naturePages1413.base.state==='idle'&&natureAtlas149===null,'fish-only lazy atlas loading');
  check(fish1413.every((a,i)=>natureRow1412(a)===8+i),'eight independent fish sex and species IDs');
@@ -162,6 +167,27 @@ try {
  const fishFrames1413=natureFrames149;for(let i=0;i<6;i++)drawObservation135(14000+i*60);
  check(natureCache149.size===8&&fish1413.every(a=>natureCache149.has(natureKey1412(a)))&&natureFrames149>fishFrames1413,'all eight fish textures rendered');
  check(JSON.stringify(s)===fishSave1413,'fish rendering read-only');
+ // The Betta rig must preserve sex, fin type and stable individual markings.
+ const registered18=new Set(),sample18=fish1413[2],day18={...t,bettaBed139:true,lightView10:'day'};
+ for(const fin of Object.keys(bettaFinOptions1414))for(const sex of ['m','w']){
+  const fish=bettaApply1414(animal('betta','Koi',sex),bettaFounder1414('Koi',fin,true)),rig=bettaRig18(fish);
+  registered18.add([rig.kind,rig.row,rig.side].join('|'));
+  const texture=textureBetta18(fish,naturePages1413[rig.kind].img),pixels=texture.getContext('2d');
+  check(pixels.getImageData(rig.gill-30,rig.y,1,1).data[3]>120&&!pixels.getImageData(0,0,1,1).data[3],'registered opaque fish, transparent margins '+fin+' '+sex);
+  texture.width=texture.height=1;
+ }
+ check(registered18.size===16,'16 independent Betta silhouettes');
+ check(natureKey1412(sample18)!==natureKey1412({...sample18,id:'other18'})&&bettaRig18(sample18).mark===bettaRig18(JSON.parse(JSON.stringify(sample18))).mark,'individual markings persist');
+ const at18=phase=>observationPosition135(sample18,46+phase-bettaRig18(sample18).mark*46,day18);
+ check(at18(6).flare18>.98&&at18(20).rest18>.98&&at18(34).air18>.98&&at18(34).y<at18(6).y,'display, rest and breathing');
+ const fc18=raster11(520,384),ctx18=fc18.getContext('2d'),texture18=natureCache149.get(natureKey1412(sample18));
+ poseBetta18(ctx18,texture18,0);const before18=fc18.toDataURL();ctx18.clearRect(0,0,520,384);poseBetta18(ctx18,texture18,1,1);
+ check(before18!==fc18.toDataURL(),'animated fins and operculum');
+ observeCam135.z=3;observeZoomTarget135=3;observeFocus135=sample18.id;
+ drawObservation135(1000*(80-bettaRig18(sample18).mark*46));
+ check(observePositions135.find(p=>p.a===sample18)?.air18>.95&&observeCam135.z===3,'macro air sequence');
+ observeFocus135=null;observeZoomTarget135=1;observeCam135={x:360,y:202.5,z:1};
+ check(JSON.stringify(s)===fishSave1413,'Betta motion preserves simulation');
  // Load the other page only when the tank contains an animal that uses it.
  t.animals=[...fish1413,g149];const keepFish1413=page1413.img;ensureNature149();
  if(naturePages1413.base.state!=='ready'){const img=natureAtlas149;await new Promise((resolve,reject)=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',()=>reject(Error('base atlas decode')),{once:true});if(naturePages1413.base.state==='ready')resolve();});}
@@ -281,7 +307,9 @@ try {
  document.getElementById('bettaOffer1414').value=bettaOffer.value;document.getElementById('bettaShopSex1414').value='m';document.getElementById('bettaShopFin1414').value='crown';document.getElementById('bettaShopDumbo1414').checked=true;
  document.getElementById('bettaShopDumbo1414').dispatchEvent(new Event('change',{bubbles:true}));
  const shopPreview17=document.getElementById('shopBetta17');
- check(document.getElementById('bettaCaption17').textContent.includes('Crowntail · Dumbo · Royal Blue')&&shopPreview17.getContext('2d').getImageData(287,110,1,1).data[3]>0,'live shop preview');
+ check(document.getElementById('bettaCaption17').textContent.includes('Crowntail · Dumbo · Royal Blue')&&shopPreview17.getContext('2d').getImageData(318,169,1,1).data[3]>0,'live shop preview');
+ for(let tries18=0;tries18<60&&document.getElementById('bettaDisplay18').hidden;tries18++)await new Promise(r=>setTimeout(r,10));
+ const show18=document.getElementById('bettaDisplay18');check(!show18.hidden,'shop portrait loaded');show18.click();check(show18.disabled,'display preview started');
  check(shopPreview17.getBoundingClientRect().right<=innerWidth+1,'portrait fits viewport');
  document.getElementById('bettaShopBuy1414').click();const fatherBetta=s.tanks[0].animals[0];
  check(fatherBetta?.type==='betta'&&bettaPhenotype1414(fatherBetta).fin==='crown'&&bettaPhenotype1414(fatherBetta).dumbo,'purchase uses selected morphology');
@@ -370,6 +398,8 @@ try {
 source = source.replace("<script>", "<script>window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(e.message));</script><script>",1)
 source = source.replace("</body>",test+"</body>",1)
 with tempfile.TemporaryDirectory() as tmp:
+    for kind in ("short","long"):
+        shutil.copyfile("app/src/main/assets/betta-"+kind+"-18.js",pathlib.Path(tmp)/("betta-"+kind+"-18.js"))
     path=pathlib.Path(tmp)/"test.html"
     path.write_text(source)
     result=subprocess.run([chrome,"--headless","--disable-gpu","--no-sandbox","--disable-dev-shm-usage","--no-first-run","--user-data-dir="+tmp+"/profile","--window-size=412,915","--virtual-time-budget=3000","--dump-dom",path.as_uri()],capture_output=True,text=True,timeout=60)
@@ -415,6 +445,8 @@ try{
 # Reuse the exact game source, but do not inject the portrait test into this page.
 landscape_source = source.replace(test, landscape_test, 1)
 with tempfile.TemporaryDirectory() as tmp:
+    for kind in ("short","long"):
+        shutil.copyfile("app/src/main/assets/betta-"+kind+"-18.js",pathlib.Path(tmp)/("betta-"+kind+"-18.js"))
     path=pathlib.Path(tmp)/"landscape.html"
     path.write_text(landscape_source)
     result=subprocess.run([chrome,"--headless","--disable-gpu","--no-sandbox","--disable-dev-shm-usage","--no-first-run","--user-data-dir="+tmp+"/profile","--window-size=915,412","--virtual-time-budget=2000","--dump-dom",path.as_uri()],capture_output=True,text=True,timeout=60)
