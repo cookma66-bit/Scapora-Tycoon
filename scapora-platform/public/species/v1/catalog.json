@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3,
+  "revision": 4,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -110,7 +110,12 @@
       "scientificName": "Neocaridina davidi",
       "category": "shrimp",
       "aliases": [
-        "Neocaridina davidi"
+        "Neocaridina davidi",
+        "Rückenstrichgarnele",
+        "Neocaridina heteropoda",
+        "Red Cherry",
+        "Red Fire",
+        "Kirschgarnele"
       ],
       "morphs": [
         {
@@ -174,13 +179,47 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Red Sakura und Blue Dream sind Zuchtformen derselben Art. Hältst du verschiedene Farblinien zusammen, kann ein Teil der Nachkommen wieder die unauffällige Wildfärbung zeigen.",
+      "care": {
+        "temperatureC": [
+          16,
+          28
+        ],
+        "ph": [
+          6,
+          8.5
+        ],
+        "ghD": [
+          5,
+          30
+        ],
+        "khD": [
+          3,
+          20
+        ],
+        "minTankLiters": 20,
+        "adultSizeCm": 3,
+        "diet": "Die Tiere weiden Biofilme ab. Herbstlaub und kleine Portionen Garnelenfutter ergänzen den Aufwuchs.",
+        "breeding": "Nach etwa vier bis sechs Wochen entlässt das Weibchen fertig entwickelte Junggarnelen.",
+        "social": "Friedlich und gesellig. Moose geben Jungtieren Deckung.",
+        "scope": "Für die Temperatur ist der von Garnelenhaus genannte Optimalbereich angegeben. Die übrigen Werte beschreiben die Spannweite der Quelle."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Garnelenhaus · Neocaridina davidi",
+            "url": "https://www.garnelenhaus.de/wiki/neocaridina-davidi",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelenhaus · Geschlechtsbestimmung bei Garnelen",
+            "url": "https://www.garnelenhaus.de/wiki/geschlechtsbestimmung-bei-garnelen",
+            "checkedAt": "2026-12-19"
+          }
+        ]
       },
       "illustration": {
         "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
@@ -191,6 +230,39 @@
             "row": 2
           }
         ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Ostasien, unter anderem Taiwan und Ostchina.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/neocaridina-davidi"
+          ]
+        },
+        "groupSize": {
+          "value": "Garnelenhaus empfiehlt mindestens fünf Tiere.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/neocaridina-davidi"
+          ]
+        },
+        "lifespan": {
+          "value": "Etwa zwei Jahre.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/neocaridina-davidi"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Weibchen haben einen stärker gerundeten Hinterleib. Ein Eifleck im Nacken oder Eier an den Schwimmbeinen sind verlässlichere Merkmale als die Farbe. Männchen bleiben meist schlanker.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/neocaridina-davidi",
+            "https://www.garnelenhaus.de/wiki/geschlechtsbestimmung-bei-garnelen"
+          ]
+        },
+        "specialNotes": {
+          "value": "Wer eine bestimmte Farbe erhalten möchte, hält die Zuchtlinien getrennt.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/neocaridina-davidi"
+          ]
+        }
       }
     },
     {
@@ -384,7 +456,11 @@
       "name": "Neonsalmler",
       "scientificName": "Paracheirodon innesi",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Neonfisch",
+        "Neon Tetra",
+        "Blauer Neonsalmler"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -395,13 +471,59 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Beim Neonsalmler leuchtet vor allem die hintere Körperhälfte rot. Beim Roten Neon reicht das Rot deutlich weiter nach vorn.",
+      "care": {
+        "temperatureC": [
+          21,
+          25
+        ],
+        "ph": [
+          4,
+          7.5
+        ],
+        "ghD": [
+          1,
+          12
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3,
+        "diet": "Feines Trockenfutter im Wechsel mit Wasserflöhen und kleinen Mückenlarven.",
+        "breeding": "Eier fallen zwischen feine Pflanzen. Die erwachsenen Fische können den Laich fressen.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Paracheirodon innesi",
+            "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Amazonasgebiet in Peru, Kolumbien und Brasilien.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+          ]
+        },
+        "habitat": {
+          "value": "Saure Waldbäche mit schattigen Bereichen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+          ]
+        },
+        "specialNotes": {
+          "value": "Beim Vergleich mit dem Roten Neon auch die Temperatur beachten. Für den Neonsalmler nennt die Quelle einen kühleren Bereich.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+          ]
+        }
       }
     },
     {
@@ -409,7 +531,11 @@
       "name": "Zebrabärbling",
       "scientificName": "Danio rerio",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Zebrafisch",
+        "Zebra Danio",
+        "Brachydanio rerio"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -428,13 +554,65 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die waagerechten Streifen lassen sich gut verfolgen, wenn der ganze Trupp die Richtung wechselt. Für diesen aktiven Schwimmer ist vor allem die Beckenlänge wichtig.",
+      "care": {
+        "temperatureC": [
+          18,
+          25
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": [
+          5,
+          20
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 5,
+        "diet": "Kleine Insekten, Wasserflöhe und passendes Trockenfutter.",
+        "breeding": "Die Eier werden verstreut. Die Eltern betreiben keine Brutpflege.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Danio rerio",
+            "url": "https://www.seriouslyfish.com/species/danio-rerio",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Indien und Bangladesch.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-rerio"
+          ]
+        },
+        "habitat": {
+          "value": "Unter anderem flache, strömungsarme Gewässer und Reisfelder.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-rerio"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Für eine kleine Gruppe nennt die Quelle mindestens 90 × 30 cm Grundfläche.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-rerio"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Ausgewachsene Weibchen sind meist etwas größer und rundlicher als Männchen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-rerio"
+          ]
+        }
       }
     },
     {
@@ -774,10 +952,14 @@
     },
     {
       "id": "sc-0012",
-      "name": "Dornauge",
+      "name": "Halbgebändertes Dornauge",
       "scientificName": "Pangio semicincta",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Dornauge",
+        "Gebändertes Dornauge",
+        "Kuhli Loach"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -789,19 +971,83 @@
         },
         {
           "id": "m-002",
-          "name": "Dunkelbraun",
+          "name": "Dunkelbraun (alter Spieleintrag, Zuordnung offen)",
           "swatches": [
             "#4f3427"
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Dunkle Querbänder auf hellem Grund sind typisch. Die Zeichnung variiert von Tier zu Tier. Einfarbig braune Dornaugen sind im Atlas separat unter Pangio oblonga zu finden.",
+      "care": {
+        "temperatureC": [
+          21,
+          26
+        ],
+        "ph": [
+          3.5,
+          7
+        ],
+        "ghD": [
+          0,
+          8
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 10,
+        "diet": "Beim Durchsieben des Bodens findet die Schmerle kleine Wirbellose. Sinkendes Futter mit Wasserflöhen oder Artemia ergänzen.",
+        "breeding": null,
+        "social": "Mehrere Tiere ruhen oft dicht beieinander im selben Versteck.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "„Dunkelbraun“ bleibt für ältere Spielstände als Bezeichnung erhalten. Die Zuordnung zu dieser Art ist ungeklärt.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Pangio semicincta",
+            "url": "https://www.seriouslyfish.com/species/pangio-semicincta",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "groupSize": {
+          "value": "Mindestens fünf bis sechs Tiere derselben Art.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        },
+        "origin": {
+          "value": "Malaiische Halbinsel, Sumatra und Borneo.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        },
+        "habitat": {
+          "value": "Flache Waldbäche und Sümpfe mit Laub am Grund.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        },
+        "zone": {
+          "value": "Am Boden und zeitweise im Sand.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Ausgewachsene Weibchen sind meist etwas größer und fülliger.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        },
+        "specialNotes": {
+          "value": "Weicher Sand ermöglicht das Eingraben. Ansaugöffnungen sichern und das Aquarium lückenlos abdecken.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-semicincta"
+          ]
+        }
       }
     },
     {
@@ -809,7 +1055,12 @@
       "name": "Bienengarnele",
       "scientificName": "Caridina logemanni",
       "category": "shrimp",
-      "aliases": [],
+      "aliases": [
+        "Bee Shrimp",
+        "Bienen-Garnele",
+        "Red Bee",
+        "Black Bee"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -850,13 +1101,36 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die Wildform zeigt orange, schwarze und weiße Bereiche. Die Farbintensität kann sich je nach Futter und Wasser verändern.",
+      "care": {
+        "temperatureC": [
+          20,
+          25
+        ],
+        "ph": [
+          6,
+          7
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3,
+        "diet": "Laub, Algen sowie feine Flocken und Granulat. Jungtiere finden zwischen Moos und Mulm feine Nahrung.",
+        "breeding": "Nach etwa vier Wochen schlüpfen bereits fertig entwickelte Junggarnelen.",
+        "social": "Friedlich gegenüber Artgenossen.",
+        "scope": "Die Temperatur bezieht sich auf den Optimalbereich laut Wirbellose.de. Einzelne Erfahrungswerte zur Wasserhärte sind keine allgemeine Empfehlung."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Wirbellose.de · Caridina logemanni",
+            "url": "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
       },
       "illustration": {
         "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
@@ -867,6 +1141,26 @@
             "row": 4
           }
         ]
+      },
+      "facts": {
+        "habitat": {
+          "value": "Im Aquarium bieten Javamoos, Pflanzen und Laub viele Flächen zum Abweiden.",
+          "sourceUrls": [
+            "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Weibchen werden bis etwa 3 cm groß und haben seitlich einen tiefer reichenden Panzer. Männchen bleiben meist bei etwa 2,5 cm.",
+          "sourceUrls": [
+            "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Die Angaben beziehen sich auf Caridina logemanni. Aus dem Handelsnamen einer Zuchtlinie allein lässt sich ihre Abstammung nicht sicher ableiten.",
+          "sourceUrls": [
+            "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/"
+          ]
+        }
       }
     },
     {
@@ -874,7 +1168,12 @@
       "name": "Amanogarnele",
       "scientificName": "Caridina multidentata",
       "category": "shrimp",
-      "aliases": [],
+      "aliases": [
+        "Amano-Garnele",
+        "Yamatonuma",
+        "Yamato-Garnele",
+        "Caridina japonica"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -884,13 +1183,42 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die durchscheinende Amanogarnele trägt Reihen kleiner brauner Flecken. Im Vergleich zu vielen Zwerggarnelen nutzt sie deutlich mehr freien Schwimmraum.",
+      "care": {
+        "temperatureC": [
+          16,
+          28
+        ],
+        "ph": [
+          6,
+          8.5
+        ],
+        "ghD": [
+          5,
+          30
+        ],
+        "khD": [
+          3,
+          20
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 6,
+        "diet": "Neben Aufwuchs und Laub auch geeignetes Garnelenfutter anbieten.",
+        "breeding": "Die Larven brauchen für ihre Entwicklung salzhaltiges Wasser. Im reinen Süßwasser bleibt der Nachwuchs aus.",
+        "social": "Aktiver Gruppenbewohner.",
+        "scope": "Für die Temperatur ist der von Garnelenhaus genannte Optimalbereich angegeben. Die übrigen Werte beschreiben die Spannweite der Quelle."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Garnelenhaus · Caridina multidentata",
+            "url": "https://www.garnelenhaus.de/wiki/amanogarnele",
+            "checkedAt": "2026-12-19"
+          }
+        ]
       },
       "illustration": {
         "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
@@ -901,6 +1229,38 @@
             "row": 6
           }
         ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Japan, Taiwan und Südchina.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/amanogarnele"
+          ]
+        },
+        "groupSize": {
+          "value": "Garnelenhaus empfiehlt mindestens acht Tiere.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/amanogarnele"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Ab 80 cm Beckenlänge, besser 100 cm.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/amanogarnele"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Am unteren Hinterleib tragen Weibchen häufig eine Reihe aus länglichen Strichen und Punkten. Männchen zeigen dort meist einzelne Punkte.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/amanogarnele"
+          ]
+        },
+        "compatibility": {
+          "value": "Sehr junge Fische oder kleine Garnelen können erbeutet werden.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/amanogarnele"
+          ]
+        }
       }
     },
     {
@@ -1150,7 +1510,11 @@
       "name": "Honiggurami",
       "scientificName": "Trichogaster chuna",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Honigfadenfisch",
+        "Honey Gourami",
+        "Colisa chuna"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1167,13 +1531,62 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Der Honiggurami nimmt an der Wasseroberfläche Luft auf. Sein Labyrinthorgan ermöglicht ihm, den darin enthaltenen Sauerstoff zu nutzen.",
+      "care": {
+        "temperatureC": [
+          23,
+          28
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 5,
+        "diet": "Feine Flocken, kleines Granulat und gelegentlich Lebend- oder Frostfutter.",
+        "breeding": "Das Männchen verankert ein Schaumnest zwischen Schwimmpflanzen und sammelt die Eier darin.",
+        "social": "Meist friedlich. Pflanzen bieten Rückzugsorte und schirmen die Tiere voneinander ab.",
+        "scope": "Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Aquarium Co-Op · Trichogaster chuna",
+            "url": "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Indien und Bangladesch.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami"
+          ]
+        },
+        "habitat": {
+          "value": "Pflanzenreiche Gewässer mit geringer Strömung.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Beim balzenden Männchen können sich Kehle und Bauch blauschwarz färben.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami"
+          ]
+        },
+        "specialNotes": {
+          "value": "Im Handel wird auch Trichogaster labiosa als „Sunset“ angeboten. Diese Art wird deutlich größer.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami"
+          ]
+        }
       }
     },
     {
@@ -1269,6 +1682,993 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      }
+    },
+    {
+      "id": "sc-0026",
+      "name": "Braunes Dornauge",
+      "scientificName": "Pangio oblonga",
+      "category": "fish",
+      "aliases": [
+        "Schwarzes Dornauge",
+        "Zimtdornauge",
+        "Black Kuhli Loach",
+        "Java Loach",
+        "Schokoladendornauge"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Einfarbig braun",
+          "swatches": [
+            "#795341",
+            "#43332c"
+          ]
+        }
+      ],
+      "description": "Diesem schlanken Bodenfisch fehlen die auffälligen Querbänder des Halbgebänderten Dornauges. Unter dem Namen Pangio oblonga werden möglicherweise mehrere nahe verwandte Arten geführt.",
+      "care": {
+        "temperatureC": [
+          21,
+          26
+        ],
+        "ph": [
+          3.5,
+          7
+        ],
+        "ghD": [
+          0,
+          8
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 8,
+        "diet": "Kleine Krebstiere und Insektenlarven aus dem Boden. Im Aquarium sinkendes Futter mit feinem Lebend- oder Frostfutter kombinieren.",
+        "breeding": null,
+        "social": "Die Tiere suchen gemeinsam enge Ruheplätze auf.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Pangio oblonga",
+            "url": "https://www.seriouslyfish.com/species/pangio-oblonga",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "groupSize": {
+          "value": "Mindestens fünf bis sechs Tiere derselben Art.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        },
+        "origin": {
+          "value": "Unter anderem Java, Sumatra, Borneo, Malaysia und Thailand.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        },
+        "zone": {
+          "value": "Bodenzone. Das Tier kann vollständig im Sand verschwinden.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        },
+        "habitat": {
+          "value": "Laub und Wurzeln bieten Deckung über weichem Sand.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Weibchen sind meist kräftiger. Bei reifen Männchen verdickt sich der erste Brustflossenstrahl.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        },
+        "specialNotes": {
+          "value": "Feinen Sand verwenden, Filtereinläufe schützen und Lücken in der Abdeckung schließen. Eine braune Färbung allein reicht zur sicheren Bestimmung nicht aus.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/pangio-oblonga"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0027",
+      "name": "Roter Neon",
+      "scientificName": "Paracheirodon axelrodi",
+      "category": "fish",
+      "aliases": [
+        "Kardinaltetra",
+        "Cardinal Tetra",
+        "Kardinalsalmler"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Rot und Blau",
+          "swatches": [
+            "#137adf",
+            "#ee2337"
+          ]
+        }
+      ],
+      "description": "Der rote Streifen reicht vom Schwanz weit nach vorn unter das leuchtende Blau. Beim ähnlichen Neonsalmler bleibt die vordere Bauchpartie weitgehend silbrig.",
+      "care": {
+        "temperatureC": [
+          23,
+          29
+        ],
+        "ph": [
+          3.5,
+          7.5
+        ],
+        "ghD": [
+          1,
+          12
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3.5,
+        "diet": "Kleine Wasserflöhe und Mückenlarven ergänzen feines Trockenfutter.",
+        "breeding": "Feine Pflanzen bieten Laichplätze. Die Eier benötigen Schutz vor den Elterntieren.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Paracheirodon axelrodi",
+            "url": "https://www.seriouslyfish.com/species/paracheirodon-axelrodi",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Einzugsgebiete von Rio Negro und Orinoco in Südamerika.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-axelrodi"
+          ]
+        },
+        "habitat": {
+          "value": "Beschattete, weiche und häufig saure Gewässer.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-axelrodi"
+          ]
+        },
+        "specialNotes": {
+          "value": "Tiere aus dem Rio Negro und dem Orinoco können sich im Verlauf des blauen Streifens und im Rotanteil unterscheiden.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/paracheirodon-axelrodi"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0028",
+      "name": "Funkensalmler",
+      "scientificName": "Hyphessobrycon amandae",
+      "category": "fish",
+      "aliases": [
+        "Feuertetra",
+        "Erdbeersalmler",
+        "Ember Tetra",
+        "Amanda-Salmler"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Glutorange",
+          "swatches": [
+            "#ea6928",
+            "#f5ac48"
+          ]
+        }
+      ],
+      "description": "Zwischen Pflanzen fällt der kleine Salmler durch seine orange Färbung auf. In einer größeren Gruppe trauen sich die Tiere häufiger ins freie Wasser.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          5,
+          7
+        ],
+        "ghD": [
+          1,
+          10
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 2,
+        "diet": "Sehr kleine Futterpartikel anbieten, etwa Artemia-Nauplien und feines Trockenfutter.",
+        "breeding": "Die Eier werden verstreut. Die Eltern betreiben keine Brutpflege.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Hyphessobrycon amandae",
+            "url": "https://www.seriouslyfish.com/species/hyphessobrycon-amandae",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Rio das Mortes im brasilianischen Bundesstaat Mato Grosso.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
+          ]
+        },
+        "zone": {
+          "value": "Mittlere bis obere Wasserschichten.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
+          ]
+        },
+        "compatibility": {
+          "value": "Ruhige, ähnlich kleine Arten sind geeignete Nachbarn.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Männchen werden zur Balz farbintensiver. Reife Weibchen sind rundlicher.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0029",
+      "name": "Perlhuhnbärbling",
+      "scientificName": "Danio margaritatus",
+      "category": "fish",
+      "aliases": [
+        "Galaxy Rasbora",
+        "Celestichthys margaritatus",
+        "Galaxy-Zwergbärbling",
+        "Celestial Pearl Danio"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Perlenzeichnung",
+          "swatches": [
+            "#303f55",
+            "#f8dc9c",
+            "#e24d32"
+          ]
+        }
+      ],
+      "description": "Helle Punkte auf dunklem Körper und rot gezeichnete Flossen machen den Perlhuhnbärbling gut erkennbar. Rivalisierende Männchen zeigen bei ihren Auseinandersetzungen besonders viel Rot.",
+      "care": {
+        "temperatureC": [
+          20,
+          26
+        ],
+        "ph": [
+          6.5,
+          7.5
+        ],
+        "ghD": [
+          5,
+          15
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 2.1,
+        "diet": "Langsam sinkendes Kleinfutter anbieten. Die Tiere holen Futter nur selten direkt von der Oberfläche.",
+        "breeding": "Die Eier werden verstreut. Die Eltern betreiben keine Brutpflege.",
+        "social": "Männchen tragen kleine Rangkämpfe aus. Dichte Pflanzen unterbrechen den Sichtkontakt.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Danio margaritatus",
+            "url": "https://www.seriouslyfish.com/species/danio-margaritatus/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "groupSize": {
+          "value": "Seriously Fish empfiehlt nach Möglichkeit 20 oder mehr Tiere bei ausreichendem Platz.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-margaritatus/"
+          ]
+        },
+        "origin": {
+          "value": "Shan-Staat in Myanmar und Nordthailand.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-margaritatus/"
+          ]
+        },
+        "habitat": {
+          "value": "Flache, pflanzenreiche Gewässer.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-margaritatus/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Beim Männchen ist das Rot in den Flossen meist kräftiger. Weibchen wirken fülliger.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/danio-margaritatus/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0030",
+      "name": "Moskitobärbling",
+      "scientificName": "Boraras brigittae",
+      "category": "fish",
+      "aliases": [
+        "Mosquito-Zwergbärbling",
+        "Moskitorasbora",
+        "Chili Rasbora",
+        "Chilli Rasbora",
+        "Moskitobärblinge"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Rot mit Längsband",
+          "swatches": [
+            "#df3e31",
+            "#213542"
+          ]
+        }
+      ],
+      "description": "Der winzige Bärbling trägt einen dunklen Längsstreifen auf rotem Grund. Zur Laichzeit verteidigen einzelne Männchen vorübergehend kleine Bereiche.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          4,
+          7
+        ],
+        "ghD": [
+          1,
+          10
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 2,
+        "diet": "Winziges Lebend- und Frostfutter mit fein zerriebenen Flocken kombinieren.",
+        "breeding": "Die Tiere geben wiederholt kleine Mengen Eier ab. Es folgt keine Brutpflege.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Boraras brigittae",
+            "url": "https://www.seriouslyfish.com/species/boraras-brigittae/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südwesten Borneos.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/boraras-brigittae/"
+          ]
+        },
+        "habitat": {
+          "value": "Schwarzwasserbäche und Tümpel in Torfsumpfwäldern.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/boraras-brigittae/"
+          ]
+        },
+        "compatibility": {
+          "value": "Die kleinen, scheuen Tiere passen am besten ins Artbecken oder zu anderen sehr kleinen, ruhigen Arten.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/boraras-brigittae/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Beim ähnlichen Boraras urophthalmoides sitzt am Schwanzstiel ein deutlicher dunkler Fleck.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/boraras-brigittae/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0031",
+      "name": "Keilfleckbärbling",
+      "scientificName": "Trigonostigma heteromorpha",
+      "category": "fish",
+      "aliases": [
+        "Keilfleckrasbora",
+        "Rasbora heteromorpha",
+        "Harlequin Rasbora"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Kupfer mit Keilfleck",
+          "swatches": [
+            "#d88656",
+            "#222631"
+          ]
+        }
+      ],
+      "description": "Ein dunkler Keil zieht sich über die hintere Flanke zum Schwanzstiel. Besonders gut lässt sich das Balzverhalten unter breiten Blättern beobachten.",
+      "care": {
+        "temperatureC": [
+          21,
+          28
+        ],
+        "ph": [
+          5,
+          7.5
+        ],
+        "ghD": [
+          1,
+          12
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 4.5,
+        "diet": "Kleine Krebstiere, Würmer und Insekten sowie passendes Trockenfutter.",
+        "breeding": "Das Paar heftet Eier an die Unterseite breiter Blätter und bewacht sie anschließend nicht.",
+        "social": "Die Quelle empfiehlt eine Gruppe von mindestens acht bis zehn Tieren.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Trigonostigma heteromorpha",
+            "url": "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Unter anderem Südthailand, die Malaiische Halbinsel und Singapur.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/"
+          ]
+        },
+        "habitat": {
+          "value": "Beschattete Bäche mit Zweigen und Laub am Grund.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Breitblättrige Pflanzen bieten Laichplätze. Freie Bereiche lassen der Gruppe Platz zum Schwimmen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0032",
+      "name": "Mosaikfadenfisch",
+      "scientificName": "Trichopodus leerii",
+      "category": "fish",
+      "aliases": [
+        "Trichogaster leerii",
+        "Perlfadenfisch",
+        "Pearl Gourami"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Perlmuster",
+          "swatches": [
+            "#b9a98e",
+            "#f9ead1",
+            "#ca6030"
+          ]
+        }
+      ],
+      "description": "Die hellen Punkte auf Körper und Flossen erinnern an Perlen. Die langen Bauchflossen dienen dem Paar bei der Balz als Tastorgane.",
+      "care": {
+        "temperatureC": [
+          24,
+          30
+        ],
+        "ph": [
+          5.5,
+          8
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 12,
+        "diet": "Flocken mit Frost- und Lebendfutter abwechseln.",
+        "breeding": "Das Männchen baut zwischen Schwimmpflanzen ein Schaumnest und betreut das Gelege.",
+        "social": "Männchen verteidigen Reviere. Dichte Pflanzengruppen geben bedrängten Tieren Deckung.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Trichopodus leerii",
+            "url": "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Flowgrow · Trichopodus leerii",
+            "url": "https://www.flowgrow.de/db/fische/trichogaster-leerii",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Thailand, Malaysia, Borneo und Sumatra.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trichopodus-leerii/"
+          ]
+        },
+        "habitat": {
+          "value": "Tieflandsümpfe, teilweise in Küstennähe.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trichopodus-leerii/"
+          ]
+        },
+        "compatibility": {
+          "value": "Sehr unruhige oder aggressive Mitbewohner können die Tiere scheu machen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trichopodus-leerii/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Reife Männchen zeigen eine orange bis rote Kehle und verlängerte Rücken- und Afterflossen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/trichopodus-leerii/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0033",
+      "name": "Südamerikanischer Schmetterlingsbuntbarsch",
+      "scientificName": "Mikrogeophagus ramirezi",
+      "category": "fish",
+      "aliases": [
+        "Ramirezi",
+        "Ram Cichlid",
+        "Papiliochromis ramirezi",
+        "Schmetterlingsbuntbarsch"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Wildzeichnung",
+          "swatches": [
+            "#ecbf4f",
+            "#3ba8cc",
+            "#22202c"
+          ]
+        }
+      ],
+      "description": "Bei der Nahrungssuche nimmt der Zwergbuntbarsch feinen Bodengrund auf und sortiert Fressbares heraus. Zur Brutzeit verteidigt das Paar seinen Laichplatz.",
+      "care": {
+        "temperatureC": [
+          27,
+          30
+        ],
+        "ph": [
+          4,
+          7
+        ],
+        "ghD": [
+          1,
+          10
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 4,
+        "diet": "Kleine Wasserflöhe, Artemia und feines sinkendes Futter.",
+        "breeding": "Beide Eltern betreuen die Brut. Flache Steine oder breite Blätter dienen als Laichfläche.",
+        "social": "Junge Tiere leben gesellig. Bei der Paarbildung entstehen Reviere.",
+        "scope": "Größe als Standardlänge ohne Schwanzflosse. Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Mikrogeophagus ramirezi",
+            "url": "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Orinoco-Ebene in Venezuela und Kolumbien.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/"
+          ]
+        },
+        "zone": {
+          "value": "Zur Futtersuche überwiegend in Bodennähe.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Viele Weibchen zeigen einen rosa Bauchfleck. Bei Zuchtformen ist dieses Merkmal weniger zuverlässig.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Empfindlich gegenüber ungünstiger Wasserqualität. Erst in ein biologisch stabiles Aquarium einsetzen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0034",
+      "name": "Diamant-Regenbogenfisch",
+      "scientificName": "Melanotaenia praecox",
+      "category": "fish",
+      "aliases": [
+        "Neon-Regenbogenfisch",
+        "Zwergregenbogenfisch",
+        "Dwarf Neon Rainbowfish"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Blau mit farbigem Flossensaum",
+          "swatches": [
+            "#48a9c5",
+            "#dc5440"
+          ]
+        }
+      ],
+      "description": "Der Körper schimmert beim Wenden blau. In einer gemischten Gruppe fallen die unterschiedlich gefärbten Flossensäume besonders auf.",
+      "care": {
+        "temperatureC": [
+          22,
+          28
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 6,
+        "diet": "Flocken, Frost- und Lebendfutter abwechslungsreich anbieten.",
+        "breeding": "Substratlaicher.",
+        "social": "Ein aktiver Gruppenfisch, der freie Schwimmstrecken braucht.",
+        "scope": "Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Maidenhead Aquatics · Melanotaenia praecox",
+            "url": "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Flowgrow · Melanotaenia praecox",
+            "url": "https://www.flowgrow.de/db/fische/melanotaenia-praecox",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "groupSize": {
+          "value": "Maidenhead Aquatics nennt mindestens sechs Tiere.",
+          "sourceUrls": [
+            "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
+          ]
+        },
+        "origin": {
+          "value": "Mittleres Einzugsgebiet des Mamberamo im Norden Neuguineas.",
+          "sourceUrls": [
+            "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
+          ]
+        },
+        "zone": {
+          "value": "Mittlere und obere Wasserschichten.",
+          "sourceUrls": [
+            "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Männchen werden mit dem Alter hochrückiger und tragen eher rote Flossen. Die der Weibchen sind oft gelb bis orange mit silbrigem Rand.",
+          "sourceUrls": [
+            "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0035",
+      "name": "Molukken-Fächergarnele",
+      "scientificName": "Atyopsis moluccensis",
+      "category": "shrimp",
+      "aliases": [
+        "Molukkenfächergarnele",
+        "Bambusgarnele",
+        "Bamboo Shrimp",
+        "Radargarnele"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Braun mit Rückenstrich",
+          "swatches": [
+            "#95603d",
+            "#f4ddaa"
+          ]
+        }
+      ],
+      "description": "Die Garnele hält ihre Fächer in die Strömung und streift die eingefangenen Partikel am Mund ab. Oft sitzen mehrere Tiere nebeneinander an einer Wurzel.",
+      "care": {
+        "temperatureC": [
+          22,
+          30
+        ],
+        "ph": [
+          6.5,
+          8
+        ],
+        "ghD": [
+          6,
+          25
+        ],
+        "khD": [
+          3,
+          15
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 10,
+        "diet": "Feine schwebende Futterpartikel müssen die geöffneten Fächer erreichen. Ein Futterplatz in der Strömung ist entscheidend.",
+        "breeding": "Die Larven entwickeln sich in salzhaltigem Wasser. Erst als Junggarnelen kehren sie ins Süßwasser zurück.",
+        "social": "Friedlich, häufig in kleinen Gruppen an geeigneten Sitzplätzen.",
+        "scope": "Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Wirbellosen-Aquarium · Atyopsis moluccensis",
+            "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "zone": {
+          "value": "Angeströmte Kanten von Steinen und Wurzeln.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/"
+          ]
+        },
+        "compatibility": {
+          "value": "Ruhige Fische und friedliche Zwerggarnelen kommen als Mitbewohner infrage.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Die Brauntöne variieren. Der helle Rückenstrich ist besonders bei jungen Tieren gut sichtbar.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0036",
+      "name": "Blaue Monsterfächergarnele",
+      "scientificName": "Atya gabonensis",
+      "category": "shrimp",
+      "aliases": [
+        "Gabun-Fächergarnele",
+        "Gabunfächergarnele",
+        "Monster-Fächergarnele",
+        "Vampirgarnele",
+        "Vampire Shrimp"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Blaugrau",
+          "swatches": [
+            "#618ba1",
+            "#91a3ae"
+          ]
+        }
+      ],
+      "description": "Trotz ihrer kräftigen Beine lebt die große Garnele vom Filtern feiner Schwebstoffe. Neben blauen kommen auch graue und rötliche Tiere vor.",
+      "care": {
+        "temperatureC": [
+          24,
+          28
+        ],
+        "ph": [
+          6.5,
+          8
+        ],
+        "ghD": [
+          10,
+          20
+        ],
+        "khD": [
+          10,
+          20
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 16,
+        "diet": "Feines Schwebfutter mit der Strömung an erhöhten Sitzplätzen vorbeiführen.",
+        "breeding": "Die Larven brauchen zur Entwicklung Meerwasser.",
+        "social": "Friedlicher Filtrierer. Für jedes Tier sollte ein ausreichend großer Platz in der Strömung vorhanden sein.",
+        "scope": "Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Wirbellosen-Aquarium · Atya gabonensis",
+            "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "tankDimensions": {
+          "value": "Die Quelle nennt mindestens 80 cm, besser 100 cm Beckenlänge.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/"
+          ]
+        },
+        "zone": {
+          "value": "Auf stabilen Wurzeln und Steinen im Wasserstrom.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/"
+          ]
+        },
+        "compatibility": {
+          "value": "Mit friedlichen Fischen und anderen Wirbellosen kombinierbar.",
+          "sourceUrls": [
+            "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sc-0037",
+      "name": "Raubschnecke",
+      "scientificName": "Anentome helena",
+      "category": "snail",
+      "aliases": [
+        "Raubturmdeckelschnecke",
+        "Clea helena",
+        "Assassin Snail",
+        "Helena-Schnecke"
+      ],
+      "morphs": [
+        {
+          "id": "m-001",
+          "name": "Dunkel und Gelb geringelt",
+          "swatches": [
+            "#33261e",
+            "#e6bc52"
+          ]
+        }
+      ],
+      "description": "Diese Schnecke jagt andere Schnecken. Wer Posthornschnecken oder Rennschnecken erhalten möchte, sollte sie in einem getrennten Aquarium halten.",
+      "care": {
+        "temperatureC": [
+          18,
+          30
+        ],
+        "ph": [
+          7,
+          8.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3,
+        "diet": "Zur Beute gehören unter anderem Blasen- und Posthornschnecken. Auch nach dem Rückgang der Beutetiere braucht die Raubschnecke tierische Nahrung.",
+        "breeding": "Es gibt Männchen und Weibchen. Die Weibchen heften einzelne Eikapseln an feste Flächen.",
+        "social": null,
+        "scope": "Die Werte beschreiben die Spannweite der Quelle. Die Grenzwerte sind keine Zielwerte."
+      },
+      "images": [],
+      "review": {
+        "status": "partial",
+        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "sources": [
+          {
+            "title": "Garnelen Gümmer · Anentome helena",
+            "url": "https://www.garnelen-guemmer.de/raubschnecke-clea-helena",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "MolluscaBase · Anentome helena",
+            "url": "https://www.molluscabase.org/aphia.php?p=image&pic=160710",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südostasien, unter anderem Indonesien, Malaysia und Thailand.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/raubschnecke-clea-helena"
+          ]
+        },
+        "zone": {
+          "value": "Am und im Bodengrund. Feiner Sand erleichtert das Eingraben.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/raubschnecke-clea-helena"
+          ]
+        },
+        "compatibility": {
+          "value": "Auch andere Zierschnecken können erbeutet werden.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/raubschnecke-clea-helena"
+          ]
+        },
+        "specialNotes": {
+          "value": "Im Handel ist die Art auch unter Clea helena zu finden.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/raubschnecke-clea-helena",
+            "https://www.molluscabase.org/aphia.php?p=image&pic=160710"
+          ]
+        }
       }
     }
   ]

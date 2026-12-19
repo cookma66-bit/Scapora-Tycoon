@@ -44,3 +44,11 @@ Aktueller Stand in PRODUCT-ARCHITECTURE.md. Die gemeinsame Datenquelle ist der K
 Unter mobile mit JDK 17, Android SDK 35 und Gradle 8.11.1 den Befehl gradle :app:assembleDebug ausführen. Die Aufgabe bundleAtlas generiert den Android-Datenstand aus public. Keine Zugangsdaten, keine Play-Store-Signatur.
 
 Für Scapora und Tycoon zuerst public/shared/species-client.js und dann public/shared/atlas-source.js als Anwendungsressourcen einbinden. ScaporaAtlas.sync({snapshot, storage, signal}) lädt die aktuelle Revision mit Rückfall auf lokalen Katalog oder Snapshot. ScaporaAtlas.lookup(data, id) und ScaporaAtlas.tycoon(data, mapping, gameKey) greifen über dieselben Art-IDs zu. Für die Planung bleibt planningCare bei unbestätigten Angaben null.
+
+## Atlas 0.4.1 · Katalogrevision 4
+
+37 Artprofile, davon 22 mit Quellen und 15 Entwürfe. Neun Fische, zwei Garnelen und eine Schnecke ergänzen den Katalog. Sieben vorherige Entwürfe haben jetzt Quellen. Die 89 Farbeinträge enthalten auch Wildzeichnungen sowie eine ältere Spielbezeichnung. Eine Angabe zur Standardlänge schließt die Schwanzflosse aus.
+
+Schema 1 bleibt kompatibel. Die IDs sc-0026 bis sc-0037 stehen vorerst nur im Atlas. Alle 25 Tycoon-Verweise bleiben erhalten. sc-0012 bezeichnet weiterhin Pangio semicincta. Die historische Zuordnung sc-0012/m-002 bleibt auflösbar und ist ausdrücklich als ungeklärt markiert. Pangio oblonga besitzt die eigene ID sc-0026. Keine automatische Umdeutung alter Spielstände. Der Planer erhält bei teilgeprüften Einträgen weiterhin keine Haltungswerte.
+
+Der Standardbuild behält de.ceoka.scapora.atlas. Für einen unabhängigen Test neben einer anders signierten älteren APK erzeugt gradle :app:assembleDebug -PparallelPreview eine isolierte Installation mit der Endung .preview041 und eigener Merkliste.

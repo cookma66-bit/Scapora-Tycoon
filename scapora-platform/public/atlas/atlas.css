@@ -135,3 +135,4 @@ footer{padding:20px 0;font-size:12px;line-height:1.8}
 
 .sprite canvas{pointer-events:none}
 @media(max-width:500px){.paint{max-height:191px}}
+h1,.chips>span{overflow-wrap:anywhere;hyphens:auto}

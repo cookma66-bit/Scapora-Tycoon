@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
- <application android:allowBackup="false" android:label="Scapora Atlas" android:theme="@style/Atlas" android:icon="@drawable/atlas" android:usesCleartextTraffic="false" android:supportsRtl="true">
+ <application android:allowBackup="false" android:label="${atlasLabel}" android:theme="@style/Atlas" android:icon="@drawable/atlas" android:usesCleartextTraffic="false" android:supportsRtl="true">
   <activity android:name=".AtlasActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize">
    <intent-filter>
     <action android:name="android.intent.action.MAIN"/>
