@@ -1730,7 +1730,7 @@ function bettaInit1414(){
   const n=t.bettaNest1414;if(n&&(!['nest','eggs','larvae','return','cancel'].includes(n.stage)||!Number.isInteger(n.days)||n.days<0||n.days>5||!Number.isInteger(n.homeSlot)||!Number.isInteger(n.count)||n.count<0||n.count>9||!n.male||!n.female||!validParent138(n.male,'betta')||!validParent138(n.female,'betta')||!bettaValid1414(n.male.betta1414)||!bettaValid1414(n.female.betta1414)||!t.animals.some(a=>a.id===n.male.id&&a.type==='betta')))delete t.bettaNest1414;
  }
 }
-function bettaReserved1414(t){return s.tanks.some(x=>x!==t&&x.bettaNest1414?.homeSlot===t.rackSlot);}
+function bettaReserved1414(t){return Number.isInteger(t.rackSlot)&&s.tanks.some(x=>x!==t&&x.bettaNest1414&&x.bettaNest1414.homeSlot===t.rackSlot);}
 function bettaGuard1414(t,a){return t.bettaNest1414?.male.id===a.id;}
 function bettaParents1414(sex,t){return s.tanks.flatMap((home,i)=>home===t||home.quarantine||home.bettaNest1414||home.animals.length!==1||!safe(home)||health(home)<75?[]:home.animals.filter(a=>a.type==='betta'&&a.sex===sex&&mature(a)&&!a.ill&&!a.cooldown&&!bettaGuard1414(home,a)&&fits(home,species.betta)).map(a=>({a,home,i})));}
 function bettaPairReason1414(t,m,f){

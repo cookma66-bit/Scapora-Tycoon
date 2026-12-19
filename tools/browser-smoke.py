@@ -271,6 +271,27 @@ try {
  check(!alertNeed148(d147)&&!document.querySelector('#alerts09 button[data-alert-tank="'+destIdx147+'"]'),'resolved alert removed');
  check(s.cash===cash148&&s.day===day148,'alerts do not spend money or advance time');
 
+ // 0.14.14: real DOM shop configurator, genetics and controlled nesting.
+ const originalBettaState=s; s=fresh(); s.cash=500;
+ const bt=(role='mixed')=>{let t=makeTank(54,true);t.decor={substrate:'sand',back:'green',wood:false,rocks:true};t.eggs=[];t.role09=role;t.plants=3;t.bettaBed139=true;return t;};
+ s.tanks=[bt(),bt(),bt('breed')];s.active=0;init04();s.career.room=true;
+ tab('shop');document.getElementById('shopCategory').value='all';document.getElementById('shopFits131').checked=false;document.getElementById('speciesSearch').value='Kampffisch';renderShop08();
+ check(document.getElementById('bettaOffer1414')?.options.length===17,'compact betta color selector');
+ const bettaOffer=[...document.getElementById('bettaOffer1414').options].find(o=>o.textContent.startsWith('Royal Blue'));
+ document.getElementById('bettaOffer1414').value=bettaOffer.value;document.getElementById('bettaShopSex1414').value='m';document.getElementById('bettaShopFin1414').value='crown';document.getElementById('bettaShopDumbo1414').checked=true;
+ document.getElementById('bettaShopBuy1414').click();const fatherBetta=s.tanks[0].animals[0];
+ check(fatherBetta?.type==='betta'&&bettaPhenotype1414(fatherBetta).fin==='crown'&&bettaPhenotype1414(fatherBetta).dumbo,'purchase uses selected morphology');
+ const motherBetta=bettaApply1414(animal('betta','Royal Blue','w'),bettaFounder1414('Royal Blue','hmpk'));s.tanks[1].animals=[motherBetta];
+ check(bettaBlueOdds1414(fatherBetta,motherBetta)['Royal Blue']===50,'blue genetics');
+ s.active=2;tab('aquarium');switchAq134('breed');if(!aqExpanded134.has('breeding'))toggleAq134('breeding');render();
+ check(document.getElementById('bettaMale1414')&&document.getElementById('bettaFemale1414'),'bubble nest parent selection UI');
+ document.getElementById('bettaMale1414').value=fatherBetta.id;document.getElementById('bettaFemale1414').value=motherBetta.id;bettaPreview1414();
+ check(document.getElementById('bettaPreview1414').textContent.includes('25 % Steel Blue'),'blue prognosis');
+ const confirmBetta=window.confirm;window.confirm=()=>true;startBetta1414();window.confirm=confirmBetta;
+ check(bettaReserved1414(s.tanks[0])&&T().animals.includes(fatherBetta)&&s.tanks[1].animals.includes(motherBetta),'controlled pairing reserves single home');
+ for(let i=0;i<4;i++)check(bettaTick1414()===0,'no earlier fry');
+ check(bettaTick1414()>=5&&s.tanks[0].animals.includes(fatherBetta)&&T().animals.every(a=>a.origin==='Nachzucht'&&bettaValid1414(a.betta1414)),'return and inherited fry');
+ s=originalBettaState;
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
 } catch(e){document.body.dataset.smoke='FAIL';document.body.dataset.smokeError=String(e.stack||e);}
