@@ -291,6 +291,26 @@ try {
  check(bettaReserved1414(s.tanks[0])&&T().animals.includes(fatherBetta)&&s.tanks[1].animals.includes(motherBetta),'controlled pairing reserves single home');
  for(let i=0;i<4;i++)check(bettaTick1414()===0,'no earlier fry');
  check(bettaTick1414()>=5&&s.tanks[0].animals.includes(fatherBetta)&&T().animals.every(a=>a.origin==='Nachzucht'&&bettaValid1414(a.betta1414)),'return and inherited fry');
+ // 0.14.15: targeted sale by sex, exact price and no silent switch after selling all males.
+ const saleTank=bt(),maleSale=animal('guppy','Gold','m',150),femaleSale=animal('guppy','Gold','w',150),protectedMale=animal('guppy','Gold','m',150);
+ protectedMale.protected=true;s.tanks=[saleTank];s.active=0;saleTank.animals=[maleSale,femaleSale,protectedMale];init04();
+ saleFilter09='all';saleSearch09='guppy gold';saleTank131=0;salePage131=0;marketView131='sell';tab('market');
+ const ciSale=species.guppy.colors.indexOf('Gold'),selectSale=()=>document.getElementById('saleSex1415_guppy_'+ciSale);
+ check(selectSale()&&selectSale().options.length===4,'sex filter available per sale group');
+ check(document.getElementById('selllist').textContent.includes('♂ 1 · ♀ 1'),'available count by sex excludes protected');
+ selectSale().value='m';selectSale().dispatchEvent(new Event('change'));
+ check(document.querySelector('#selllist select[aria-label="Stückzahl"]').options.length===1,'male-only quantity');
+ const priceSale=salePrice(maleSale),cashSale=s.cash,confirmSale=window.confirm;let promptedSale='';window.confirm=x=>{promptedSale=x;return true};
+ document.querySelector('#selllist .saleButton1415').click();window.confirm=confirmSale;
+ check(!saleTank.animals.includes(maleSale)&&saleTank.animals.includes(femaleSale)&&saleTank.animals.includes(protectedMale),'only selected male sold');
+ check(Math.abs(s.cash-cashSale-priceSale)<.001&&promptedSale.includes('Männchen'),'sex-specific payout and confirmation');
+ check(selectSale()?.value==='m'&&!document.querySelector('#selllist .saleButton1415'),'no fallback to female when selected males exhausted');
+ selectSale().value='w';selectSale().dispatchEvent(new Event('change'));
+ check(!!document.querySelector('#selllist .saleButton1415'),'switch to female intentionally');
+ const youngSale=animal('guppy','Gold','m',50);youngSale.origin='Nachzucht';saleTank.animals.push(youngSale);
+ check(saleSex1415(youngSale)==='unknown'&&batchCandidates09(saleTank,'guppy','Gold','all','m').length===0,'unknown juvenile sex not revealed');
+ saleTank.role09='breed';check(batchCandidates09(saleTank,'guppy','Gold','all','w').length===0,'last female stays protected in breeding tank');
+ check(saleSex1415(animal('neon','Neon','m',150))==='unknown','hidden species sex stays hidden');
  s=originalBettaState;
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
