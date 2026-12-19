@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 6,
+  "revision": 7,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -1508,15 +1508,211 @@
           "id": "m-001",
           "name": "Braun",
           "swatches": [
-            "#97613c"
-          ]
+            "#543723",
+            "#d6b681"
+          ],
+          "aliases": [
+            "Naturbraun",
+            "Brauner Antennenwels"
+          ],
+          "pair": {
+            "sheet": "ancistrus-classic",
+            "width": 1254,
+            "height": 1254,
+            "top": 16,
+            "rowHeight": 304,
+            "note": "Helle Punkte heben sich vom braunen Körper ab. Bei diesem Tier setzen sie sich auf den Flossen fort.",
+            "sourceUrls": [
+              "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
         },
         {
           "id": "m-002",
           "name": "Albino",
           "swatches": [
-            "#f8d69c"
-          ]
+            "#f8d69c",
+            "#a12828"
+          ],
+          "aliases": [
+            "Goldalbino",
+            "Albino Gold",
+            "Goldalbino Antennenwels"
+          ],
+          "pair": {
+            "sheet": "ancistrus-classic",
+            "width": 1254,
+            "height": 1254,
+            "top": 324,
+            "rowHeight": 302,
+            "note": "Der Körper ist cremefarben bis gelblich. Die roten Augen unterscheiden diesen Albino vom gelben Schwarzauge.",
+            "sourceUrls": [
+              "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Lemon",
+          "swatches": [
+            "#ffda27",
+            "#1c3246"
+          ],
+          "aliases": [
+            "Blue Eye",
+            "Blue-Eyed Lemon",
+            "Gelb-Schwarzauge",
+            "L144",
+            "L 144",
+            "Gold",
+            "Goldener Antennenwels",
+            "Gelb"
+          ],
+          "pair": {
+            "sheet": "ancistrus-classic",
+            "width": 1254,
+            "height": 1254,
+            "top": 631,
+            "rowHeight": 302,
+            "note": "Zitronengelb mit dunklen, teils bläulich wirkenden Augen. Im Handel begegnet dir diese Form auch als „Blue-Eyed Lemon“.",
+            "sourceUrls": [
+              "https://www.ancistrus.at/ancistrus/ancistrus-sp-gelb-schwarzauge/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Super Red",
+          "swatches": [
+            "#ef5b21",
+            "#ae381f"
+          ],
+          "aliases": [
+            "Super Rot",
+            "Superred",
+            "Roter Antennenwels",
+            "Orange"
+          ],
+          "pair": {
+            "sheet": "ancistrus-pattern",
+            "width": 1254,
+            "height": 1254,
+            "top": 68,
+            "rowHeight": 334,
+            "note": "Ein kräftiges Orangerot zieht sich vom Kopf bis zur Schwanzflosse. Der Farbton kann je nach Zuchtlinie variieren.",
+            "sourceUrls": [
+              "https://www.ancistrus.at/ancistrus/ancistrus-sp-super-red/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-005",
+          "name": "Schildpatt",
+          "swatches": [
+            "#eb862e",
+            "#301c13"
+          ],
+          "aliases": [
+            "Calico",
+            "Schildplatt",
+            "Marmor",
+            "Marmor-Antennenwels",
+            "Tortoiseshell"
+          ],
+          "pair": {
+            "sheet": "ancistrus-pattern",
+            "width": 1254,
+            "height": 1254,
+            "top": 462,
+            "rowHeight": 334,
+            "note": "Dunkle Flecken unterbrechen die orange Grundfarbe. Das Muster fällt bei jedem Tier anders aus. Eine ähnliche Zeichnung wird auch als Calico angeboten.",
+            "sourceUrls": [
+              "https://www.suedamerikafans.de/wels-datenbank/welsart/?art=634",
+              "https://nanotanksaustralia.com.au/products/calico-bristlenose-4cm-3cm"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-006",
+          "name": "Green Dragon",
+          "swatches": [
+            "#4d5426",
+            "#807133"
+          ],
+          "aliases": [
+            "Grüner Antennenwels",
+            "Grün",
+            "Oliv"
+          ],
+          "pair": {
+            "sheet": "ancistrus-pattern",
+            "width": 1254,
+            "height": 1254,
+            "top": 860,
+            "rowHeight": 334,
+            "note": "Der Körper wirkt dunkel olivgrün bis grünbraun. Die Flossen sind in dieser Zeichnung etwas heller.",
+            "sourceUrls": [
+              "https://www.fishlaboratory.com/fish/green-dragon-pleco/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-007",
+          "name": "Snow White · Schwarzauge",
+          "swatches": [
+            "#f6f1e9",
+            "#191613"
+          ],
+          "aliases": [
+            "Snow White Black Eyes",
+            "Schwarzauge weiß",
+            "Weiß",
+            "Snow White schwarz"
+          ],
+          "pair": {
+            "sheet": "ancistrus-classic",
+            "width": 1254,
+            "height": 1254,
+            "top": 936,
+            "rowHeight": 310,
+            "note": "Der weiße Körper und die dunklen Augen bilden einen deutlichen Kontrast. Vergleiche die Augen mit denen der rotäugigen Form.",
+            "sourceUrls": [
+              "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
+        },
+        {
+          "id": "m-008",
+          "name": "Snow White · Rotauge",
+          "swatches": [
+            "#f8f6f0",
+            "#bc2430"
+          ],
+          "aliases": [
+            "Snow White Red Eyes",
+            "Snow White rot",
+            "Weißer Albino",
+            "Vollalbino"
+          ],
+          "pair": {
+            "sheet": "ancistrus-white",
+            "width": 2172,
+            "height": 724,
+            "top": 24,
+            "rowHeight": 676,
+            "note": "Wie beim klassischen Albino sind die Augen rot. Die Körperfarbe ist hier weiß und hat kaum einen gelben Schimmer.",
+            "sourceUrls": [
+              "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
+            ],
+            "credit": "Scapora · KI-Illustration"
+          }
         }
       ],
       "description": "Vor allem abends sucht der Antennenwels mit seinem Saugmaul Wurzeln und Steine nach Fressbarem ab. Tagsüber ruht er häufig in einer Höhle.",
@@ -1552,6 +1748,46 @@
             "url": "https://www.aqua-spider.de/welse/antennenwels",
             "title": "Aqua-Spider · Antennenwels",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Sabaj, Armbruster & Page (1999) · Fortsätze auf der Schnauze von Ancistrus",
+            "url": "https://webhome.auburn.edu/~armbrjw/Ancistrus.pdf",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Ancistrus.at · Geschlechtsbestimmung bei Antennenwelsen",
+            "url": "https://www.ancistrus.at/en/2025/11/25/how-to-sex-of-my-bristlenose-catfish/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Ancistrus.at · Gelb-Schwarzauge und die Bezeichnung L144",
+            "url": "https://www.ancistrus.at/ancistrus/ancistrus-sp-gelb-schwarzauge/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Albino und Snow White mit roten oder schwarzen Augen",
+            "url": "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Ancistrus.at · Super Red",
+            "url": "https://www.ancistrus.at/ancistrus/ancistrus-sp-super-red/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Fish Laboratory · Green Dragon",
+            "url": "https://www.fishlaboratory.com/fish/green-dragon-pleco/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Welsfans · Schildpatt und Marmor-Antennenwels",
+            "url": "https://www.suedamerikafans.de/wels-datenbank/welsart/?art=634",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Nano Tanks Australia · Calico",
+            "url": "https://nanotanksaustralia.com.au/products/calico-bristlenose-4cm-3cm",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1581,9 +1817,18 @@
           ]
         },
         "sexDifferences": {
-          "value": "Ausgewachsene Männchen entwickeln verzweigte Fortsätze auf der Schnauze. Weibchen haben meist nur kurze oder keine Fortsätze.",
+          "value": "Bei ausgewachsenen Männchen wachsen längere, oft verzweigte Fortsätze auch oben auf der Schnauze. Bei Weibchen bleibt die Oberseite meist glatt. Am vorderen Rand können kurze Fortsätze sitzen. Bei Jungtieren lässt sich das Geschlecht daran noch nicht sicher erkennen.",
           "sourceUrls": [
-            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/",
+            "https://webhome.auburn.edu/~armbrjw/Ancistrus.pdf",
+            "https://www.ancistrus.at/en/2025/11/25/how-to-sex-of-my-bristlenose-catfish/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Die Namen der Farbformen variieren im Handel. Besonders bei gelben Tieren lohnt sich der Blick auf die Augen. Die Bezeichnung L144 allein belegt die Herkunft eines Aquarienstamms nicht. Auch weiße Antennenwelse können unterschiedliche Augenfarben haben.",
+          "sourceUrls": [
+            "https://www.ancistrus.at/ancistrus/ancistrus-sp-gelb-schwarzauge/",
+            "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
           ]
         }
       },

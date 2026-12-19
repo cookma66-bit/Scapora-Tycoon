@@ -150,3 +150,22 @@ h1,.chips>span{overflow-wrap:anywhere;hyphens:auto}
 .check small{display:block;color:#b6cccc;line-height:1.55}
 .check>small{margin-top:12px}
 #checkResult{border-left:3px solid var(--mint);padding:10px 12px;background:#071b20}
+
+.pairStage{margin-bottom:16px;text-align:center}
+.pairStage .portrait{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.pairStage .portrait .sprite{width:100%;margin:auto}
+.pairStage .portraits{align-items:stretch}
+.pairStage .heads .portrait{max-width:287px}
+.pairStage .headToggle{padding:7px 15px;font-size:14px;min-height:42px;border-radius:22px;margin:6px auto 15px;background:#0a2328;color:var(--mint);border:1px solid #477579}
+.pairStage .headToggle[aria-pressed=true]{color:#fff;background:#24565a}
+.pairStage .colorNote{font-size:15px;max-width:58ch;line-height:1.5;margin:5px auto 10px}
+.pairChoices .paint{max-height:none;overflow:visible}
+.sexGuide{padding:16px;margin:18px 0;background:#112f35;border-left:3px solid var(--mint);border-radius:0 12px 12px 0}
+.sexGuide h2{margin-bottom:7px;font-size:18px}
+.sexGuide p{margin:0;line-height:1.6}
+@media(max-width:550px){
+ .pairStage .whole{flex-direction:column;align-items:center;gap:12px}
+ .pairStage .whole .portrait{width:94%;max-width:260px;flex:auto}
+ .pairStage .portrait>span:last-child{margin-top:4px}
+ .pairStage .portraits{margin-top:12px}
+}

@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 6).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 7).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -68,3 +68,9 @@ In einem Artprofil „Mein Becken prüfen“ öffnen und die bekannten Werte ein
 Prüfbereiche basieren auf den angegebenen Quellen. Bei unterschiedlichen Angaben nutzt der Atlas im Allgemeinen engere gemeinsame Bereiche und höhere Platzrichtwerte. Bei Gruppen sind teils vorsichtige Richtgrößen gewählt. Die Werte im Steckbrief können breiter sein. Die Vorprüfung bewertet keine Maximaldichte, keine Mischbesätze und keine Wasserqualität im laufenden Betrieb. Die vollständige fachliche Freigabe steht aus. Die Integrationsgrenzen stehen in PRODUCT-ARCHITECTURE.md.
 
 Tests vom Repository-Stamm mit `node scapora-platform/test.cjs`. Die Android-Vorschau mit `-PparallelPreview` nutzt die eigene App-ID de.ceoka.scapora.atlas.preview050 und eine separate Merkliste.
+
+## Atlas 0.5.1 · Katalogrevision 7
+
+37 Artprofile und 95 Farbformen. Beim Antennenwels (sc-0010) sind acht Farb- und Augenvarianten mit je einer männlichen und einer weiblichen KI-Illustration hinterlegt. Die Standardansicht vergleicht ausgewachsene Tiere. „Kopf vergrößern“ zeigt die Schnauzen im Detail. Die Darstellung lässt sich zusammen mit der Farbwahl als Link teilen. Die Formen stehen für Beispiele aus dem Handel, die keine sichere Artbestimmung oder Aussage zur Abstammung erlauben.
+
+Die Android-Testversion de.ceoka.scapora.atlas.preview051 ist parallel installierbar und verwaltet ihre Merkliste separat.

@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let code
 
 // Atlas 0.2 additive data contract; no test values are published.
 let ext=structuredClone(d);ext.species[0].facts={origin:{value:'Test only',sourceUrls:[ext.species[0].review.sources[0].url]}};c.validate(ext);ext.species[0].facts.origin.sourceUrls=['https://invalid.example/'];assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].review.status='draft';ext.species[0].care=null;
-ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v8'));
+ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v9'));
 
 const home=fs.readFileSync('scapora-platform/public/index.html','utf8');new Function(home.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);assert(home.includes('href="atlas/"'));assert(home.includes('externer Dienst'));assert(html.includes('href="../" class="homeLink"'));assert(html.includes('href="../manifest.webmanifest"'));const manifest=JSON.parse(fs.readFileSync('scapora-platform/public/manifest.webmanifest','utf8'));assert.equal(manifest.name,'Scapora');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');const rootSw=fs.readFileSync('scapora-platform/public/sw.js','utf8');new Function(rootSw);assert(rootSw.includes('!shell.includes(e.request.url)'));console.log('PASS: shared product navigation, manifest and scoped home cache');
 
@@ -41,7 +41,7 @@ console.log('PASS: 30 illustration views, 8 species, source bounds, offline list
 const colors=fs.readFileSync('scapora-platform/public/atlas/colors.js','utf8');
 new Function(colors);
 assert.equal(betta.morphs.length,17);
-assert.equal(d.species.flatMap(x=>x.morphs).length,89);
+assert.equal(d.species.flatMap(x=>x.morphs).length,95);
 for(const x of d.species)for(const m of x.morphs){
  assert(m.swatches.length);
  assert(c.select(d,{query:m.name}).includes(x));
@@ -61,7 +61,7 @@ assert.equal(atlas.tycoon(d,m,'constructor'),null);
 console.log("PASS: shared Atlas client, 25 mappings, reviewed care only");
 
 // Revision 4 retains existing species and morph references and adds Atlas-only taxa.
-assert.equal(d.revision,6);
+assert.equal(d.revision,7);
 const newSpecies=d.species.slice(25);
 assert.equal(newSpecies.length,12);
 assert.equal(newSpecies.filter(x=>x.category==='fish').length,9);
@@ -80,7 +80,7 @@ for(const x of [...newSpecies,...[2,7,8,12,13,14,22].map(i=>d.species[i-1])]){
  assert(Object.keys(x.facts).length>=3);
  assert.equal(atlas.lookup(d,x.id).planningCare,null);
 }
-console.log('PASS: 37 profiles, 37 sourced, 89 palette entries, no provisional planning data');
+console.log('PASS: 37 profiles, 37 sourced, 95 palette entries, no provisional planning data');
 
 // Revision 5 completes the original draft set but does not approve any planning rules.
 for(const x of d.species){
@@ -150,3 +150,34 @@ const preV6=structuredClone(d);
 for(const s of preV6.species){delete s.screening;delete s.portrait}
 assert.equal(c.screen(c.validate(preV6),betta.id).state,'manual');
 console.log('PASS: 29 new plates, 32 numeric screens, 5 manual profiles, bounds, missing & invalid inputs, compatibility');
+
+// Revision 7. Pairs are opt-in and retain the original overview image for older clients.
+const anc=atlas.lookup(d,'sc-0010');
+assert.equal(anc.morphs.length,8);
+assert.equal(anc.planningCare,null);
+assert.equal(anc.portrait.sheet,'plates-bottom');
+assert.equal(anc.morphs[0].id,'m-001');
+assert.equal(anc.morphs[1].id,'m-002');
+const bounds=new Map();
+for(const m of anc.morphs){
+ const p=m.pair;
+ const src='species/v1/art/'+p.sheet+'.webp';
+ const bytes=fs.readFileSync('scapora-platform/public/'+src);
+ assert.equal(bytes.toString('ascii',8,16),'WEBPVP8X');
+ assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[p.width,p.height]);
+ assert(sw.includes(src));
+ const siblings=bounds.get(p.sheet)||[];
+ for(const row of siblings)assert(row.top+row.rowHeight<=p.top||p.top+p.rowHeight<=row.top);
+ siblings.push(p);bounds.set(p.sheet,siblings);
+ assert.equal(c.matchMorph(anc,m.name).id,m.id);
+}
+for(const [query,id] of [['Schildpatt',5],['Calico',5],['L 144',3],['Ancistrus Lemon',3],['Antennenwels Super Red',4],['snow white red eyes',8],['Green Dragon',6],['Snow White Black Eyes',7]]){
+ const row=c.select(d,{query}).find(x=>x.id===anc.id);
+ assert(row,query);
+ assert.equal(c.matchMorph(row,query).id,'m-00'+id,query);
+}
+for(const change of [m=>m.pair.sheet='../x',m=>m.pair.top=-1,m=>m.pair.rowHeight=2048,m=>m.pair.sourceUrls=[],m=>delete m.pair]){
+ const copy=structuredClone(d);
+ change(copy.species[9].morphs[0]);assert.throws(()=>c.validate(copy));
+}
+console.log('PASS: 8 Ancistrus variants, 16 portraits, sourced morphs, bounds, aliases, legacy fallback');

@@ -29,6 +29,15 @@ function validate(d){
     }else if(!["temperatureC","ph","ghD","khD"].includes(k)||!range(v,0,({temperatureC:45,ph:14})[k]||80)||x.care[k]&&!range(v,...x.care[k]))throw Error("Ungültiger Prüfbereich");
    }
   }
+  const pairs=x.morphs.filter(m=>m.pair!=null);
+  if(pairs.length&&(pairs.length!==x.morphs.length||x.illustration||!x.facts?.sexDifferences?.value))throw Error("Unvollständiger Geschlechtervergleich");
+  for(const m of x.morphs){
+   if(m.aliases!=null&&(!Array.isArray(m.aliases)||!m.aliases.every(a=>str(a,100))))throw Error("Unbekannter Farbname");
+   if(!m.pair)continue;
+   const {sheet,width,height,top,rowHeight,sourceUrls,note,credit}=m.pair;
+   const sheets={"ancistrus-classic":[1254,1254],"ancistrus-pattern":[1254,1254],"ancistrus-white":[2172,724]};
+   if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!Number.isSafeInteger(top)||!Number.isSafeInteger(rowHeight)||top<0||rowHeight<1||top+rowHeight>height||!str(note)||!str(credit)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(url=>x.review.sources.some(s=>s.url===url)))throw Error("Ungültiges Bildpaar");
+  }
   if(x.illustration!=null){
    const {credit,views,sourceUrls}=x.illustration;
    if(!str(credit)||!Array.isArray(views)||!views.length||views.length>32||new Set(views.map(v=>v?.id)).size!==views.length)throw Error("Illustrationsnachweis fehlt oder Ansichten ungültig");
@@ -54,7 +63,23 @@ async function refresh(url,{storage=null,key="scapora.species.v1",current=null,s
  try{const response=await fetch(url,{cache:"no-cache",signal});if(!response.ok)throw Error("HTTP "+response.status);const d=validate(await response.json());if(cached&&d.revision<cached.revision)return {data:cached,status:"cached",error:"Ältere Serverversion ignoriert"};if(storage)try{storage.setItem(key,JSON.stringify(d))}catch{}return {data:d,status:"online"};}
  catch(e){if(cached)return {data:cached,status:"cached",error:String(e.message||e)};throw e}
 }
-function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){const q=query.trim().toLocaleLowerCase("de");return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&(!q||[x.name,x.scientificName,...x.aliases,...x.morphs.map(m=>m.name),...(x.illustration?.views||[]).flatMap(v=>[v.name,v.group,v.id==="standard"?"":v.id])].join(" ").toLocaleLowerCase("de").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
+const normalizeTerm=s=>s.toLocaleLowerCase("de").replace(/[-·]/g," ").replace(/\s+/g," ").trim();
+function matchMorph(x,query){
+ const q=normalizeTerm(query);
+ if(!q)return null;
+ const names=[x.name,x.scientificName,...(x.aliases||[])].map(normalizeTerm);
+ const terms=q.split(" ").filter(t=>!names.some(n=>n.split(" ").includes(t)));
+ const full=m=>[m.name,...(m.aliases||[])].map(normalizeTerm);
+ return x.morphs.find(m=>full(m).includes(q))||x.morphs.find(m=>full(m).some(a=>a.includes(q)))||
+  (terms.length&&terms.length<q.split(" ").length?x.morphs.find(m=>full(m).some(a=>terms.every(t=>a.includes(t)))):null);
+}
+function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){
+ const q=normalizeTerm(query);
+ return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&
+ (!q||normalizeTerm([x.name,x.scientificName,...(x.aliases||[]),...x.morphs.flatMap(m=>[m.name,...(m.aliases||[])]),...(x.illustration?.views||[]).flatMap(v=>[v.name,v.group,v.id==="standard"?"":v.id])].join(" ")).includes(q)||matchMorph(x,q)))
+ .sort((a,b)=>a.name.localeCompare(b.name,"de"));
+}
+
 // Compare only published screening constraints. There is deliberately no authorization path here.
 function screen(catalog,id,tank={}){
  const x=catalog.species.find(s=>s.id===id);
@@ -70,5 +95,5 @@ function screen(catalog,id,tank={}){
  if(tank?.liters>0&&tank.lengthCm>0&&tank.depthCm>0&&tank.heightCm>0&&tank.liters>tank.lengthCm*tank.depthCm*tank.heightCm/1000+1)invalid.push("liters");
  return {state:invalid.length?"invalid":outside.length?"outside":missing.length?"incomplete":"within",missing,outside,invalid,approved:false};
 }
-root.ScaporaSpecies={validate,readCached,refresh,select,screen};
+root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph};
 })(typeof globalThis!=="undefined"?globalThis:this);

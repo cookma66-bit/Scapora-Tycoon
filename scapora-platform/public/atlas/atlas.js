@@ -16,8 +16,32 @@ if(data?.revision<3)data=null;
 function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const stateName=x=>({draft:"Entwurf",partial:"Teilweise geprüft",verified:"Geprüft"})[x.review.status];
 const active=()=>data?.species.find(x=>x.id===location.hash.slice(1).split("/")[0]);
+const paired=x=>!!x?.morphs?.[0]?.pair;
+function pairImage(x,m,sex,zoom=false,lazy=false){
+ const p=m.pair,half=p.width/2,left=sex==="m"?0:half;
+ const w=zoom?half*.43:half,h=zoom?p.rowHeight*.72:p.rowHeight,top=zoom?p.top+p.rowHeight*.11:p.top;
+ const label=[x.name,m.name,sexes[sex],zoom?"Kopfausschnitt":"Ganzansicht"].join(" · ");
+ return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><img alt="'+esc(label)+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' src="'+artURL(p.sheet)+'" style="width:'+100*p.width/w+'%;height:'+100*p.height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%"></span>';
+}
+function comparison(x){
+ const {morph,sex,zoom}=viewState(x);
+ const shown=sex==="both"?["m","w"]:[sex];
+ const images=shown.map(k=>{
+  const target=sex==="both"?k:"both";
+  const label=target==="both"?"Beide vergleichen":sexes[k]+" einzeln anzeigen";
+  return '<button class="portrait" data-portrait="'+target+'" aria-label="'+label+'">'+pairImage(x,morph,k,zoom)+'<span>'+sexes[k]+'</span></button>';
+ }).join("");
+ const mode='<button class="headToggle" data-zoom aria-pressed="'+zoom+'">'+(zoom?'Ganzes Tier zeigen':'Kopf vergrößern')+'</button>';
+ const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
+ const choices=x.morphs.map(m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.name)+'</button>').join("");
+ return '<div class="stage pairStage"><div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div><div class="portraits '+(zoom?'heads':'whole')+'">'+images+'</div>'+mode+
+ '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.pair.note)+'</p><div class="credit">'+esc(morph.pair.credit)+' · Ausgewachsene Tiere</div></div>'+
+ '<div class="variants pairChoices"><div class="bar"><h2>Farbformen</h2><small>'+x.morphs.length+' Varianten</small></div><div class="paint" role="group" aria-label="Farbformen">'+choices+'</div></div>'+
+ '<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>';
+}
 function viewState(x){
  const [,id,s,mid]=location.hash.slice(1).split("/");
+ if(paired(x))return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:{id:"pair"},sex:Object.hasOwn(sexes,s)?s:"both",zoom:location.hash.split("/")[4]==="head"};
  const views=x.illustration.views;
  return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:views.find(v=>v.id===id)||views[0],sex:Object.hasOwn(sexes,s)?s:"m"};
 }
@@ -25,7 +49,7 @@ function viewState(x){
 // Betta plates pair them horizontally, with a two-pixel gutter.
 function defaultMorph(x){
  const q=$("query").value.trim().toLowerCase();
- return (q&&(x.morphs.find(m=>m.name.toLowerCase()===q)||x.morphs.find(m=>m.name.toLowerCase().includes(q))))||x.morphs.find(m=>m.name==="Royal Blue")||x.morphs[0];
+ return ScaporaSpecies.matchMorph(x,q)||x.morphs.find(m=>m.name==="Royal Blue")||x.morphs[0];
 }
 function sample(m){
  const colors=(m.swatches||[]).filter(c=>/^#[a-f0-9]{6}$/i.test(c));
@@ -59,6 +83,7 @@ document.addEventListener("error",event=>{
  if(frame){frame.classList.add("missing");frame.textContent="Bild fehlt"}
 },true);
 function gallery(x){
+ if(paired(x))return comparison(x);
  const {view,sex,morph}=viewState(x),views=x.illustration.views;
  const shown=sex==="both"?["m","w"]:[sex];
  const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
@@ -122,8 +147,8 @@ function card(x){
  const q=$("query").value.trim().toLowerCase();
  const views=x.illustration?.views||[];
  const view=views.find(v=>v.id===q||v.name?.toLowerCase()===q)||views.find(v=>v.name?.toLowerCase().includes(q)||v.group?.toLowerCase().includes(q))||views[0];
- const preview=im?photo(im,x.name):view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
- const link="#"+x.id+(view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
+ const preview=im?photo(im,x.name):paired(x)?'<span class="thumbnail plate">'+pairImage(x,defaultMorph(x),"m",false,true)+'<span class="tag">♂ / ♀ vergleichen</span></span>':view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
+ const link="#"+x.id+(paired(x)&&q?"/pair/both/"+defaultMorph(x).id:view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
  return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
 }
 function renderList(){
@@ -155,16 +180,16 @@ function profile(x){
   ["Beckengröße",care.minTankLiters?formatted(care.minTankLiters)+" l":null],
   [x.category==="snail"?"Gehäusegröße":"Körpergröße",care.adultSizeCm?formatted(care.adultSizeCm)+" cm":null]
  ].filter(([,value])=>value!==null):[];
- const facts=[["Ernährung",care?.diet],["Fortpflanzung",care?.breeding],["Sozialverhalten",care?.social],...Object.entries(x.facts||{}).map(([k,f])=>[labels[k],f?.value])];
+ const facts=[["Ernährung",care?.diet],["Fortpflanzung",care?.breeding],["Sozialverhalten",care?.social],...Object.entries(x.facts||{}).filter(([k])=>k!=="sexDifferences"||!paired(x)).map(([k,f])=>[labels[k],f?.value])];
  const photos=x.images.filter(i=>!i.morphId).map(i=>photo(i,x.name,true)).join("");
  const morphPhotos=x.morphs.map(m=>{const im=x.images.find(i=>i.morphId===m.id);return im?'<div>'+photo(im,m.name,true)+'<b>'+esc(m.name)+'</b></div>':""}).join("");
  const section=(title,body)=>'<div class="section"><h2>'+title+'</h2>'+body+'</div>';
  return '<div class="heading"><span class="eyebrow">'+catNames[x.category]+'</span><span class="pill">'+stateName(x)+'</span></div><h1>'+esc(x.name)+'</h1><p class="muted latin">'+esc(x.scientificName)+'</p>'+
- (x.illustration?'<div id="gallery">'+gallery(x)+'</div>':x.portrait?plate(x,true):'')+photos+precheck(x)+
+ (x.illustration||paired(x)?'<div id="gallery">'+gallery(x)+'</div>':x.portrait?plate(x,true):'')+photos+precheck(x)+
  section("Steckbrief",'<p>'+esc(x.description||"Die Beschreibung wird noch geprüft.")+'</p>'+
  (fields.length?'<div class="values">'+fields.map(([l,v])=>'<div class="value"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join("")+'</div><p class="muted">'+esc(care.scope)+'</p>':'')+
  facts.filter(([l,v])=>l&&v).map(([l,v])=>'<h3>'+l+'</h3><p>'+esc(v)+'</p>').join("")+'<p class="notice">'+esc(x.review.note)+'</p>')+
- (!x.illustration&&x.morphs.length?section("Farbformen",'<div class="chips">'+x.morphs.map(m=>'<span>'+sample(m)+esc(m.name)+'</span>').join("")+'</div><p class="notice">Farben und Zeichnungen können je nach Tier variieren.</p>'+(morphPhotos?'<div class="morphGrid">'+morphPhotos+'</div>':'')):'')+
+ (!x.illustration&&!paired(x)&&x.morphs.length?section("Farbformen",'<div class="chips">'+x.morphs.map(m=>'<span>'+sample(m)+esc(m.name)+'</span>').join("")+'</div><p class="notice">Farben und Zeichnungen können je nach Tier variieren.</p>'+(morphPhotos?'<div class="morphGrid">'+morphPhotos+'</div>':'')):'')+
  (x.review.sources.length?section("Quellen",x.review.sources.map(s=>'<p><a rel="noopener noreferrer" target="_blank" href="'+esc(s.url)+'">'+esc(s.title)+'</a><br><small>Geprüft am '+esc(s.checkedAt)+'</small></p>').join("")):'');
 }
 function render(){
@@ -184,14 +209,16 @@ function mark(id){
  render();
 }
 $("profile").addEventListener("click",e=>{
- const b=e.target.closest("button[data-portrait],button[data-sex],button[data-form],button[data-morph]"),x=active();
- if(!b||!x?.illustration)return;
- const {view,sex,morph}=viewState(x),choice=b.dataset;
- history.replaceState(history.state,"","#"+[x.id,choice.form||view.id,choice.portrait||choice.sex||sex,choice.morph||morph.id].join("/"));
+ const b=e.target.closest("button[data-portrait],button[data-sex],button[data-form],button[data-morph],button[data-zoom]"),x=active();
+ if(!b||!x||(!x.illustration&&!paired(x)))return;
+ const {view,sex,morph,zoom}=viewState(x),choice=b.dataset;
+ const toggled=choice.zoom!==undefined;
+ const suffix=paired(x)&&(toggled?!zoom:zoom)?"/head":"";
+ history.replaceState(history.state,"","#"+[x.id,choice.form||view.id,choice.portrait||choice.sex||sex,choice.morph||morph.id].join("/")+suffix);
  const galleryEl=$("gallery"), scroll=galleryEl.querySelector(".paint").scrollTop;
  galleryEl.innerHTML=gallery(x);paint(galleryEl);galleryEl.querySelector(".paint").scrollTop=scroll;
  const selector=choice.morph?"[data-morph]":choice.form?"[data-form]":"[data-sex]";
- galleryEl.querySelector(selector+'[aria-pressed="true"]').focus({preventScroll:true});
+ galleryEl.querySelector(toggled?"[data-zoom]":selector+'[aria-pressed="true"]').focus({preventScroll:true});
  if(galleryEl.getBoundingClientRect().top<0)galleryEl.scrollIntoView({block:"start"});
 });
 $("filters").addEventListener("click",e=>{
