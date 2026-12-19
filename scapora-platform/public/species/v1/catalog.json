@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
-  "updatedAt": "2026-12-14",
+  "revision": 2,
+  "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
     {
@@ -72,6 +72,16 @@
             "checkedAt": "2026-12-14"
           }
         ]
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "guppies-shrimp",
+            "row": 0
+          }
+        ]
       }
     },
     {
@@ -123,6 +133,16 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "guppies-shrimp",
+            "row": 2
+          }
+        ]
       }
     },
     {
@@ -177,6 +197,16 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "livebearers",
+            "row": 4
+          }
+        ]
       }
     },
     {
@@ -258,6 +288,16 @@
             "checkedAt": "2026-12-14"
           }
         ]
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "livebearers",
+            "row": 0
+          }
+        ]
       }
     },
     {
@@ -311,7 +351,15 @@
       "name": "Kampffisch",
       "scientificName": "Betta splendens",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Siamesischer Kampffisch",
+        "Schleierschwanz",
+        "Halbmond",
+        "Kronenschwanz",
+        "Doppelschwanz",
+        "Kurzflosser",
+        "Langflosser"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -326,7 +374,7 @@
           "name": "Koi"
         }
       ],
-      "description": "Der Siamesische Kampffisch besitzt ein Labyrinthorgan zur Luftatmung. Männchen dürfen nicht zusammen gehalten werden.",
+      "description": "Der Siamesische Kampffisch holt an der Wasseroberfläche Luft. Sein Labyrinthorgan ermöglicht ihm, zusätzlich zur Kiemenatmung Sauerstoff aus der Luft aufzunehmen.",
       "care": {
         "temperatureC": [
           20,
@@ -346,20 +394,118 @@
         ],
         "minTankLiters": null,
         "adultSizeCm": 7,
-        "diet": "Artgerechtes Bettafutter; Futtermenge an Bedarf anpassen.",
+        "diet": "Geeignetes Bettafutter in bedarfsgerechten Portionen anbieten.",
         "breeding": null,
-        "social": "Männchen nicht zusammen halten.",
+        "social": "Zwei Männchen können einander schwer verletzen. Halte sie in getrennten Aquarien.",
         "scope": "Orientierungswerte der OATA für nachgezüchtete Bettas, keine vollständige artspezifische Haltungsprüfung."
       },
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "note": "Die Haltungswerte sind teilweise geprüft. Die Abbildungen zeigen Beispiele für Flossenformen. Sie eignen sich nur bedingt zur Geschlechtsbestimmung.",
         "sources": [
           {
             "title": "OATA – Haltung von Bettas",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/",
-            "checkedAt": "2026-12-14"
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Co-Op – Geschlecht und Flossenformen bei Betta splendens",
+            "url": "https://www.aquariumcoop.com/blogs/aquarium/betta-fish-types",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "International Betta Congress – Zuchtstandards 2025, Band 1",
+            "url": "https://www.ibcbettas.org/wp-content/uploads/2025/08/IBC%202025%20Exhibition%20Standards%20Book%2001.pdf",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "sexDifferences": {
+          "value": "Bei vielen Zuchtformen tragen Männchen längere Flossen. Bei kurzflossigen Plakats ist dieser Unterschied weniger auffällig. Weibchen können einen runderen Bauch haben.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/betta-fish-types",
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Lass unter der Abdeckung Platz zum Luftholen. Eine sanfte Strömung und dicht bepflanzte Rückzugsorte helfen dem Fisch, ruhig zu schwimmen und sich zurückzuziehen. Scharfe Kanten können die Flossen verletzen.",
+          "sourceUrls": [
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/"
+          ]
+        }
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "sourceUrls": [
+          "https://www.aquariumcoop.com/blogs/aquarium/betta-fish-types",
+          "https://www.ibcbettas.org/wp-content/uploads/2025/08/IBC%202025%20Exhibition%20Standards%20Book%2001.pdf"
+        ],
+        "views": [
+          {
+            "id": "half",
+            "name": "Halfmoon",
+            "group": "Langflosser",
+            "description": "Bei voller Spreizung zeichnet die Schwanzflosse einen Halbkreis von etwa 180 Grad. Achte auf die gerade Kante zum Körper hin.",
+            "sheet": "betta-long",
+            "row": 1
+          },
+          {
+            "id": "veil",
+            "name": "Veiltail",
+            "group": "Langflosser",
+            "description": "Die lange Schwanzflosse fällt wie ein Schleier nach unten und läuft zum Ende hin schmal aus.",
+            "sheet": "betta-long",
+            "row": 0
+          },
+          {
+            "id": "crown",
+            "name": "Crowntail",
+            "group": "Langflosser",
+            "description": "Zwischen den Flossenstrahlen liegt weniger Flossenhaut. Die freien Spitzen geben dem Rand seine Kronenform.",
+            "sheet": "betta-long",
+            "row": 2
+          },
+          {
+            "id": "double",
+            "name": "Doubletail",
+            "group": "Langflosser",
+            "description": "Die Schwanzflosse ist bis zum Ansatz in zwei Lappen geteilt. Auch die breite Rückenflosse fällt auf.",
+            "sheet": "betta-long",
+            "row": 3
+          },
+          {
+            "id": "plakat",
+            "name": "Plakat",
+            "group": "Kurzflosser",
+            "description": "Die Flossen bleiben kompakt. In diesem Beispiel bildet die Schwanzflosse einen abgerundeten Fächer.",
+            "sheet": "betta-short",
+            "row": 0
+          },
+          {
+            "id": "hmpk",
+            "name": "Halfmoon Plakat",
+            "group": "Kurzflosser",
+            "description": "Der breite Halbkreis des Halfmoon trifft hier auf die kürzeren Flossen des Plakat.",
+            "sheet": "betta-short",
+            "row": 1
+          },
+          {
+            "id": "ctpk",
+            "name": "Crowntail Plakat",
+            "group": "Kurzflosser",
+            "description": "Die vorstehenden Flossenstrahlen bilden auch an den kurzen Flossen einen gezackten Rand.",
+            "sheet": "betta-short",
+            "row": 2
+          },
+          {
+            "id": "dtpk",
+            "name": "Doubletail Plakat",
+            "group": "Kurzflosser",
+            "description": "Zwei getrennte Lappen bilden die kurze Schwanzflosse. Achte auf die Einkerbung in der Mitte.",
+            "sheet": "betta-short",
+            "row": 3
           }
         ]
       }
@@ -470,6 +616,16 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "guppies-shrimp",
+            "row": 4
+          }
+        ]
       }
     },
     {
@@ -491,6 +647,16 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "guppies-shrimp",
+            "row": 6
+          }
+        ]
       }
     },
     {
@@ -624,6 +790,16 @@
         "status": "draft",
         "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
         "sources": []
+      },
+      "illustration": {
+        "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
+        "views": [
+          {
+            "id": "standard",
+            "sheet": "livebearers",
+            "row": 6
+          }
+        ]
       }
     },
     {

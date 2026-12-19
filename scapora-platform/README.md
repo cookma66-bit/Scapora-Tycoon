@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 1).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 2).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: integriertes Atlas-Lexikonmodul.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -16,7 +16,7 @@ Art-IDs und Morph-IDs niemals wiederverwenden. Bei Änderungen Revision erhöhen
 Das Verzeichnis public kann unverändert auf einen eigenen HTTPS-Webspace kopiert werden. Der Browserpfad für Atlas ist atlas/, für die Schnittstelle species/v1/catalog.json. Bei getrennter Origin für Studio/Tycoon CORS für lesende Requests konfigurieren; keine Schreibrechte im öffentlichen Client. Bei Offline-Nutzung nach erstem erfolgreichen Abruf nutzt der Client den letzten gültigen Katalog. Für native Apps einen geprüften Snapshot mitliefern und atomar aktualisieren.
 
 ## Freigabe und Pflege
-Lokalen Editor öffnen, Katalog importieren, Entwurf bearbeiten, JSON exportieren. Anschließend redaktionell prüfen und validierten Katalog als neue Revision veröffentlichen. Der Editor schreibt nicht auf den Server. Ein geschütztes Admin-Backend mit Login, Rollen, Änderungsverlauf und Backups ist eine nächste Stufe. Die Einträge sind vorläufig, drei Artprofile enthalten erste Angaben aus OATA-Merkblättern, keine Bilder sind enthalten.
+Lokalen Editor öffnen, Katalog importieren, Entwurf bearbeiten, JSON exportieren. Anschließend redaktionell prüfen und validierten Katalog als neue Revision veröffentlichen. Der Editor schreibt nicht auf den Server. Ein geschütztes Admin-Backend mit Login, Rollen, Änderungsverlauf und Backups ist eine nächste Stufe. Die Einträge sind vorläufig, drei Artprofile enthalten erste Angaben aus OATA-Merkblättern, eigene Illustrationen sind getrennt von Fotos erfasst.
 
 ## Integration
 Tycoon: ausschließlich geprüfte Lexikonfelder per ID anzeigen; Simulation, Kaufregeln und Spielstand bleiben unabhängig. Studio: erst Datenstruktur des vorhandenen Quellcodes abgleichen; nur freigegebene, passende Daten für Besatzberatung verwenden. Scapora und Tycoon benötigen keine getrennte Atlas-Installation.
@@ -26,3 +26,13 @@ Mobile Fotokarten, Detailfotos, Variantenraster, begrenzte Ergebnisanzahl pro Se
 
 ## Scapora 0.3.0 – zwei Produkte
 Die gemeinsame Startseite unter `public/index.html` verbindet Atlas und den bisherigen externen Studio-Planer. Die native Integration bleibt offen. Siehe [Produktarchitektur](PRODUCT-ARCHITECTURE.md). Die zentrale API und der Tycoon-Code bleiben unverändert.
+
+## Atlas 0.3.1 · Illustrationen
+Revision 2 ergänzt das optionale Feld `illustration` im Katalog. Acht Artprofile verwenden 30 Ansichten aus dem Naturmodus von Scapora Tycoon 0.14.18 (Commit d745d92). Die vier WebP-Dateien sind unveränderte, separat nutzbare Kopien der Bilddaten aus `natureData149`, `natureFishData1413` und den beiden Betta-Ressourcen. Die Web-App lädt keine Spielskripte. Künftige Grafikänderungen in Tycoon werden erst nach Prüfung der Zuordnung als neue Katalogrevision übernommen.
+
+- Die Bildadresse lautet relativ zum Katalog `art/{sheet}.webp`. Für guppies-shrimp und livebearers ist jede Ansicht 480 × 220 Pixel groß. Die Zeile des Männchens steht in `row`, die des Weibchens in der nächsten Zeile.
+- Auf betta-long und betta-short ist jede Zeile 384 Pixel hoch. Der linke Ausschnitt beginnt bei x = 0 und ist 520 Pixel breit. Der rechte beginnt bei x = 522 und ist 502 Pixel breit.
+- `illustration.views[].id` bezeichnet die Form im Profil. Die Kombination aus Art-ID, Form und Ansicht ergibt einen Direktlink wie `atlas/#sc-0009/crown/both`. Ansichten sind m, w und both. Die Farbformen behalten ihre eigenen Morph-IDs.
+- Alle Abbildungen sind KI-Illustrationen. Sie werden weder als lizenzgeprüfte Fotos noch als Nachweis eines Merkmals eingestuft. Die Angaben zu den Flossenformen verweisen über `illustration.sourceUrls` auf die Quellen des Profils.
+
+Tests vom Repository-Stamm mit `node scapora-platform/test.cjs`. Die Tests prüfen unter anderem die Bildabmessungen, Ausschnitte, Suchbegriffe, Quelldaten, Offline-Ressourcen und die Kompatibilität mit älteren Katalogen.

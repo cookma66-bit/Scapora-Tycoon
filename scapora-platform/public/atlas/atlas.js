@@ -1,0 +1,152 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const api=new URL("../species/v1/catalog.json",location.href);
+const artURL=sheet=>"../species/v1/art/"+sheet+".webp";
+const catNames={all:"Alle",fish:"Fische",shrimp:"Garnelen",snail:"Schnecken",cray:"Krebse",plant:"Pflanzen"};
+const sexes={m:"Männchen",w:"Weibchen",both:"Vergleich"};
+const labels={origin:"Herkunft",habitat:"Lebensraum",lifespan:"Lebenserwartung",tankDimensions:"Beckenmaße",groupSize:"Gruppengröße",compatibility:"Vergesellschaftung",sexDifferences:"Geschlechtsunterschiede",difficulty:"Schwierigkeitsgrad",zone:"Aufenthaltszone",specialNotes:"Besonderheiten"};
+let storage=null,favs=[],category="all",onlyFav=false,limit=36,updating=false,scrollYList=0;
+try{
+ storage=localStorage;
+ const saved=JSON.parse(storage.getItem("atlas.favorites")||"[]");
+ if(Array.isArray(saved))favs=saved.filter(x=>typeof x==="string");
+}catch{}
+let data=storage?ScaporaSpecies.readCached(storage):null;
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const stateName=x=>({draft:"Entwurf",partial:"Teilweise geprüft",verified:"Geprüft"})[x.review.status];
+const active=()=>data?.species.find(x=>x.id===location.hash.slice(1).split("/")[0]);
+function viewState(x){
+ const [,id,s]=location.hash.slice(1).split("/");
+ const views=x.illustration.views;
+ return {view:views.find(v=>v.id===id)||views[0],sex:Object.hasOwn(sexes,s)?s:"m"};
+}
+// Original pixel coordinates. Fish/shrimp plates alternate sexes vertically.
+// Betta plates pair them horizontally, with a two-pixel gutter.
+function sprite(view,sex,name,lazy=false){
+ const female=sex==="w",betta=view.sheet.startsWith("betta-");
+ const [width,height,left,top,w,h]=betta
+  ?[1024,1536,female?522:0,384*view.row,female?502:520,384]
+  :[480,1760,0,(view.row+Number(female))*220,480,220];
+ const desc=esc([name,view.name,sexes[sex]].filter(Boolean).join(" · "));
+ return '<span class="sprite'+(betta?'':' wide')+'" style="--ratio:'+w+'/'+h+'"><img alt="'+desc+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+
+  ' src="'+artURL(view.sheet)+'" style="width:'+100*width/w+'%;height:'+100*height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%"></span>';
+}
+function photo(im,name,detail=false){
+ return '<span class="photo"><img alt="'+esc(name)+'" src="'+esc(im.url)+'" referrerpolicy="no-referrer" loading="lazy"></span>'+
+ (detail?'<div class="credit">Foto von '+esc(im.credit)+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(im.licenseUrl)+'">'+esc(im.license)+'</a></div>':'');
+}
+document.addEventListener("error",event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement))return;
+ const frame=img.closest(".sprite,.photo");
+ if(frame){frame.classList.add("missing");frame.textContent="Bild fehlt"}
+},true);
+function gallery(x){
+ const {view,sex}=viewState(x),views=x.illustration.views;
+ const shown=sex==="both"?["m","w"]:[sex];
+ const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
+ const figures=shown.map(k=>'<figure>'+sprite(view,k,x.name)+(shown.length>1?'<figcaption>'+sexes[k]+'</figcaption>':'')+'</figure>').join("");
+ const stage='<div class="stage"><div class="choices" role="group" aria-label="Ansicht">'+controls+'</div><div class="portraits">'+figures+'</div><div class="credit">'+esc(x.illustration.credit)+'</div></div>';
+ if(views.length===1)return stage;
+ const buttons=views.map(v=>'<button data-form="'+v.id+'" aria-pressed="'+(v===view)+'" aria-label="'+esc(v.name)+'">'+sprite(v,sex==="w"?"w":"m",x.name,true)+'<span class="label">'+esc(v.name)+'</span></button>').join("");
+ return stage+'<div class="forms"><div aria-live="polite"><div class="bar"><h2>'+esc(view.name)+'</h2><small>'+esc(view.group)+'</small></div><p>'+esc(view.description)+'</p></div><div class="picker" role="group" aria-label="Flossenform">'+buttons+'</div></div>';
+}
+function card(x){
+ const im=x.images.find(i=>!i.morphId),marked=favs.includes(x.id);
+ const q=$("query").value.trim().toLowerCase();
+ const views=x.illustration?.views||[];
+ const view=views.find(v=>v.id===q||v.name?.toLowerCase()===q)||views.find(v=>v.name?.toLowerCase().includes(q)||v.group?.toLowerCase().includes(q))||views[0];
+ const preview=im?photo(im,x.name):view?'<span class="thumbnail">'+sprite(view,"m",x.name,true)+'<span class="tag">Illustration</span></span>':'';
+ const link="#"+x.id+(view?.name&&q?"/"+view.id:"");
+ return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
+}
+function renderList(){
+ $("filters").innerHTML=Object.entries(catNames).filter(([k])=>k==="all"||data.species.some(x=>x.category===k)).map(([k,v])=>'<button data-cat="'+k+'" aria-pressed="'+(k===category)+'">'+v+'</button>').join("");
+ $("favorites").setAttribute("aria-pressed",String(onlyFav));
+ $("stats").textContent=data.species.length+" Artprofile · "+data.species.reduce((n,x)=>n+x.morphs.length,0)+" Farbformen · "+data.species.filter(x=>x.review.status!=="draft").length+" mit Quellen";
+ const featured=data.species.find(x=>x.id==="sc-0009"&&x.illustration);
+ $("feature").hidden=!featured||onlyFav||category!=="all"||!!$("query").value||$("reviewed").checked;
+ if(!$("feature").hidden)$("feature").innerHTML='<a class="feature" href="#'+featured.id+'"><span><span class="eyebrow">Im Porträt</span><strong>'+esc(featured.name)+'</strong><i>'+esc(featured.scientificName)+'</i><span class="action">'+featured.illustration.views.length+' Flossenformen →</span></span>'+sprite(featured.illustration.views[0],"m",featured.name)+'</a>';
+ const rows=ScaporaSpecies.select(data,{category,query:$("query").value,favorites:onlyFav?favs:null,reviewedOnly:$("reviewed").checked});
+ const visual=x=>Number(!!(x.illustration||x.images.some(i=>!i.morphId)));
+ rows.sort((a,b)=>visual(b)-visual(a));
+ $("count").textContent=rows.length+" Treffer";
+ $("more").hidden=rows.length<=limit;
+ $("list").innerHTML=rows.slice(0,limit).map(card).join("")||'<p class="muted empty">'+(onlyFav&&!favs.length?'Mit dem Stern merkst du dir eine Art.':'Keine passenden Arten gefunden.')+'</p>';
+}
+function profile(x){
+ const care=x.care,range=(v,u)=>v?v.join("–")+u:"Offen";
+ const fields=care?[["Temperatur",range(care.temperatureC," °C")],["pH",range(care.ph,"")],["GH",range(care.ghD," °dH")],["KH",range(care.khD," °dKH")],["Beckengröße",care.minTankLiters?care.minTankLiters+" l":"Offen"],["Körpergröße",care.adultSizeCm?care.adultSizeCm+" cm":"Offen"]]:[];
+ const facts=[["Ernährung",care?.diet],["Fortpflanzung",care?.breeding],["Sozialverhalten",care?.social],...Object.entries(x.facts||{}).map(([k,f])=>[labels[k],f?.value])];
+ const photos=x.images.filter(i=>!i.morphId).map(i=>photo(i,x.name,true)).join("");
+ const morphPhotos=x.morphs.map(m=>{const im=x.images.find(i=>i.morphId===m.id);return im?'<div>'+photo(im,m.name,true)+'<b>'+esc(m.name)+'</b></div>':""}).join("");
+ const section=(title,body)=>'<div class="section"><h2>'+title+'</h2>'+body+'</div>';
+ return '<div class="heading"><span class="eyebrow">'+catNames[x.category]+'</span><span class="pill">'+stateName(x)+'</span></div><h1>'+esc(x.name)+'</h1><p class="muted latin">'+esc(x.scientificName)+'</p>'+
+ (x.illustration?'<div id="gallery">'+gallery(x)+'</div>':'')+photos+
+ section("Steckbrief",'<p>'+esc(x.description||"Die Beschreibung wird noch geprüft.")+'</p>'+
+ (fields.length?'<div class="values">'+fields.map(([l,v])=>'<div class="value"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join("")+'</div><p class="muted">'+esc(care.scope)+'</p>':'')+
+ facts.filter(([l,v])=>l&&v).map(([l,v])=>'<h3>'+l+'</h3><p>'+esc(v)+'</p>').join("")+'<p class="notice">'+esc(x.review.note)+'</p>')+
+ (x.morphs.length?section("Farbformen",'<div class="chips">'+x.morphs.map(m=>'<span>'+esc(m.name)+'</span>').join("")+'</div><p class="notice">Vorläufige Liste der Farb- und Zeichnungsvarianten.</p>'+(morphPhotos?'<div class="morphGrid">'+morphPhotos+'</div>':'')):'')+
+ (x.review.sources.length?section("Quellen",x.review.sources.map(s=>'<p><a rel="noopener noreferrer" target="_blank" href="'+esc(s.url)+'">'+esc(s.title)+' ↗</a><br><small>Geprüft am '+esc(s.checkedAt)+'</small></p>').join("")):'');
+}
+function render(){
+ if(!data)return;
+ const x=active();
+ $("overview").hidden=!!x;
+ $("detail").hidden=!x;
+ document.title=(x?x.name:"Artenlexikon")+" · Scapora Atlas";
+ if(!x){$("profile").replaceChildren();renderList();return}
+ $("detailFav").textContent=favs.includes(x.id)?"★ Gemerkt":"☆ Merken";
+ $("detailFav").setAttribute("aria-pressed",String(favs.includes(x.id)));
+ $("profile").innerHTML=profile(x);
+}
+function mark(id){
+ favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];
+ try{storage.setItem("atlas.favorites",JSON.stringify(favs))}catch{$("status").textContent="Merkliste nur für diese Sitzung verfügbar."}
+ render();
+}
+$("profile").addEventListener("click",e=>{
+ const b=e.target.closest("[data-sex],[data-form]"),x=active();
+ if(!b||!x?.illustration)return;
+ const {view,sex}=viewState(x);
+ history.replaceState(history.state,"","#"+x.id+"/"+(b.dataset.form||view.id)+"/"+(b.dataset.sex||sex));
+ $("gallery").innerHTML=gallery(x);
+ const current=$("gallery").querySelector((b.dataset.sex?"[data-sex]":"[data-form]")+'[aria-pressed="true"]');
+ current.focus({preventScroll:true});
+ const stage=$("gallery").getBoundingClientRect();
+ if(stage.top<0)$("gallery").scrollIntoView({block:"start"});
+});
+$("filters").addEventListener("click",e=>{
+ const b=e.target.closest("[data-cat]");
+ if(!b)return;
+ category=b.dataset.cat;limit=36;render();
+ $("filters").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b)mark(b.dataset.fav)});
+$("overview").addEventListener("click",e=>{if(e.target.closest("a"))scrollYList=window.scrollY});
+$("query").oninput=$("reviewed").onchange=()=>{limit=36;render()};
+$("favorites").onclick=()=>{onlyFav=!onlyFav;limit=36;render()};
+$("more").onclick=()=>{limit+=36;render()};
+$("detailFav").onclick=()=>{if(active())mark(active().id)};
+$("back").onclick=()=>{
+ if(history.state?.fromList){history.back();return}
+ history.replaceState(null,"",location.href.split("#")[0]);render();window.scrollTo(0,0);
+};
+window.addEventListener("hashchange",e=>{
+ if(active()&&!new URL(e.oldURL).hash)history.replaceState({fromList:true},"",location.href);
+ render();window.scrollTo(0,active()?0:scrollYList);
+});
+async function refresh(){
+ if(updating)return;
+ updating=true;$("refresh").disabled=true;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const result=await ScaporaSpecies.refresh(api,{storage,current:data,signal:controller.signal});
+  data=result.data;
+  $("status").textContent=(result.status==="online"&&navigator.onLine?"Synchronisiert":"Lokaler Datenstand")+" · Revision "+data.revision;
+  render();
+ }catch{$("status").textContent="Katalog nicht erreichbar. Für den ersten Abruf brauchst du Internet."}
+ finally{clearTimeout(timer);updating=false;$("refresh").disabled=false}
+}
+$("refresh").onclick=refresh;
+render();refresh();

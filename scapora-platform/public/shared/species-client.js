@@ -14,6 +14,17 @@ function validate(d){
   for(const s of x.review.sources)if(!s||!str(s.title,200)||!/^https:\/\//.test(s.url)||!str(s.checkedAt,20))throw Error("Ungültige Quelle");
   for(const im of x.images)if(!im||!/^https:\/\//.test(im.url)||!str(im.credit)||!str(im.license)||!/^https:\/\//.test(im.licenseUrl))throw Error("Bildlizenz fehlt");
   for(const im of x.images){if(im.morphId!=null&&!x.morphs.some(m=>m.id===im.morphId))throw Error("Unbekannte Farbform beim Bild");}
+  if(x.illustration!=null){
+   const {credit,views,sourceUrls}=x.illustration;
+   if(!str(credit)||!Array.isArray(views)||!views.length||views.length>32||new Set(views.map(v=>v?.id)).size!==views.length)throw Error("Illustrationsnachweis fehlt oder Ansichten ungültig");
+   const sourced=Array.isArray(sourceUrls)&&sourceUrls.length&&sourceUrls.every(url=>x.review.sources.some(s=>s.url===url));
+   for(const v of views){
+    if(!v||!str(v.id,32)||!/^[a-z0-9-]+$/.test(v.id)||!Number.isInteger(v.row)||v.row<0)throw Error("Illustrationsausschnitt ungültig");
+    if(["betta-short","betta-long"].includes(v.sheet)){
+     if(v.row>3||!sourced||!str(v.name,80)||!str(v.group,40)||!str(v.description,500))throw Error("Flossenform unvollständig");
+    }else if(!["guppies-shrimp","livebearers"].includes(v.sheet)||v.row>6||v.row%2||views.length!==1||v.id!=="standard")throw Error("Unbekannte Illustration");
+   }
+  }
   if(x.facts!=null){if(typeof x.facts!=="object"||Array.isArray(x.facts))throw Error("Ungültige Zusatzinformationen");for(const [k,f] of Object.entries(x.facts)){if(!factKeys.includes(k))throw Error("Unbekanntes Zusatzfeld");if(f===null)continue;if(x.review.status==="draft"||!f||!str(f.value,5000)||!Array.isArray(f.sourceUrls)||!f.sourceUrls.length||!f.sourceUrls.every(u=>x.review.sources.some(s=>s.url===u)))throw Error("Zusatzfeld ohne geprüfte Quelle: "+k);}}
   if(x.description!==null&&!str(x.description,5000))throw Error("Beschreibung ungültig");
   if(x.review.status==="draft"&&x.care!==null)throw Error("Ungeprüfte Haltungswerte dürfen nicht publiziert werden");
@@ -28,6 +39,6 @@ async function refresh(url,{storage=null,key="scapora.species.v1",current=null,s
  try{const response=await fetch(url,{cache:"no-cache",signal});if(!response.ok)throw Error("HTTP "+response.status);const d=validate(await response.json());if(cached&&d.revision<cached.revision)return {data:cached,status:"cached",error:"Ältere Serverversion ignoriert"};if(storage)try{storage.setItem(key,JSON.stringify(d))}catch{}return {data:d,status:"online"};}
  catch(e){if(cached)return {data:cached,status:"cached",error:String(e.message||e)};throw e}
 }
-function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){const q=query.trim().toLocaleLowerCase("de");return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&(!q||[x.name,x.scientificName,...x.aliases,...x.morphs.map(m=>m.name)].join(" ").toLocaleLowerCase("de").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
+function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){const q=query.trim().toLocaleLowerCase("de");return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&(!q||[x.name,x.scientificName,...x.aliases,...x.morphs.map(m=>m.name),...(x.illustration?.views||[]).flatMap(v=>[v.name,v.group,v.id==="standard"?"":v.id])].join(" ").toLocaleLowerCase("de").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
 root.ScaporaSpecies={validate,readCached,refresh,select};
 })(typeof globalThis!=="undefined"?globalThis:this);
