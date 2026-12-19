@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 3).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 6).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -58,3 +58,13 @@ Der Standardbuild behält de.ceoka.scapora.atlas. Für einen unabhängigen Test 
 Die 15 früheren Entwürfe haben jetzt Beschreibungen, Quellen, Haltungsangaben, Ernährung, Sozialverhalten und Fortpflanzung. Alle 37 Profile sind mit Quellen belegt und redaktionell teilgeprüft. Gattungsprofile kennzeichnen die Reichweite der Angaben im Steckbrief. Für die automatische Besatzplanung bleibt der bisherige Status verified erforderlich. Weder das Schema noch die IDs oder die Zuordnung zum Spiel haben sich geändert.
 
 Der Atlas zeigt nur belegte Zahlenfelder an. Der Quellenfilter erscheint bei älteren oder späteren Katalogen mit Entwürfen automatisch wieder. Die getrennte Testausgabe für Android nutzt mit -PparallelPreview die Endung .preview042. Sie hat einen eigenen lokalen Speicher. Ohne diese Option bleibt die reguläre Paketkennung erhalten.
+
+## Atlas 0.5.0 · Katalogrevision 6
+
+37 Artprofile mit 89 Farbformen und je mindestens zwei Quellen. Acht interaktive Ansichten mit Geschlechtervergleich bleiben erhalten. Für die übrigen 29 Profile gibt es je eine exemplarische KI-Illustration auf fünf transparenten WebP-Tafeln. Die Beispielbilder dienen der Orientierung. Sie sind kein Nachweis für Artbestimmung, Geschlecht oder Zuchtform.
+
+In einem Artprofil „Mein Becken prüfen“ öffnen und die bekannten Werte eintragen. Der Atlas merkt sich die Beckenwerte bis zum Neuladen und die Tierzahl je Art. „Alle Eingaben löschen“ setzt beides zurück. Es werden keine Beckenwerte versendet. Fünf Sammelprofile bleiben manuell. Die übrigen 32 Profile prüfen nur die jeweils angezeigten Felder. Fehlende Kriterien lassen sich daraus nicht ableiten.
+
+Prüfbereiche basieren auf den angegebenen Quellen. Bei unterschiedlichen Angaben nutzt der Atlas im Allgemeinen engere gemeinsame Bereiche und höhere Platzrichtwerte. Bei Gruppen sind teils vorsichtige Richtgrößen gewählt. Die Werte im Steckbrief können breiter sein. Die Vorprüfung bewertet keine Maximaldichte, keine Mischbesätze und keine Wasserqualität im laufenden Betrieb. Die vollständige fachliche Freigabe steht aus. Die Integrationsgrenzen stehen in PRODUCT-ARCHITECTURE.md.
+
+Tests vom Repository-Stamm mit `node scapora-platform/test.cjs`. Die Android-Vorschau mit `-PparallelPreview` nutzt die eigene App-ID de.ceoka.scapora.atlas.preview050 und eine separate Merkliste.

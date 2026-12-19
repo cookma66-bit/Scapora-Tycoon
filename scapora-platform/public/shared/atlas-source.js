@@ -13,12 +13,12 @@
   const x=catalog.species.find(s=>s.id===id);
   if(!x)return null;
   return {id:x.id,name:x.name,scientificName:x.scientificName,category:x.category,
-   morphs:x.morphs,illustration:x.illustration||null,status:x.review.status,
+   morphs:x.morphs,illustration:x.illustration||null,portrait:x.portrait||null,screening:x.screening||null,status:x.review.status,
    url:"https://ceoka.de/apps/scapora-atlas/#"+x.id,
    planningCare:x.review.status==="verified"?x.care:null};
  }
  function tycoon(catalog,mapping,gameKey){
   return Object.prototype.hasOwnProperty.call(mapping.species,gameKey)?lookup(catalog,mapping.species[gameKey]):null;
  }
- root.ScaporaAtlas=Object.freeze({url,sync,lookup,tycoon});
+ root.ScaporaAtlas=Object.freeze({url,sync,lookup,tycoon,screen:root.ScaporaSpecies.screen});
 })(globalThis);

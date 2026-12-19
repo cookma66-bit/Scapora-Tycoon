@@ -73,12 +73,56 @@ function gallery(x){
  const buttons=views.map(v=>'<button data-form="'+v.id+'" aria-pressed="'+(v===view)+'" aria-label="'+esc(v.name)+'">'+sprite(v,sex==="w"?"w":"m",x,true,morph)+'<span class="label">'+esc(v.name)+'</span></button>').join("");
  return stage+'<div class="forms"><div aria-live="polite"><div class="bar"><h2>'+esc(view.name)+'</h2><small>'+esc(view.group)+'</small></div><p>'+esc(view.description)+'</p></div><div class="picker" role="group" aria-label="Flossenform">'+buttons+'</div></div>';
 }
+function plate(x,detail=false){
+ const {width,height,sheet,rect:[left,top,w,h],credit}=x.portrait;
+ const img='<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><img alt="'+esc(x.name)+' · Beispielzeichnung" '+(detail?'fetchpriority="high"':'loading="lazy"')+' src="'+artURL(sheet)+'" style="width:'+100*width/w+'%;height:'+100*height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%"></span>';
+ return detail?'<div class="stage specimen">'+img+'<div class="credit">'+esc(credit)+' · Beispiel für Färbung und Gestalt</div></div>':'<span class="thumbnail plate">'+img+'<span class="tag">Illustration</span></span>';
+}
+const tankValues={},groupCounts={};
+const checkLabels={temperatureC:"Temperatur (°C)",ph:"pH",ghD:"GH (°dH)",khD:"KH (°dKH)",liters:"Volumen (l)",lengthCm:"Länge (cm)",depthCm:"Tiefe (cm)",count:"Anzahl dieser Art"};
+function outcome(x){
+ const t={...tankValues,count:groupCounts[x.id]};
+ const result=ScaporaSpecies.screen(data,x.id,t);
+ const names=keys=>keys.map(k=>checkLabels[k]).join(", ");
+ if(result.invalid.length)return "Eingabe prüfen · "+names(result.invalid);
+ if(result.outside.length)return "Außerhalb der Richtwerte · "+names(result.outside);
+ if(result.missing.length)return "Noch offen · "+names(result.missing);
+ if(result.state==="manual")return "Die genaue Art ist noch offen.";
+ return "Alle eingegebenen Werte liegen im Prüfbereich. Besatzdichte und Verträglichkeit bleiben offen.";
+}
+function precheck(x){
+ if(!x.screening)return "";
+ const {limits,note}=x.screening;
+ const format=n=>String(n).replace(".",",");
+ const fields=Object.entries(limits).map(([k,[lo,hi]])=>{
+  const hint=hi===null?"ab "+format(lo):lo===hi?"genau "+lo:format(lo)+"–"+format(hi);
+  const val=k==="count"?groupCounts[x.id]:tankValues[k];
+  return '<label>'+checkLabels[k]+'<input type="text" inputmode="'+(k==="count"?"numeric":"decimal")+'" autocomplete="off" maxlength="9" data-check="'+k+'" value="'+(Number.isFinite(val)?val:"")+'"><small>'+hint+'</small></label>';
+ }).join("");
+ return '<section class="section check"><h2>Besatz-Vorprüfung</h2><p>'+esc(note)+'</p>'+(fields?
+ '<details><summary>Mein Becken prüfen</summary><p>Vergleiche deine Werte mit den Richtwerten unter den Feldern. Bei unterschiedlichen Angaben verwenden wir engere Bereiche. Die Beckenwerte bleiben beim Artwechsel bis zum Neuladen erhalten.</p><div class="checkGrid">'+fields+'</div><p role="status" id="checkResult">'+outcome(x)+'</p><button type="button" data-clear>Alle Eingaben löschen</button></details>':'<p class="notice">Für dieses Sammelprofil ist keine automatische Prüfung möglich.</p>')+
+ '<small>Eine automatische Besatzfreigabe ist ausgeschlossen. Prüfe auch Einrichtung, Filterleistung, Gruppengröße und Mitbewohner.</small></section>';
+}
+$("profile").addEventListener("input",e=>{
+ const k=e.target.dataset?.check,x=active();
+ if(!x||!Object.hasOwn(checkLabels,k))return;
+ const value=e.target.value.trim().replace(",",".");
+ const num=value===""?null:/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)?Number(value):NaN;
+ if(k==="count")groupCounts[x.id]=num;else tankValues[k]=num;
+ $("checkResult").textContent=outcome(x);
+});
+$("profile").addEventListener("click",e=>{
+ if(!e.target.closest("[data-clear]"))return;
+ for(const obj of [tankValues,groupCounts])for(const k of Object.keys(obj))delete obj[k];
+ for(const input of $("profile").querySelectorAll("[data-check]"))input.value="";
+ $("checkResult").textContent=outcome(active());
+});
 function card(x){
  const im=x.images.find(i=>!i.morphId),marked=favs.includes(x.id);
  const q=$("query").value.trim().toLowerCase();
  const views=x.illustration?.views||[];
  const view=views.find(v=>v.id===q||v.name?.toLowerCase()===q)||views.find(v=>v.name?.toLowerCase().includes(q)||v.group?.toLowerCase().includes(q))||views[0];
- const preview=im?photo(im,x.name):view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':'';
+ const preview=im?photo(im,x.name):view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
  const link="#"+x.id+(view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
  return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
 }
@@ -93,7 +137,7 @@ function renderList(){
  $("feature").hidden=!featured||onlyFav||category!=="all"||!!$("query").value||$("reviewed").checked;
  if(!$("feature").hidden)$("feature").innerHTML='<a class="feature" href="#'+featured.id+'"><span><span class="eyebrow">Im Porträt</span><strong>'+esc(featured.name)+'</strong><i>'+esc(featured.scientificName)+'</i><span class="action">'+featured.illustration.views.length+' Flossenformen</span></span>'+sprite(featured.illustration.views[0],"m",featured)+'</a>';
  const rows=ScaporaSpecies.select(data,{category,query:$("query").value,favorites:onlyFav?favs:null,reviewedOnly:$("reviewed").checked});
- const visual=x=>Number(!!(x.illustration||x.images.some(i=>!i.morphId)));
+ const visual=x=>Number(!!(x.illustration||x.portrait||x.images.some(i=>!i.morphId)));
  rows.sort((a,b)=>visual(b)-visual(a));
  $("count").textContent=rows.length+" Treffer";
  $("more").hidden=rows.length<=limit;
@@ -116,7 +160,7 @@ function profile(x){
  const morphPhotos=x.morphs.map(m=>{const im=x.images.find(i=>i.morphId===m.id);return im?'<div>'+photo(im,m.name,true)+'<b>'+esc(m.name)+'</b></div>':""}).join("");
  const section=(title,body)=>'<div class="section"><h2>'+title+'</h2>'+body+'</div>';
  return '<div class="heading"><span class="eyebrow">'+catNames[x.category]+'</span><span class="pill">'+stateName(x)+'</span></div><h1>'+esc(x.name)+'</h1><p class="muted latin">'+esc(x.scientificName)+'</p>'+
- (x.illustration?'<div id="gallery">'+gallery(x)+'</div>':'')+photos+
+ (x.illustration?'<div id="gallery">'+gallery(x)+'</div>':x.portrait?plate(x,true):'')+photos+precheck(x)+
  section("Steckbrief",'<p>'+esc(x.description||"Die Beschreibung wird noch geprüft.")+'</p>'+
  (fields.length?'<div class="values">'+fields.map(([l,v])=>'<div class="value"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join("")+'</div><p class="muted">'+esc(care.scope)+'</p>':'')+
  facts.filter(([l,v])=>l&&v).map(([l,v])=>'<h3>'+l+'</h3><p>'+esc(v)+'</p>').join("")+'<p class="notice">'+esc(x.review.note)+'</p>')+

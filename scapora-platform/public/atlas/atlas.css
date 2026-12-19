@@ -136,3 +136,17 @@ footer{padding:20px 0;font-size:12px;line-height:1.8}
 .sprite canvas{pointer-events:none}
 @media(max-width:500px){.paint{max-height:191px}}
 h1,.chips>span{overflow-wrap:anywhere;hyphens:auto}
+
+.stage.specimen .sprite{max-width:520px;margin:12px auto 18px}
+.thumbnail.plate .sprite{width:91%;margin:0 auto}
+.thumbnail.plate{padding:10px 7% 16px}
+.thumbnail .tag{background:#0b232abf;border-radius:4px;padding:1px 5px}
+.check{border:1px solid var(--line);border-radius:16px;padding:16px;background:#102c32}
+.check summary{color:var(--mint);font-size:16px;font-weight:650;cursor:pointer;padding:12px 0}
+.checkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:14px}
+.checkGrid label{display:grid;gap:4px;font-size:14px;min-width:0}
+.checkGrid input{width:100%;min-width:0;font:inherit;font-size:16px;min-height:44px;background:#071b20;color:#fff;border:1px solid #50797b;border-radius:10px;padding:8px}
+.checkGrid input:focus{outline:2px solid var(--mint)}
+.check small{display:block;color:#b6cccc;line-height:1.55}
+.check>small{margin-top:12px}
+#checkResult{border-left:3px solid var(--mint);padding:10px 12px;background:#071b20}

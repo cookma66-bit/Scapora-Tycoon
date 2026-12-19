@@ -15,6 +15,20 @@ function validate(d){
   for(const s of x.review.sources)if(!s||!str(s.title,200)||!/^https:\/\//.test(s.url)||!str(s.checkedAt,20))throw Error("Ungültige Quelle");
   for(const im of x.images)if(!im||!/^https:\/\//.test(im.url)||!str(im.credit)||!str(im.license)||!/^https:\/\//.test(im.licenseUrl))throw Error("Bildlizenz fehlt");
   for(const im of x.images){if(im.morphId!=null&&!x.morphs.some(m=>m.id===im.morphId))throw Error("Unbekannte Farbform beim Bild");}
+  if(x.portrait!=null){
+   const {sheet,width,height,rect,credit}=x.portrait;
+   const sheets={"plates-shells":[1254,1254],"plates-fans":[1024,1536],"plates-schools":[1086,1448],"plates-show":[1536,1024],"plates-bottom":[1024,1536]};
+   if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!str(credit)||!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isSafeInteger)||rect[0]<0||rect[1]<0||rect[2]<=0||rect[3]<=0||rect[0]+rect[2]>width||rect[1]+rect[3]>height)throw Error("Ungültiges Artbild");
+  }
+  if(x.screening!=null){
+   const {limits,note,sourceUrls}=x.screening;
+   if(!x.care||x.review.status==="draft"||!str(note)||!limits||typeof limits!=="object"||Array.isArray(limits)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(u=>x.review.sources.some(s=>s.url===u)))throw Error("Vorprüfung ohne Quellen");
+   for(const [k,v] of Object.entries(limits)){
+    if(["liters","count","lengthCm","depthCm"].includes(k)){
+     if(!Array.isArray(v)||v.length!==2||!Number.isSafeInteger(v[0])||v[0]<1||v[1]!==null&&(!Number.isSafeInteger(v[1])||v[1]<v[0])||k==="liters"&&v[0]<x.care.minTankLiters)throw Error("Ungültige Mindestgröße");
+    }else if(!["temperatureC","ph","ghD","khD"].includes(k)||!range(v,0,({temperatureC:45,ph:14})[k]||80)||x.care[k]&&!range(v,...x.care[k]))throw Error("Ungültiger Prüfbereich");
+   }
+  }
   if(x.illustration!=null){
    const {credit,views,sourceUrls}=x.illustration;
    if(!str(credit)||!Array.isArray(views)||!views.length||views.length>32||new Set(views.map(v=>v?.id)).size!==views.length)throw Error("Illustrationsnachweis fehlt oder Ansichten ungültig");
@@ -41,5 +55,20 @@ async function refresh(url,{storage=null,key="scapora.species.v1",current=null,s
  catch(e){if(cached)return {data:cached,status:"cached",error:String(e.message||e)};throw e}
 }
 function select(data,{category="all",query="",favorites=null,reviewedOnly=false}={}){const q=query.trim().toLocaleLowerCase("de");return data.species.filter(x=>(category==="all"||x.category===category)&&(!favorites||favorites.includes(x.id))&&(!reviewedOnly||x.review.status!=="draft")&&(!q||[x.name,x.scientificName,...x.aliases,...x.morphs.map(m=>m.name),...(x.illustration?.views||[]).flatMap(v=>[v.name,v.group,v.id==="standard"?"":v.id])].join(" ").toLocaleLowerCase("de").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
-root.ScaporaSpecies={validate,readCached,refresh,select};
+// Compare only published screening constraints. There is deliberately no authorization path here.
+function screen(catalog,id,tank={}){
+ const x=catalog.species.find(s=>s.id===id);
+ const limits=x?.screening?.limits,missing=[],outside=[],invalid=[];
+ if(!limits||x.review.status==="draft"||!Object.keys(limits).length)
+  return {state:"manual",missing,outside,invalid,approved:false};
+ for(const [key,[lo,hi]] of Object.entries(limits)){
+  const v=tank?.[key];
+  if(v==null||v===""){missing.push(key);continue}
+  if(!Number.isFinite(v)||v<0||key==="ph"&&v>14||key==="count"&&!Number.isSafeInteger(v)||["liters","count","lengthCm","depthCm"].includes(key)&&v===0){invalid.push(key);continue}
+  if(v<lo||hi!==null&&v>hi)outside.push(key);
+ }
+ if(tank?.liters>0&&tank.lengthCm>0&&tank.depthCm>0&&tank.heightCm>0&&tank.liters>tank.lengthCm*tank.depthCm*tank.heightCm/1000+1)invalid.push("liters");
+ return {state:invalid.length?"invalid":outside.length?"outside":missing.length?"incomplete":"within",missing,outside,invalid,approved:false};
+}
+root.ScaporaSpecies={validate,readCached,refresh,select,screen};
 })(typeof globalThis!=="undefined"?globalThis:this);

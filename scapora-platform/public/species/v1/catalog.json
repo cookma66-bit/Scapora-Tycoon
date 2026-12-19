@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 5,
+  "revision": 6,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -84,12 +84,17 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "OATA – Haltung von Guppys und Mollys",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
             "checkedAt": "2026-12-14"
+          },
+          {
+            "url": "https://mobil.aquarium-guide.de/l_guppy.htm",
+            "title": "Aquarium Guide · Guppy",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -101,6 +106,39 @@
             "sheet": "guppies-shrimp",
             "row": 0
           }
+        ]
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            28
+          ],
+          "ph": [
+            7,
+            8
+          ],
+          "ghD": [
+            10,
+            18
+          ],
+          "khD": [
+            5,
+            15
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "count": [
+            3,
+            null
+          ]
+        },
+        "note": "Bei gemischten Gruppen Weibchenüberschuss und Platz für Jungfische einplanen.",
+        "sourceUrls": [
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+          "https://mobil.aquarium-guide.de/l_guppy.htm"
         ]
       }
     },
@@ -207,7 +245,7 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Garnelenhaus · Neocaridina davidi",
@@ -217,6 +255,11 @@
           {
             "title": "Garnelenhaus · Geschlechtsbestimmung bei Garnelen",
             "url": "https://www.garnelenhaus.de/wiki/geschlechtsbestimmung-bei-garnelen",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/neocaridina/orange-sakura-garnele/",
+            "title": "Wirbellosen Aquarium · Orange Sakura",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -263,6 +306,40 @@
             "https://www.garnelenhaus.de/wiki/neocaridina-davidi"
           ]
         }
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            18,
+            25
+          ],
+          "ph": [
+            6,
+            8
+          ],
+          "ghD": [
+            5,
+            20
+          ],
+          "khD": [
+            3,
+            16
+          ],
+          "liters": [
+            20,
+            null
+          ],
+          "count": [
+            5,
+            null
+          ]
+        },
+        "note": "Der zweite Steckbrief gilt für Orange Sakura. Herkunft, Eingewöhnung und Verstecke für frisch gehäutete Tiere prüfen.",
+        "sourceUrls": [
+          "https://www.garnelenhaus.de/wiki/neocaridina-davidi",
+          "https://www.garnelenhaus.de/wiki/geschlechtsbestimmung-bei-garnelen",
+          "https://www.wirbellosen-aquarium.de/garnelen/arten/neocaridina/orange-sakura-garnele/"
+        ]
       }
     },
     {
@@ -325,6 +402,11 @@
             "title": "Aquarienmagazin · Melanoides tuberculata",
             "url": "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/turmdeckelschnecke-melanoides-tuberculata",
+            "title": "Garnelen Gümmer · Turmdeckelschnecke",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -353,6 +435,44 @@
             "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          56,
+          627,
+          340
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            19,
+            28
+          ],
+          "ph": [
+            6.5,
+            8
+          ],
+          "ghD": [
+            5,
+            25
+          ],
+          "khD": [
+            1,
+            15
+          ]
+        },
+        "note": "Bodengrund, Futter und die mögliche Zunahme der Population bestimmen, wie viele Tiere das Becken versorgt.",
+        "sourceUrls": [
+          "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke",
+          "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/",
+          "https://www.garnelen-guemmer.de/turmdeckelschnecke-melanoides-tuberculata"
+        ]
       }
     },
     {
@@ -435,6 +555,11 @@
             "title": "OATA · Platys und Schwertträger",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/platy-xiphophorus-maculatus",
+            "title": "Aqua-Spider · Platy",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -479,6 +604,40 @@
             "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/"
           ]
         }
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            26
+          ],
+          "ph": [
+            7,
+            8
+          ],
+          "ghD": [
+            7,
+            20
+          ],
+          "liters": [
+            112,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "count": [
+            3,
+            null
+          ]
+        },
+        "note": "Das Geschlechterverhältnis und der Platz für Nachwuchs bleiben entscheidend.",
+        "sourceUrls": [
+          "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/",
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+          "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/platy-xiphophorus-maculatus"
+        ]
       }
     },
     {
@@ -532,6 +691,11 @@
             "title": "Seriously Fish · Gastrodermus pygmaeus",
             "url": "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/corydoras_pygmaeus.htm",
+            "title": "Aquarium Guide · Zwergpanzerwels",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -572,6 +736,55 @@
             "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          64,
+          512,
+          291
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            23,
+            26
+          ],
+          "ph": [
+            6.4,
+            7.4
+          ],
+          "ghD": [
+            2,
+            8
+          ],
+          "liters": [
+            60,
+            null
+          ],
+          "lengthCm": [
+            45,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Freie Sandflächen, Deckung und Schwimmraum für die Gruppe kontrollieren.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/",
+          "https://www.aquarium-guide.de/corydoras_pygmaeus.htm"
+        ]
       }
     },
     {
@@ -632,12 +845,17 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Ausgewählte Basisinformationen mit Quelle abgeglichen; Farbformen, vollständige Haltungsanforderungen und Fotos noch offen.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "OATA – Haltung von Guppys und Mollys",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
             "checkedAt": "2026-12-14"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/poecilia_wingei.htm",
+            "title": "Aquarium Guide · Endler-Guppy",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -649,6 +867,39 @@
             "sheet": "livebearers",
             "row": 0
           }
+        ]
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            7,
+            7.8
+          ],
+          "ghD": [
+            10,
+            18
+          ],
+          "khD": [
+            5,
+            15
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "count": [
+            5,
+            null
+          ]
+        },
+        "note": "Bei gemischter Haltung Weibchenüberschuss und Nachwuchs berücksichtigen. Guppys und Endler können sich kreuzen.",
+        "sourceUrls": [
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+          "https://www.aquarium-guide.de/poecilia_wingei.htm"
         ]
       }
     },
@@ -697,11 +948,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Paracheirodon innesi",
             "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/neonsalmler_print.htm",
+            "title": "Aquarium Guide · Neonsalmler",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -725,6 +981,55 @@
             "https://www.seriouslyfish.com/species/paracheirodon-innesi"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          0,
+          45,
+          543,
+          280
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            21,
+            25
+          ],
+          "ph": [
+            5,
+            7.5
+          ],
+          "ghD": [
+            2,
+            12
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Freie Schwimmstrecke und beschattete Rückzugsorte für den Schwarm einplanen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+          "https://www.aquarium-guide.de/neonsalmler_print.htm"
+        ]
       }
     },
     {
@@ -780,11 +1085,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Danio rerio",
             "url": "https://www.seriouslyfish.com/species/danio-rerio",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/t_kar_zebrabaerbling.htm",
+            "title": "Aquarium Guide · Zebrabärbling",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -814,6 +1124,55 @@
             "https://www.seriouslyfish.com/species/danio-rerio"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          0,
+          400,
+          543,
+          276
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            25
+          ],
+          "ph": [
+            6,
+            7.8
+          ],
+          "ghD": [
+            5,
+            19
+          ],
+          "liters": [
+            100,
+            null
+          ],
+          "lengthCm": [
+            90,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Die aktive Gruppe braucht eine lange freie Schwimmstrecke und ein abgedecktes Becken.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/danio-rerio",
+          "https://www.aquarium-guide.de/t_kar_zebrabaerbling.htm"
+        ]
       }
     },
     {
@@ -962,11 +1321,11 @@
       "description": "Der Siamesische Kampffisch holt an der Wasseroberfläche Luft. Sein Labyrinthorgan ermöglicht ihm, zusätzlich zur Kiemenatmung Sauerstoff aus der Luft aufzunehmen.",
       "care": {
         "temperatureC": [
-          20,
+          24,
           28
         ],
         "ph": [
-          6,
+          6.5,
           8
         ],
         "ghD": [
@@ -977,12 +1336,12 @@
           3,
           10
         ],
-        "minTankLiters": null,
+        "minTankLiters": 54,
         "adultSizeCm": 7,
         "diet": "Geeignetes Bettafutter in bedarfsgerechten Portionen anbieten.",
         "breeding": null,
         "social": "Zwei Männchen können einander schwer verletzen. Halte sie in getrennten Aquarien.",
-        "scope": "Orientierungswerte der OATA für nachgezüchtete Bettas, keine vollständige artspezifische Haltungsprüfung."
+        "scope": "Richtwerte für ein einzelnes Tier. Temperatur und pH liegen im gemeinsamen Bereich von Tetra und OATA. Die Härtewerte folgen OATA."
       },
       "images": [],
       "review": {
@@ -1002,6 +1361,11 @@
           {
             "title": "International Betta Congress – Zuchtstandards 2025, Band 1",
             "url": "https://www.ibcbettas.org/wp-content/uploads/2025/08/IBC%202025%20Exhibition%20Standards%20Book%2001.pdf",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://blog.tetra.net/de-de/siamesischer-kampffisch/",
+            "title": "Tetra · Kampffisch",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -1093,6 +1457,39 @@
             "row": 3
           }
         ]
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            6.5,
+            8
+          ],
+          "ghD": [
+            4,
+            12
+          ],
+          "khD": [
+            3,
+            10
+          ],
+          "liters": [
+            54,
+            null
+          ],
+          "count": [
+            1,
+            1
+          ]
+        },
+        "note": "Prüfung für ein einzelnes Tier. Tetra nennt 54 l, OATA für ein einzelnes Männchen 20 l. Der Atlas verwendet den höheren Richtwert. Oberfläche freihalten und starke Strömung vermeiden.",
+        "sourceUrls": [
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/",
+          "https://blog.tetra.net/de-de/siamesischer-kampffisch/"
+        ]
       }
     },
     {
@@ -1150,6 +1547,11 @@
             "title": "my-fish · Antennenwels",
             "url": "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aqua-spider.de/welse/antennenwels",
+            "title": "Aqua-Spider · Antennenwels",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1184,6 +1586,26 @@
             "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          800,
+          512,
+          280
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {},
+        "note": "Sammelprofil für Antennenwelse. Vor der Planung Art, Endgröße, Geschlechter und Höhlenangebot klären.",
+        "sourceUrls": [
+          "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/",
+          "https://www.aqua-spider.de/welse/antennenwels"
+        ]
       }
     },
     {
@@ -1225,7 +1647,7 @@
         "scope": "Orientierung für häufig gehandelte Otocinclus-Arten. Viele bleiben bei etwa vier bis fünf Zentimetern.",
         "diet": "Zum natürlichen Aufwuchs gehören weiche Algen und Mikroorganismen. Zusätzliche Algenwaffeln oder weich gegarte Zucchini werden je nach Tier unterschiedlich gut angenommen.",
         "breeding": "Die klebrigen Eier haften an Blättern oder anderen Oberflächen. Jungtiere brauchen feinsten Aufwuchs.",
-        "social": "Gesellige Welse, die mit Artgenossen gehalten werden sollten. Die verfügbare Weidefläche begrenzt die Gruppengröße."
+        "social": "Practical Fishkeeping empfiehlt mindestens sechs Tiere, sofern Aufwuchs und Platz für die Gruppe reichen."
       },
       "images": [],
       "review": {
@@ -1235,6 +1657,11 @@
           {
             "title": "Aquarium Co-Op · Otocinclus",
             "url": "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Practical Fishkeeping · Otocinclus",
+            "url": "https://www.practicalfishkeeping.co.uk/features/articles/keeping-otocinclus-catfish-in-the-aquarium",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -1270,6 +1697,26 @@
             "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          512,
+          438,
+          512,
+          288
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {},
+        "note": "Sammelprofil für Ohrgitterharnischwelse. Die genaue Art und die verfügbare Fläche mit Aufwuchs müssen bekannt sein.",
+        "sourceUrls": [
+          "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish",
+          "https://www.practicalfishkeeping.co.uk/features/articles/keeping-otocinclus-catfish-in-the-aquarium"
+        ]
       }
     },
     {
@@ -1330,6 +1777,11 @@
             "title": "Seriously Fish · Pangio semicincta",
             "url": "https://www.seriouslyfish.com/species/pangio-semicincta",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://deltaaquarium.co.uk/product/striped-kuhli-loach/",
+            "title": "Delta Aquarium · Halbgebändertes Dornauge",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1370,6 +1822,51 @@
             "https://www.seriouslyfish.com/species/pangio-semicincta"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          1240,
+          512,
+          170
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            26
+          ],
+          "ph": [
+            6.5,
+            7
+          ],
+          "ghD": [
+            0,
+            8
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            6,
+            null
+          ]
+        },
+        "note": "Die Angaben zur Art im Handel prüfen. Feinen Bodengrund und enge, sichere Verstecke für die Gruppe vorsehen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/pangio-semicincta",
+          "https://deltaaquarium.co.uk/product/striped-kuhli-loach/"
+        ]
       }
     },
     {
@@ -1445,11 +1942,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Wirbellose.de · Caridina logemanni",
             "url": "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.shrimpfarm-frankfurt.de/beratung/die-bed%C3%BCrfnisse-von-s%C3%BC%C3%9Fwassergarnelen/caridina-logemanni/",
+            "title": "Shrimpfarm Frankfurt · Bienengarnele",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -1483,6 +1985,31 @@
             "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/"
           ]
         }
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            25
+          ],
+          "ph": [
+            6,
+            6.99
+          ],
+          "ghD": [
+            6,
+            10
+          ],
+          "khD": [
+            0,
+            3
+          ]
+        },
+        "note": "Die Zuchtquelle empfiehlt einen pH unter 7. Wasserhärte, Leitwert und Herkunft des Stamms abgleichen.",
+        "sourceUrls": [
+          "https://www.wirbellose.de/artendatenbank/caridina-logemanni-bienengarnele/",
+          "https://www.shrimpfarm-frankfurt.de/beratung/die-bed%C3%BCrfnisse-von-s%C3%BC%C3%9Fwassergarnelen/caridina-logemanni/"
+        ]
       }
     },
     {
@@ -1533,11 +2060,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Garnelenhaus · Caridina multidentata",
             "url": "https://www.garnelenhaus.de/wiki/amanogarnele",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/zwerggarnelen/amanogarnelen/",
+            "title": "Wirbellosen Aquarium · Amanogarnele",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -1583,6 +2115,43 @@
             "https://www.garnelenhaus.de/wiki/amanogarnele"
           ]
         }
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            23,
+            27
+          ],
+          "ph": [
+            6,
+            8
+          ],
+          "ghD": [
+            5,
+            20
+          ],
+          "khD": [
+            3,
+            10
+          ],
+          "liters": [
+            112,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "count": [
+            8,
+            null
+          ]
+        },
+        "note": "Eine freie Schwimmstrecke, sichere Abdeckung und mögliche Beute unter den Mitbewohnern prüfen.",
+        "sourceUrls": [
+          "https://www.garnelenhaus.de/wiki/amanogarnele",
+          "https://www.wirbellosen-aquarium.de/garnelen/arten/zwerggarnelen/amanogarnelen/"
+        ]
       }
     },
     {
@@ -1647,6 +2216,11 @@
             "title": "Garnelen Gümmer · Zebra-Rennschnecke",
             "url": "https://www.garnelen-guemmer.de/zebra-rennschnecke-neritina-vittina-turrita",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/orange-track-rennschnecke-neritina-vittina-semiconica",
+            "title": "Garnelen Gümmer · Orange Track",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1682,6 +2256,27 @@
             "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          627,
+          56,
+          627,
+          340
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {},
+        "note": "Sammelprofil für Rennschnecken. Art bestimmen und prüfen, ob genügend natürlicher Aufwuchs nachwächst.",
+        "sourceUrls": [
+          "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel",
+          "https://www.garnelen-guemmer.de/zebra-rennschnecke-neritina-vittina-turrita",
+          "https://www.garnelen-guemmer.de/orange-track-rennschnecke-neritina-vittina-semiconica"
+        ]
       }
     },
     {
@@ -1745,6 +2340,11 @@
             "title": "Garnelenhaus · Fortpflanzung bei Tylomelania",
             "url": "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/tylomelania-sp.-orange",
+            "title": "Garnelen Gümmer · Tylomelania Orange",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1780,6 +2380,27 @@
             "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          420,
+          627,
+          386
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {},
+        "note": "Die Daten gelten für die orange Handelsform. Art und Herkunftsgewässer vor einer Übertragung auf andere Formen bestimmen.",
+        "sourceUrls": [
+          "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/",
+          "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania",
+          "https://www.garnelen-guemmer.de/tylomelania-sp.-orange"
+        ]
       }
     },
     {
@@ -1843,6 +2464,11 @@
             "title": "Garnelenhaus · Orange Zuchtform des Zwergflusskrebses",
             "url": "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis-orange-cpo",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/cpo-cambarellus-patzcuarensis-orange-i-orangener-zwergflusskrebs",
+            "title": "Garnelen Gümmer · CPO",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1877,6 +2503,56 @@
             "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-fans",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          54,
+          1024,
+          410
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            26
+          ],
+          "ph": [
+            7,
+            9
+          ],
+          "ghD": [
+            12,
+            25
+          ],
+          "khD": [
+            6,
+            15
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ]
+        },
+        "note": "Die Grundfläche bezieht sich auf ein Paar oder Trio der orangefarbenen Form. Höhlen, Sichtschutz und Konflikte bei der Häutung prüfen.",
+        "sourceUrls": [
+          "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis",
+          "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis-orange-cpo",
+          "https://www.garnelen-guemmer.de/cpo-cambarellus-patzcuarensis-orange-i-orangener-zwergflusskrebs"
+        ]
       }
     },
     {
@@ -1952,6 +2628,11 @@
             "title": "OATA · Guppys und Mollys",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/black-molly-poecilia-sphenops",
+            "title": "Aqua-Spider · Black Molly",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -1994,6 +2675,52 @@
             "https://mobil.aquarium-guide.de/black_molly.htm"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-show",
+        "width": 1536,
+        "height": 1024,
+        "rect": [
+          0,
+          42,
+          768,
+          451
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            25,
+            28
+          ],
+          "ph": [
+            7.2,
+            8
+          ],
+          "ghD": [
+            12,
+            30
+          ],
+          "liters": [
+            112,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "count": [
+            5,
+            null
+          ]
+        },
+        "note": "Die zweite Quelle beschreibt Black Mollys. Zuchtform, Endgröße und Geschlechterverhältnis abklären.",
+        "sourceUrls": [
+          "https://mobil.aquarium-guide.de/black_molly.htm",
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+          "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/black-molly-poecilia-sphenops"
+        ]
       }
     },
     {
@@ -2065,6 +2792,11 @@
             "title": "OATA · Platys und Schwertträger",
             "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/schwerttraeger-xiphophorus-hellerii",
+            "title": "Aqua-Spider · Schwertträger",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2109,6 +2841,44 @@
             "https://www.seriouslyfish.com/species/xiphophorus-hellerii"
           ]
         }
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            22,
+            27
+          ],
+          "ph": [
+            7,
+            8
+          ],
+          "ghD": [
+            10,
+            30
+          ],
+          "liters": [
+            160,
+            null
+          ],
+          "lengthCm": [
+            120,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            3,
+            null
+          ]
+        },
+        "note": "Schwimmstrecke und Ausweichmöglichkeiten für bedrängte Tiere prüfen. Nachwuchs mit einplanen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/xiphophorus-hellerii",
+          "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+          "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/schwerttraeger-xiphophorus-hellerii"
+        ]
       }
     },
     {
@@ -2168,6 +2938,11 @@
             "title": "Seriously Fish · Hoplisoma panda",
             "url": "https://www.seriouslyfish.com/species/hoplisoma-panda/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/mobil/h3_wel_panda-panzerwels.htm",
+            "title": "Aquarium Guide · Panda-Panzerwels",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2209,6 +2984,52 @@
             "https://www.seriouslyfish.com/species/hoplisoma-panda/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          512,
+          64,
+          512,
+          291
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            22,
+            25
+          ],
+          "ph": [
+            6,
+            7.4
+          ],
+          "ghD": [
+            2,
+            12
+          ],
+          "liters": [
+            112,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "count": [
+            8,
+            null
+          ]
+        },
+        "note": "Für die Gruppe zählt die nutzbare Bodenfläche mit feinem Substrat und Rückzugsmöglichkeiten.",
+        "sourceUrls": [
+          "https://my-fish.org/my-fishothek/hoplisoma-panda-panzerwels/",
+          "https://www.seriouslyfish.com/species/hoplisoma-panda/",
+          "https://www.aquarium-guide.de/mobil/h3_wel_panda-panzerwels.htm"
+        ]
       }
     },
     {
@@ -2270,6 +3091,11 @@
             "title": "Seriously Fish · Osteogaster aenea",
             "url": "https://www.seriouslyfish.com/species/osteogaster-aenea/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/metallpanzerwels.htm",
+            "title": "Aquarium Guide · Metallpanzerwels",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2310,6 +3136,55 @@
             "https://www.seriouslyfish.com/species/osteogaster-aenea/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          438,
+          512,
+          288
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            27
+          ],
+          "ph": [
+            6,
+            7.8
+          ],
+          "ghD": [
+            2,
+            15
+          ],
+          "liters": [
+            100,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            6,
+            null
+          ]
+        },
+        "note": "Weiche freie Bodenflächen für die Futtersuche und ausreichend Deckung für die ganze Gruppe vorsehen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/osteogaster-aenea/",
+          "https://www.aquarium-guide.de/metallpanzerwels.htm"
+        ]
       }
     },
     {
@@ -2360,11 +3235,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Aquarium Co-Op · Trichogaster chuna",
             "url": "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://mobil.aquarium-guide.de/b1_kle_honiggurami.htm",
+            "title": "Aquarium Guide · Honiggurami",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -2394,6 +3274,43 @@
             "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-show",
+        "width": 1536,
+        "height": 1024,
+        "rect": [
+          768,
+          42,
+          768,
+          451
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            23,
+            28
+          ],
+          "ph": [
+            6,
+            7.5
+          ],
+          "ghD": [
+            5,
+            15
+          ],
+          "liters": [
+            60,
+            null
+          ]
+        },
+        "note": "Geschlechterverhältnis, Revierbildung und ruhige, bepflanzte Bereiche an der Oberfläche prüfen.",
+        "sourceUrls": [
+          "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami",
+          "https://mobil.aquarium-guide.de/b1_kle_honiggurami.htm"
+        ]
       }
     },
     {
@@ -2457,6 +3374,11 @@
             "title": "DRTA-Archiv · Siamesische Rüsselbarben",
             "url": "https://www.drta-archiv.de/siamesische-ruesselbarben/",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/mobil/w1_kar_siamesische_ruesselbarbe.htm",
+            "title": "Aquarium Guide · Siamesische Rüsselbarbe",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2498,6 +3420,53 @@
             "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          512,
+          800,
+          512,
+          280
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            27
+          ],
+          "ph": [
+            6.5,
+            7.5
+          ],
+          "ghD": [
+            5,
+            19
+          ],
+          "liters": [
+            250,
+            null
+          ],
+          "lengthCm": [
+            150,
+            null
+          ],
+          "depthCm": [
+            60,
+            null
+          ]
+        },
+        "note": "Die Quellen unterscheiden sich bei der Gruppengröße. Artbestimmung und Schwimmraum für ausgewachsene Tiere prüfen.",
+        "sourceUrls": [
+          "https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater",
+          "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/",
+          "https://www.drta-archiv.de/siamesische-ruesselbarben/",
+          "https://www.aquarium-guide.de/mobil/w1_kar_siamesische_ruesselbarbe.htm"
+        ]
       }
     },
     {
@@ -2562,6 +3531,11 @@
             "title": "Garnelen Gümmer · Blaue Posthornschnecke",
             "url": "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.wirbellosen-aquarium.de/schnecken/arten/posthornschnecken/amerikanische-posthornschnecke/",
+            "title": "Wirbellosen Aquarium · Posthornschnecke",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2596,6 +3570,35 @@
             "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          627,
+          420,
+          627,
+          386
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            22,
+            26
+          ],
+          "ph": [
+            7.5,
+            8.5
+          ]
+        },
+        "note": "Der Steckbrief bezieht sich auf die blaue Form. Das Beispielbild zeigt eine andere Farbe. Vermehrung und Futterangebot beachten.",
+        "sourceUrls": [
+          "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi",
+          "https://www.wirbellosen-aquarium.de/schnecken/arten/posthornschnecken/amerikanische-posthornschnecke/"
+        ]
       }
     },
     {
@@ -2654,6 +3657,11 @@
             "title": "Garnelen Gümmer · Geweihschnecken",
             "url": "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.flowgrow.de/db/wirbellose/clithon-sp",
+            "title": "Flowgrow · Geweihschnecke",
+            "checkedAt": "2026-12-19"
           }
         ]
       },
@@ -2688,6 +3696,26 @@
             "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          840,
+          627,
+          374
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {},
+        "note": "Sammelprofil für Geweihschnecken. Erst Art und Aufwuchsangebot bestimmen.",
+        "sourceUrls": [
+          "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel",
+          "https://www.flowgrow.de/db/wirbellose/clithon-sp"
+        ]
       }
     },
     {
@@ -2737,11 +3765,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Pangio oblonga",
             "url": "https://www.seriouslyfish.com/species/pangio-oblonga",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://my-fish.org/my-fishothek/pangio-sp-dornauge/",
+            "title": "my-fish · Dornaugen der Gattung Pangio",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -2783,6 +3816,55 @@
             "https://www.seriouslyfish.com/species/pangio-oblonga"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-bottom",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          512,
+          1240,
+          512,
+          170
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            26
+          ],
+          "ph": [
+            6,
+            7
+          ],
+          "ghD": [
+            2,
+            8
+          ],
+          "liters": [
+            112,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            6,
+            null
+          ]
+        },
+        "note": "Die zweite Quelle behandelt mehrere Pangio-Arten. Bestimmung, Verstecke und weichen Bodengrund prüfen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/pangio-oblonga",
+          "https://my-fish.org/my-fishothek/pangio-sp-dornauge/"
+        ]
       }
     },
     {
@@ -2830,11 +3912,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Paracheirodon axelrodi",
             "url": "https://www.seriouslyfish.com/species/paracheirodon-axelrodi",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/t_sal_roter_neon.htm",
+            "title": "Aquarium Guide · Roter Neon",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -2858,6 +3945,55 @@
             "https://www.seriouslyfish.com/species/paracheirodon-axelrodi"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          543,
+          45,
+          543,
+          280
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            23,
+            27
+          ],
+          "ph": [
+            5,
+            6.5
+          ],
+          "ghD": [
+            3,
+            12
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Freien Schwimmraum, gedämpftes Licht und stabile Wasserwerte für die Gruppe prüfen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/paracheirodon-axelrodi",
+          "https://www.aquarium-guide.de/t_sal_roter_neon.htm"
+        ]
       }
     },
     {
@@ -2906,11 +4042,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Hyphessobrycon amandae",
             "url": "https://www.seriouslyfish.com/species/hyphessobrycon-amandae",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.fischologie.de/Residents/Funkensalmler.html",
+            "title": "Fischologie · Funkensalmler",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -2940,6 +4081,51 @@
             "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          0,
+          751,
+          543,
+          286
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            5.5,
+            7
+          ],
+          "ghD": [
+            1,
+            10
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Feines Futter, Deckung und ruhige Mitbewohner sind für diese kleinen Salmler wichtig.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/hyphessobrycon-amandae",
+          "https://www.fischologie.de/Residents/Funkensalmler.html"
+        ]
       }
     },
     {
@@ -2989,11 +4175,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Danio margaritatus",
             "url": "https://www.seriouslyfish.com/species/danio-margaritatus/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/perlhuhnbaerbling.htm",
+            "title": "Aquarium Guide · Perlhuhnbärbling",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3023,6 +4214,51 @@
             "https://www.seriouslyfish.com/species/danio-margaritatus/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          543,
+          400,
+          543,
+          276
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            25
+          ],
+          "ph": [
+            6.5,
+            7.5
+          ],
+          "ghD": [
+            5,
+            15
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "lengthCm": [
+            45,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ]
+        },
+        "note": "Die Empfehlungen reichen von einer kleinen Gruppe bis zu 20 oder mehr Tieren. Gruppengröße, Deckung und Grundfläche gemeinsam beurteilen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/danio-margaritatus/",
+          "https://www.aquarium-guide.de/perlhuhnbaerbling.htm"
+        ]
       }
     },
     {
@@ -3072,11 +4308,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Boraras brigittae",
             "url": "https://www.seriouslyfish.com/species/boraras-brigittae/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/h8_kar_moskito-rasbora.htm",
+            "title": "Aquarium Guide · Moskitobärbling",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3106,6 +4347,55 @@
             "https://www.seriouslyfish.com/species/boraras-brigittae/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          543,
+          751,
+          543,
+          286
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            6,
+            7
+          ],
+          "ghD": [
+            3,
+            10
+          ],
+          "liters": [
+            50,
+            null
+          ],
+          "lengthCm": [
+            45,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Feines Futter und dichte Bepflanzung vorsehen. Große Mitbewohner können die kleinen Fische erbeuten.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/boraras-brigittae/",
+          "https://www.aquarium-guide.de/h8_kar_moskito-rasbora.htm"
+        ]
       }
     },
     {
@@ -3153,11 +4443,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Trigonostigma heteromorpha",
             "url": "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://aqua-spider.de/baerblinge/keilfleckbaerbling",
+            "title": "Aqua-Spider · Keilfleckbärbling",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3181,6 +4476,55 @@
             "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          0,
+          1118,
+          543,
+          275
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            22,
+            25
+          ],
+          "ph": [
+            5,
+            7.5
+          ],
+          "ghD": [
+            5,
+            12
+          ],
+          "liters": [
+            60,
+            null
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ],
+          "count": [
+            10,
+            null
+          ]
+        },
+        "note": "Für den Schwarm freie Schwimmstrecken zwischen bepflanzten Bereichen vorsehen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
+          "https://aqua-spider.de/baerblinge/keilfleckbaerbling"
+        ]
       }
     },
     {
@@ -3226,7 +4570,7 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Trichopodus leerii",
@@ -3236,6 +4580,11 @@
           {
             "title": "Flowgrow · Trichopodus leerii",
             "url": "https://www.flowgrow.de/db/fische/trichogaster-leerii",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/lab_mosaikfadenfisch.htm",
+            "title": "Aquarium Guide · Mosaikfadenfisch",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3265,6 +4614,52 @@
             "https://www.seriouslyfish.com/species/trichopodus-leerii/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-show",
+        "width": 1536,
+        "height": 1024,
+        "rect": [
+          0,
+          510,
+          768,
+          508
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            6.5,
+            7.8
+          ],
+          "ghD": [
+            5,
+            19
+          ],
+          "liters": [
+            150,
+            null
+          ],
+          "lengthCm": [
+            90,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ]
+        },
+        "note": "Geschlechterverhältnis und Reviere prüfen. Schwimmpflanzen und ruhige Oberflächenbereiche vorsehen.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+          "https://www.flowgrow.de/db/fische/trichogaster-leerii",
+          "https://www.aquarium-guide.de/lab_mosaikfadenfisch.htm"
+        ]
       }
     },
     {
@@ -3314,11 +4709,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Seriously Fish · Mikrogeophagus ramirezi",
             "url": "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.fishkeeper.co.uk/fish/freshwater/cichlids/ram",
+            "title": "Maidenhead Aquatics · Südamerikanischer Schmetterlingsbuntbarsch",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3348,6 +4748,47 @@
             "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-show",
+        "width": 1536,
+        "height": 1024,
+        "rect": [
+          768,
+          510,
+          768,
+          508
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            27,
+            30
+          ],
+          "ph": [
+            5,
+            7
+          ],
+          "ghD": [
+            1,
+            8
+          ],
+          "lengthCm": [
+            60,
+            null
+          ],
+          "depthCm": [
+            30,
+            null
+          ]
+        },
+        "note": "Wasserqualität, Revierbildung und die Verträglichkeit eines Paares müssen individuell beurteilt werden.",
+        "sourceUrls": [
+          "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/",
+          "https://www.fishkeeper.co.uk/fish/freshwater/cichlids/ram"
+        ]
       }
     },
     {
@@ -3392,7 +4833,7 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Maidenhead Aquatics · Melanotaenia praecox",
@@ -3402,6 +4843,11 @@
           {
             "title": "Flowgrow · Melanotaenia praecox",
             "url": "https://www.flowgrow.de/db/fische/melanotaenia-praecox",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.aquarium-guide.de/diamant-regenbogenfisch.htm",
+            "title": "Aquarium Guide · Diamant-Regenbogenfisch",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3431,6 +4877,48 @@
             "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-schools",
+        "width": 1086,
+        "height": 1448,
+        "rect": [
+          543,
+          1118,
+          543,
+          275
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            23,
+            27
+          ],
+          "ph": [
+            7,
+            8
+          ],
+          "ghD": [
+            5,
+            15
+          ],
+          "liters": [
+            200,
+            null
+          ],
+          "count": [
+            6,
+            null
+          ]
+        },
+        "note": "Die freie Schwimmstrecke und das Verhältnis der Geschlechter in der Gruppe prüfen.",
+        "sourceUrls": [
+          "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish",
+          "https://www.flowgrow.de/db/fische/melanotaenia-praecox",
+          "https://www.aquarium-guide.de/diamant-regenbogenfisch.htm"
+        ]
       }
     },
     {
@@ -3482,11 +4970,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Wirbellosen-Aquarium · Atyopsis moluccensis",
             "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/faechergarnele-xl-molukkenfaechergarnele-atyopsis-moluccensis",
+            "title": "Garnelen Gümmer · Molukken-Fächergarnele",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3510,6 +5003,47 @@
             "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-fans",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          550,
+          1024,
+          428
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            22,
+            28
+          ],
+          "ph": [
+            6.5,
+            8
+          ],
+          "ghD": [
+            6,
+            25
+          ],
+          "khD": [
+            3,
+            15
+          ],
+          "liters": [
+            60,
+            null
+          ]
+        },
+        "note": "Sitzplätze in der Strömung und die Versorgung mit feinem Schwebfutter müssen gesichert sein.",
+        "sourceUrls": [
+          "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/",
+          "https://www.garnelen-guemmer.de/faechergarnele-xl-molukkenfaechergarnele-atyopsis-moluccensis"
+        ]
       }
     },
     {
@@ -3562,11 +5096,16 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Wirbellosen-Aquarium · Atya gabonensis",
             "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://www.garnelen-guemmer.de/blaue-monsterfaechergarnele-gabun-riesenfaechergarnele-atya-gabonensis",
+            "title": "Garnelen Gümmer · Blaue Monsterfächergarnele",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3590,6 +5129,51 @@
             "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-fans",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          1030,
+          1024,
+          494
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            24,
+            28
+          ],
+          "ph": [
+            6.5,
+            8
+          ],
+          "ghD": [
+            10,
+            20
+          ],
+          "khD": [
+            10,
+            12
+          ],
+          "liters": [
+            80,
+            null
+          ],
+          "lengthCm": [
+            80,
+            null
+          ]
+        },
+        "note": "Für jedes Tier einen großen geschützten Platz in der Strömung und feines Schwebfutter einplanen.",
+        "sourceUrls": [
+          "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/blaue-monsterfaechergarnele/",
+          "https://www.garnelen-guemmer.de/blaue-monsterfaechergarnele-gabun-riesenfaechergarnele-atya-gabonensis"
+        ]
       }
     },
     {
@@ -3635,7 +5219,7 @@
       "images": [],
       "review": {
         "status": "partial",
-        "note": "Die Angaben sind teilweise geprüft. Eine Freigabe für die automatische Besatzplanung steht noch aus.",
+        "note": "Die Vorprüfung vergleicht Richtwerte. Sie ersetzt keine Beurteilung von Besatzdichte, Wasserqualität und Verträglichkeit.",
         "sources": [
           {
             "title": "Garnelen Gümmer · Anentome helena",
@@ -3645,6 +5229,11 @@
           {
             "title": "MolluscaBase · Anentome helena",
             "url": "https://www.molluscabase.org/aphia.php?p=image&pic=160710",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "url": "https://garnele-online.de/articles/clea-helena",
+            "title": "Garnele Online · Raubschnecke",
             "checkedAt": "2026-12-19"
           }
         ]
@@ -3675,6 +5264,36 @@
             "https://www.molluscabase.org/aphia.php?p=image&pic=160710"
           ]
         }
+      },
+      "portrait": {
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          627,
+          840,
+          627,
+          374
+        ],
+        "credit": "Scapora · KI-Illustration"
+      },
+      "screening": {
+        "limits": {
+          "temperatureC": [
+            20,
+            30
+          ],
+          "ph": [
+            7.01,
+            8.5
+          ]
+        },
+        "note": "Die zweite Quelle empfiehlt einen pH über 7. Andere Schnecken sind mögliche Beute. Die weitere Futterversorgung prüfen.",
+        "sourceUrls": [
+          "https://www.garnelen-guemmer.de/raubschnecke-clea-helena",
+          "https://www.molluscabase.org/aphia.php?p=image&pic=160710",
+          "https://garnele-online.de/articles/clea-helena"
+        ]
       }
     }
   ]
