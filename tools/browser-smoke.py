@@ -88,6 +88,7 @@ try {
  const savedObservation=JSON.stringify(s);
  document.getElementById('observeBtn10').click();
  check(observeMode10 && !document.getElementById('observeInfo135').hidden,'observation open');
+ check(document.getElementById('observeSwitch19').hidden&&!document.getElementById('observeTank135').hidden,'single tank needs no navigation');
  draw(13000);check(observeFrames135>0 && canvas.width===1080,'observation real canvas');
  check(observeScene135.tank===T(),'current aquarium');
  observeZoom135();observeCam135.z=2;
@@ -199,6 +200,27 @@ try {
  document.getElementById('observeBtn10').click();
  check(!observeMode10 && !observeScene135 && observeSceneCache1410.size===0 && detailLayer144.width===1 && natureWarm1410===null && observeSprites135.size===0&&document.getElementById('observeQuality135').hidden&&!observeClean1411,'observation cleanup');
  check(s.renderStyle11==='classic' && s.graphics10==='eco','normal renderer unchanged');
+ // Use the real selector, including wraparound, an empty quarantine tank and paused rendering.
+ const saved19=s;s=JSON.parse(JSON.stringify(s));
+ const second19=makeTank(112,true),empty19=makeTank(54,true);
+ second19.label='Bach & Moos';second19.animals=[animal('shrimp','Blue Dream','w')];empty19.quarantine=true;
+ for(const tank of [second19,empty19]){tank.decor={...t.decor};tank.eggs=[];s.tanks.push(tank);}
+ init04();const baseline19=JSON.stringify(s);
+ openObservation135();observeQuality135('nature');
+ const nav19=document.getElementById('observeSwitch19'),select19=document.getElementById('observeSelect19');
+ const [prev19,next19]=nav19.querySelectorAll('button');
+ check(!nav19.hidden&&select19.options.length===3&&select19.options[1].textContent.includes('Bach & Moos'),'named tank list');
+ check(nav19.getBoundingClientRect().right<=innerWidth+1&&select19.getBoundingClientRect().width>100,'portrait switch fits');
+ observeZoom135();observeFocus135=T().animals[0].id;observePause135();prev19.click();draw(15000);
+ check(observeMode10&&observePaused135&&observeScene135.tank===empty19&&select19.value==='2'&&select19.selectedOptions[0].textContent.includes('Quarantäne'),'paused previous wraps to quarantine');
+ check(observeZoomTarget135===1&&!observeFocus135&&!observePositions135.length&&document.getElementById('observeStock135').textContent.startsWith('0 Tiere'),'empty view resets focus and stock');
+ const pausedFrames19=observeFrames135;draw(15200);check(observeFrames135===pausedFrames19,'paused view stays still');
+ next19.click();check(select19.value==='0','next wraps to first');
+ select19.value='1';select19.dispatchEvent(new Event('change'));draw(15400);
+ check(observeScene135.tank===second19&&observePositions135[0].a===second19.animals[0]&&observeMode149==='nature'&&observePaused135,'direct selection retains nature and pause');
+ check(JSON.stringify(s)===baseline19,'browsing does not write simulation');
+ closeObservation135();check(T()===second19&&document.getElementById('tankSelect134').value==='1','normal view follows last tank');
+ s=saved19;render();
  const reproTank=makeTank(112,true), mom=animal('guppy','Rot','w',100), dad1=animal('guppy','Gold','m',100), dad2=animal('guppy','Blau','m',100);
  reproTank.animals=[mom,dad1,dad2];reproduce138(reproTank,100,.1);
  check(mom.brood138.length===2&&mom.sperm138.length===2,'multiple stored sires');
@@ -418,6 +440,8 @@ landscape_test = r"""
 try{
  const check=(v,m)=>{if(!v)throw Error(m)};
  check(matchMedia('(orientation: landscape)').matches,'landscape viewport');
+ const other19=makeTank(112,true);other19.decor={...T().decor};other19.eggs=[];other19.label='Langer Beckenname am See';
+ s.tanks.push(other19);init04();
  document.getElementById('observeBtn10').click();
  check(observeMode10&&!document.getElementById('observeClean1411').hidden,'landscape observation opens');
  drawObservation135(13000);
@@ -426,6 +450,10 @@ try{
  check(hud.top>=0&&hud.right<=innerWidth+1&&bottom.bottom<=innerHeight+1,'landscape controls within viewport');
  check(rect.width/rect.height>1.75&&rect.width/rect.height<1.80&&rect.height>=innerHeight*.9,'large undistorted landscape canvas '+JSON.stringify({canvas:rect.toJSON(),viewport:[innerWidth,innerHeight]}));
  btn[0].click();check(observeMode149==='eco'&&btn[0].getAttribute('aria-pressed')==='true','landscape mode switch');
+ const nav=document.getElementById('observeSwitch19'),select=document.getElementById('observeSelect19');
+ check(nav.getBoundingClientRect().left>=0&&select.getBoundingClientRect().width>90&&nav.getBoundingClientRect().right<=document.getElementById('observeZoom135').getBoundingClientRect().left+1,'landscape tank selector fits');
+ nav.lastElementChild.click();draw(13100);check(observeScene135.tank===other19&&observeEco135&&observeMode10,'landscape switch preserves economy mode');
+ nav.firstElementChild.click();draw(13300);check(observeScene135.tank===T()&&select.value==='0','landscape return');
  btn[1].click();check(observeMode149==='detail'&&btn[1].getAttribute('aria-pressed')==='true','landscape detail');
  observeZoom135();observeCam135={x:390,y:220,z:2};observePan145={x:390,y:220};const focus=T().animals[0]?.id;observeFocus135=focus;
  const camera=JSON.stringify(observeCam135),pan=JSON.stringify(observePan145);

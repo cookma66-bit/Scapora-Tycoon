@@ -4,6 +4,7 @@ const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const code=html.slice(html.indexOf('// 0.14.14 — Betta module:'),html.indexOf('\nbettaSetup1414();init04();'));
 const c=vm.createContext({console,assert,createCanvas,loadImage});
 vm.runInContext(`
+${html.match(/^function ease13\(v\).*$/m)[0]}
 const raster11=createCanvas,clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),seed=id=>{let h=0;for(let ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return h/4294967295;};
 const colors={},species={betta:{name:'Kampffisch',colors:['Rubin','Royal Blue','Koi'],mature:120}},shopItems=[];
 const mature=a=>a.age>=120, safe=t=>!t.bad,health=t=>t.bad?50:100,fits=t=>!t.bad, rnd=(l,h)=>l,esc=x=>String(x),log=()=>{},done=()=>{},note=()=>{},confirm=()=>true;
@@ -34,10 +35,13 @@ const oldSave=JSON.stringify(s);s=JSON.parse(oldSave);bettaInit1414();assert.equ
 console.log('PASS: 136 founder combinations, blue allele odds, concealed carriers, controlled breeding and save migration');
 `,c);
 (async()=>{
- c.atlas=await loadImage(vm.runInContext('natureFishData1413',c));
+ for (const kind of ['short','long']) {
+  const window={};vm.runInNewContext(fs.readFileSync('app/src/main/assets/betta-'+kind+'-18.js','utf8'),{window});
+  const page=vm.runInContext('naturePages1413.'+kind,c);page.img=await loadImage(window['bettaAtlas18_'+kind]);page.state='ready';
+ }
  c.out=createCanvas(1000,880);
  vm.runInContext(`
- naturePages1413.fish.img=atlas;naturePages1413.fish.state='ready';natureRefresh1413();const ctx=out.getContext('2d');ctx.fillStyle='#153a35';ctx.fillRect(0,0,1000,880);
+ natureRefresh1413();const ctx=out.getContext('2d');ctx.fillStyle='#153a35';ctx.fillRect(0,0,1000,880);
  const variants=Object.keys(bettaFinOptions1414).map((fin,i)=>bettaApply1414(animal('betta', ['Rubin','Royal Blue','Turquoise','Copper','Yellow','Koi','Galaxy','Dragon Scale'][i],i%2?'w':'m'),bettaFounder1414(['Rubin','Royal Blue','Turquoise','Copper','Yellow','Koi','Galaxy','Dragon Scale'][i],fin,i===5)));
  natureTintBudget149=12;
  for(let i=0;i<variants.length;i++){const a=variants[i],cv=natureTint149(a);assert(cv);ctx.drawImage(cv,10+i%2*500,Math.floor(i/2)*220,310,142);ctx.save();ctx.translate(406+i%2*500,Math.floor(i/2)*220+76);ctx.scale(1.7,1.7);drawBetta1414(ctx,a,0,true);ctx.restore();ctx.font='16px sans-serif';ctx.fillStyle='#e3f4e3';ctx.fillText(bettaLabel1414(a),14+i%2*500,Math.floor(i/2)*220+180);}
