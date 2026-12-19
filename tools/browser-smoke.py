@@ -311,6 +311,28 @@ try {
  check(saleSex1415(youngSale)==='unknown'&&batchCandidates09(saleTank,'guppy','Gold','all','m').length===0,'unknown juvenile sex not revealed');
  saleTank.role09='breed';check(batchCandidates09(saleTank,'guppy','Gold','all','w').length===0,'last female stays protected in breeding tank');
  check(saleSex1415(animal('neon','Neon','m',150))==='unknown','hidden species sex stays hidden');
+ // 0.14.16: crowded tank can resolve low welfare via sale, or nonprofit emergency rehoming.
+ const overTank=bt();overTank.liters=30;overTank.animals=Array.from({length:208},(_,i)=>animal('shrimp','Blue Jelly',i%2?'w':'m',i<120?90:15));
+ const eliteShrimp=overTank.animals[0];eliteShrimp.protected=true;s.tanks=[overTank];s.active=0;init04();
+ check(overloaded1416(overTank)&&health(overTank)<65&&health(overTank,true)>=65,'reproduce reported crowded 30 l state');
+ check(!saleBlock142(overTank)&&canSellSet09(overTank,[overTank.animals[1]]),'overload alone never blocks healthy sale');
+ overTank.hunger=100;check(!!saleBlock142(overTank),'other severe welfare problem retains sale block');overTank.hunger=20;
+ overTank.nitrite=.2;check(saleBlock142(overTank).includes('Wasserwerte'),'unsafe water remains blocked');overTank.nitrite=0;
+ overTank.quarantine=true;check(saleBlock142(overTank).includes('Quarantäne'),'quarantine remains blocked');overTank.quarantine=false;
+ saleTank131=0;saleFilter09='all';saleSearch09='neocaridina blue jelly';salePage131=0;marketView131='sell';tab('market');
+ check(document.getElementById('selllist').textContent.includes('Besatz entlasten')&&!!document.querySelector('#selllist .saleButton1415'),'market visibly offers paid relief');
+ const oldOverCount=overTank.animals.length,oldOverCash=s.cash,oldOverSold=s.sold;window.confirm=()=>true;
+ document.querySelector('#selllist .saleButton1415').click();window.confirm=confirmSale;
+ check(overTank.animals.length===oldOverCount-1&&s.cash>oldOverCash&&s.sold===oldOverSold+1,'paid sale actually reduces crowded stock');
+ overTank.animals[1].ill='infection';renderSales09();check(saleBlock142(overTank).includes('Erkrankter')&&!document.querySelector('#selllist .saleButton1415'),'sick stock still blocks market');
+ toggleRelief1416();const planRelief=reliefPlan1416(overTank);
+ check(planRelief.length>0&&planRelief.some(a=>a.age<21)&&!planRelief.includes(eliteShrimp),'emergency includes nonmarket juveniles but protects breeders');
+ check(document.getElementById('reliefConfirm1416')&&document.getElementById('selllist').textContent.includes('Kein Verkaufserlös'),'explicit preview before emergency handoff');
+ const reliefCash=s.cash,reliefSold=s.sold,reliefCount=overTank.animals.length,reliefLoss=s.losses;
+ window.confirm=()=>false;document.getElementById('reliefConfirm1416').click();check(overTank.animals.length===reliefCount,'cancel emergency action leaves stock unchanged');
+ window.confirm=()=>true;document.getElementById('reliefConfirm1416').click();window.confirm=confirmSale;
+ check(overTank.animals.length===reliefCount-planRelief.length&&overTank.animals.includes(eliteShrimp)&&!overloaded1416(overTank),'confirmed emergency relief to capacity limit');
+ check(s.cash===reliefCash&&s.sold===reliefSold&&s.losses===reliefLoss&&s.rehomed1416===planRelief.length,'not a sale or death, no profit or career sales credit');
  s=originalBettaState;
  check(errors.length===0,errors.join('; '));
  document.body.dataset.smoke='PASS';
