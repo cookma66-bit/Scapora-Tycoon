@@ -11,6 +11,7 @@ function validate(d){
  for(const x of d.species){
   if(!x||!/^sc-[0-9]{4,8}$/.test(x.id)||ids.has(x.id)||!str(x.name,100)||!str(x.scientificName,200)||!categories.includes(x.category)||!Array.isArray(x.aliases)||!x.aliases.every(a=>str(a,200))||!Array.isArray(x.morphs)||!x.morphs.every(m=>m&&/^m-[0-9]{3,8}$/.test(m.id)&&str(m.name,100))||new Set(x.morphs.map(m=>m.id)).size!==x.morphs.length||!Array.isArray(x.images)||!x.review||!["draft","partial","verified"].includes(x.review.status)||!Array.isArray(x.review.sources))throw Error("Ungültiger Art-Datensatz");
   ids.add(x.id);
+  for(const m of x.morphs)if(m.swatches!=null&&(!Array.isArray(m.swatches)||!m.swatches.length||m.swatches.length>4||!m.swatches.every(v=>/^#[a-f0-9]{6}$/i.test(v))))throw Error("Farbmuster ungültig");
   for(const s of x.review.sources)if(!s||!str(s.title,200)||!/^https:\/\//.test(s.url)||!str(s.checkedAt,20))throw Error("Ungültige Quelle");
   for(const im of x.images)if(!im||!/^https:\/\//.test(im.url)||!str(im.credit)||!str(im.license)||!/^https:\/\//.test(im.licenseUrl))throw Error("Bildlizenz fehlt");
   for(const im of x.images){if(im.morphId!=null&&!x.morphs.some(m=>m.id===im.morphId))throw Error("Unbekannte Farbform beim Bild");}

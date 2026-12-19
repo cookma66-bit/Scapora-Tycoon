@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -13,27 +13,47 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Gold"
+          "name": "Gold",
+          "swatches": [
+            "#e2b443"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Rot"
+          "name": "Rot",
+          "swatches": [
+            "#df392b"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Blau"
+          "name": "Blau",
+          "swatches": [
+            "#3189ea"
+          ]
         },
         {
           "id": "m-004",
-          "name": "Wild"
+          "name": "Wild",
+          "swatches": [
+            "#908c65"
+          ]
         },
         {
           "id": "m-005",
-          "name": "Cobra"
+          "name": "Cobra",
+          "swatches": [
+            "#dfaa48",
+            "#2c3529"
+          ]
         },
         {
           "id": "m-006",
-          "name": "Tuxedo"
+          "name": "Tuxedo",
+          "swatches": [
+            "#f0a350",
+            "#182638"
+          ]
         }
       ],
       "description": "Ein lebendgebärender Zahnkarpfen mit zahlreichen Zuchtformen. Pflanzen bieten Jungtieren Deckung.",
@@ -95,35 +115,63 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Red Sakura"
+          "name": "Red Sakura",
+          "swatches": [
+            "#e33430"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Blue Dream"
+          "name": "Blue Dream",
+          "swatches": [
+            "#2253c9"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Wild"
+          "name": "Wild",
+          "swatches": [
+            "#978860"
+          ]
         },
         {
           "id": "m-004",
-          "name": "Rili"
+          "name": "Rili",
+          "swatches": [
+            "#d63231",
+            "#c4bab0",
+            "#d63231"
+          ]
         },
         {
           "id": "m-005",
-          "name": "Yellow Fire"
+          "name": "Yellow Fire",
+          "swatches": [
+            "#ffd232"
+          ]
         },
         {
           "id": "m-006",
-          "name": "Orange Sakura"
+          "name": "Orange Sakura",
+          "swatches": [
+            "#fa7923"
+          ]
         },
         {
           "id": "m-007",
-          "name": "Blue Jelly"
+          "name": "Blue Jelly",
+          "swatches": [
+            "#75cbef"
+          ]
         },
         {
           "id": "m-008",
-          "name": "Carbon Rili"
+          "name": "Carbon Rili",
+          "swatches": [
+            "#222e42",
+            "#c4bab0",
+            "#222e42"
+          ]
         }
       ],
       "description": null,
@@ -154,7 +202,10 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Braun"
+          "name": "Braun",
+          "swatches": [
+            "#9d7040"
+          ]
         }
       ],
       "description": null,
@@ -175,19 +226,34 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Sunset"
+          "name": "Sunset",
+          "swatches": [
+            "#e14a23",
+            "#fdd03d"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Wagtail"
+          "name": "Wagtail",
+          "swatches": [
+            "#161922",
+            "#f49a25"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Mickey Mouse"
+          "name": "Mickey Mouse",
+          "swatches": [
+            "#ffc042",
+            "#202020"
+          ]
         },
         {
           "id": "m-004",
-          "name": "Coral"
+          "name": "Coral",
+          "swatches": [
+            "#fa6544"
+          ]
         }
       ],
       "description": null,
@@ -220,7 +286,10 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Silber"
+          "name": "Silber",
+          "swatches": [
+            "#b2bfc6"
+          ]
         }
       ],
       "description": null,
@@ -241,15 +310,25 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Tiger"
+          "name": "Tiger",
+          "swatches": [
+            "#f3a927",
+            "#292319"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Japan Blue"
+          "name": "Japan Blue",
+          "swatches": [
+            "#48d7ff"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Orange"
+          "name": "Orange",
+          "swatches": [
+            "#ff7728"
+          ]
         }
       ],
       "description": "Ein kleiner lebendgebärender Zahnkarpfen. Sehr kleine Futterpartikel können für diese Art geeignet sein.",
@@ -309,7 +388,11 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Neon"
+          "name": "Neon",
+          "swatches": [
+            "#137dfe",
+            "#ef3930"
+          ]
         }
       ],
       "description": null,
@@ -330,11 +413,19 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Zebra"
+          "name": "Zebra",
+          "swatches": [
+            "#2b3359",
+            "#cfd4d9"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Goldzebra"
+          "name": "Goldzebra",
+          "swatches": [
+            "#edac37",
+            "#ecdc9a"
+          ]
         }
       ],
       "description": null,
@@ -363,15 +454,130 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Rubin"
+          "name": "Rubin",
+          "swatches": [
+            "#c93449"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Royal Blue"
+          "name": "Royal Blue",
+          "swatches": [
+            "#355bd0"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Koi"
+          "name": "Koi",
+          "swatches": [
+            "#f8e5ce",
+            "#fe5128",
+            "#24242a"
+          ]
+        },
+        {
+          "id": "m-004",
+          "name": "Black",
+          "swatches": [
+            "#292a34"
+          ]
+        },
+        {
+          "id": "m-005",
+          "name": "White Opaque",
+          "swatches": [
+            "#e9e9df"
+          ]
+        },
+        {
+          "id": "m-006",
+          "name": "Yellow",
+          "swatches": [
+            "#f1cb45"
+          ]
+        },
+        {
+          "id": "m-007",
+          "name": "Orange",
+          "swatches": [
+            "#f08a32"
+          ]
+        },
+        {
+          "id": "m-008",
+          "name": "Steel Blue",
+          "swatches": [
+            "#6889bd"
+          ]
+        },
+        {
+          "id": "m-009",
+          "name": "Turquoise",
+          "swatches": [
+            "#25b6ac"
+          ]
+        },
+        {
+          "id": "m-010",
+          "name": "Copper",
+          "swatches": [
+            "#b17d55"
+          ]
+        },
+        {
+          "id": "m-011",
+          "name": "Gold Metallic",
+          "swatches": [
+            "#d7ad47"
+          ]
+        },
+        {
+          "id": "m-012",
+          "name": "Platinum",
+          "swatches": [
+            "#cbd8db"
+          ]
+        },
+        {
+          "id": "m-013",
+          "name": "Galaxy",
+          "swatches": [
+            "#244178",
+            "#98c9ff",
+            "#e5b4aa"
+          ]
+        },
+        {
+          "id": "m-014",
+          "name": "Dragon Scale",
+          "swatches": [
+            "#e43c36",
+            "#d5dfeb"
+          ]
+        },
+        {
+          "id": "m-015",
+          "name": "Butterfly",
+          "swatches": [
+            "#d82f52",
+            "#f2eadd"
+          ]
+        },
+        {
+          "id": "m-016",
+          "name": "Cambodian",
+          "swatches": [
+            "#db4253",
+            "#f6dec0"
+          ]
+        },
+        {
+          "id": "m-017",
+          "name": "Bicolor",
+          "swatches": [
+            "#ce3141",
+            "#295fcf"
+          ]
         }
       ],
       "description": "Der Siamesische Kampffisch holt an der Wasseroberfläche Luft. Sein Labyrinthorgan ermöglicht ihm, zusätzlich zur Kiemenatmung Sauerstoff aus der Luft aufzunehmen.",
@@ -519,11 +725,17 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Braun"
+          "name": "Braun",
+          "swatches": [
+            "#97613c"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Albino"
+          "name": "Albino",
+          "swatches": [
+            "#f8d69c"
+          ]
         }
       ],
       "description": null,
@@ -544,7 +756,11 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Oto"
+          "name": "Oto",
+          "swatches": [
+            "#a59b78",
+            "#453f30"
+          ]
         }
       ],
       "description": null,
@@ -565,11 +781,18 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Gebändert"
+          "name": "Gebändert",
+          "swatches": [
+            "#f0aa65",
+            "#3e271c"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Dunkelbraun"
+          "name": "Dunkelbraun",
+          "swatches": [
+            "#4f3427"
+          ]
         }
       ],
       "description": null,
@@ -590,23 +813,41 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Crystal Red"
+          "name": "Crystal Red",
+          "swatches": [
+            "#d72722",
+            "#fff5e7"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Crystal Black"
+          "name": "Crystal Black",
+          "swatches": [
+            "#222022",
+            "#f8f5e1"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Taiwan Bee"
+          "name": "Taiwan Bee",
+          "swatches": [
+            "#132138"
+          ]
         },
         {
           "id": "m-004",
-          "name": "Snow White"
+          "name": "Snow White",
+          "swatches": [
+            "#f2f4ee"
+          ]
         },
         {
           "id": "m-005",
-          "name": "Blue Bolt"
+          "name": "Blue Bolt",
+          "swatches": [
+            "#487ece",
+            "#efebe0"
+          ]
         }
       ],
       "description": null,
@@ -637,7 +878,10 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Transparent"
+          "name": "Transparent",
+          "swatches": [
+            "#d2d3c3"
+          ]
         }
       ],
       "description": null,
@@ -668,11 +912,19 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Zebrahaus"
+          "name": "Zebrahaus",
+          "swatches": [
+            "#c6a058",
+            "#252421"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Tigerschnecke"
+          "name": "Tigerschnecke",
+          "swatches": [
+            "#e58b39",
+            "#422c21"
+          ]
         }
       ],
       "description": null,
@@ -693,11 +945,17 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Orangefuß"
+          "name": "Orangefuß",
+          "swatches": [
+            "#ff8126"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Gelbfuß"
+          "name": "Gelbfuß",
+          "swatches": [
+            "#f6c036"
+          ]
         }
       ],
       "description": null,
@@ -718,11 +976,17 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "CPO Orange"
+          "name": "CPO Orange",
+          "swatches": [
+            "#ed6625"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Natur"
+          "name": "Natur",
+          "swatches": [
+            "#ad8558"
+          ]
         }
       ],
       "description": null,
@@ -743,15 +1007,25 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Black Molly"
+          "name": "Black Molly",
+          "swatches": [
+            "#202326"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Dalmatiner"
+          "name": "Dalmatiner",
+          "swatches": [
+            "#f3f6fa",
+            "#191924"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Goldmolly"
+          "name": "Goldmolly",
+          "swatches": [
+            "#f6b324"
+          ]
         }
       ],
       "description": null,
@@ -772,15 +1046,26 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Roter Schwertträger"
+          "name": "Roter Schwertträger",
+          "swatches": [
+            "#dc3326"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Grüner Schwertträger"
+          "name": "Grüner Schwertträger",
+          "swatches": [
+            "#77985c"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Koi-Schwertträger"
+          "name": "Koi-Schwertträger",
+          "swatches": [
+            "#e84923",
+            "#f5e4d7",
+            "#242124"
+          ]
         }
       ],
       "description": null,
@@ -811,7 +1096,11 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Panda"
+          "name": "Panda",
+          "swatches": [
+            "#ebe5d6",
+            "#2c2d30"
+          ]
         }
       ],
       "description": null,
@@ -834,11 +1123,17 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Bronze"
+          "name": "Bronze",
+          "swatches": [
+            "#ad7f47"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Albino-Metall"
+          "name": "Albino-Metall",
+          "swatches": [
+            "#eacbaf"
+          ]
         }
       ],
       "description": null,
@@ -859,11 +1154,17 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Honig"
+          "name": "Honig",
+          "swatches": [
+            "#edaf3a"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Natur-Honig"
+          "name": "Natur-Honig",
+          "swatches": [
+            "#bd955d"
+          ]
         }
       ],
       "description": null,
@@ -884,7 +1185,11 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Rüsselbarbe"
+          "name": "Rüsselbarbe",
+          "swatches": [
+            "#bda889",
+            "#19191a"
+          ]
         }
       ],
       "description": null,
@@ -905,15 +1210,24 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Rot-Posthorn"
+          "name": "Rot-Posthorn",
+          "swatches": [
+            "#e74136"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Blau-Posthorn"
+          "name": "Blau-Posthorn",
+          "swatches": [
+            "#678cbb"
+          ]
         },
         {
           "id": "m-003",
-          "name": "Rosa-Posthorn"
+          "name": "Rosa-Posthorn",
+          "swatches": [
+            "#f3a7af"
+          ]
         }
       ],
       "description": null,
@@ -934,11 +1248,18 @@
       "morphs": [
         {
           "id": "m-001",
-          "name": "Gelb-Schwarz"
+          "name": "Gelb-Schwarz",
+          "swatches": [
+            "#ecc230",
+            "#1c1824"
+          ]
         },
         {
           "id": "m-002",
-          "name": "Dunkel-Geweih"
+          "name": "Dunkel-Geweih",
+          "swatches": [
+            "#383230"
+          ]
         }
       ],
       "description": null,

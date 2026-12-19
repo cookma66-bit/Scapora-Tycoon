@@ -16,7 +16,7 @@
   <button id="refresh" aria-label="Katalog aktualisieren" title="Katalog aktualisieren"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-15-3m-1 5a8 8 0 0 0 15 3"/></svg></button>
 </header>
 <section id="overview">
-  <h1>Artenlexikon</h1>
+  <div class="bar"><h1>Artenlexikon</h1><span class="pill">Vorschau</span></div>
   <p class="muted" id="stats"></p>
   <div id="feature"></div>
   <div class="toolbar">
@@ -29,14 +29,14 @@
   <button id="more" hidden>Weitere Arten anzeigen</button>
 </section>
 <section id="detail" hidden>
-  <div class="bar"><button id="back">‹ Übersicht</button><button id="detailFav">☆ Merken</button></div>
+  <div class="bar"><button id="back">Übersicht</button><button id="detailFav">☆ Merken</button></div>
   <article id="profile"></article>
 </section>
-<footer><span id="status" role="status">Artenbibliothek wird geladen …</span><br>Scapora Atlas · 0.3.1 · Entwürfe enthalten keine geprüfte Haltungsberatung.</footer>
+<footer><span id="status" role="status">Artenbibliothek wird geladen …</span><br>Scapora Atlas · 0.4.0 · Entwürfe enthalten keine geprüfte Haltungsberatung.</footer>
 </main>
 <script src="../shared/species-client.js"></script>
-<script src="atlas.js"></script>
+<script src="colors.js"></script><script src="atlas.js"></script>
 <script>
-if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body></html>

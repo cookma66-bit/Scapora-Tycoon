@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' version '8.9.2' }
+android {
+ namespace 'de.ceoka.scapora.atlas'
+ compileSdk 35
+ defaultConfig {
+    applicationId 'de.ceoka.scapora.atlas'
+    minSdk 26
+    targetSdk 35
+    versionCode 4
+    versionName '0.4.0-preview'
+ }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+dependencies {
+ implementation 'androidx.core:core:1.15.0'
+ implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.1.0'
+}
+configurations.configureEach { exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common' }
+
+// Generate the offline Android edition from the same Atlas source and catalog.
+def edition = layout.buildDirectory.dir("generated/atlas")
+def bundleAtlas = tasks.register("bundleAtlas", Sync) {
+    into(edition)
+    from("../../public") {
+        include 'icon.svg', 'manifest.webmanifest', 'species/**', 'shared/**'
+    }
+    from("../../public/atlas") {
+        include 'colors.js', 'atlas.css'
+    }
+    from("../../public/atlas") {
+        include 'atlas.js', 'index.html'
+        filteringCharset = 'UTF-8'
+        filter { line ->
+            line.replace('="../" class="homeLink"','="./index.html" class="homeLink"')
+                .replace('Zur Scapora Startseite','Zur Atlas-Übersicht')
+                .replace('="../','="./').replace('"../species/','"./species/')
+                .replace('<button id="refresh"', '<button hidden id="refresh"')
+                .replace('result.status==="online"&&navigator.onLine?"Synchronisiert":"Lokaler Datenstand"', '"Offline-Ausgabe"')
+                .replaceAll('^if\\("serviceWorker".*','')
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(edition)
+tasks.named("preBuild").configure { dependsOn(bundleAtlas) }
