@@ -6,8 +6,8 @@ android {
         applicationId 'de.cookdesigns.scaporatycoon.release'
         minSdk 23
         targetSdk 35
-        versionCode 45
-        versionName '0.14.16'
+        versionCode 46
+        versionName '0.14.17'
     }
     signingConfigs {
         if (System.getenv('SCAPORA_KEYSTORE')) {
