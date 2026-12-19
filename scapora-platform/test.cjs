@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let code
 
 // Atlas 0.2 additive data contract; no test values are published.
 let ext=structuredClone(d);ext.species[0].facts={origin:{value:'Test only',sourceUrls:[ext.species[0].review.sources[0].url]}};c.validate(ext);ext.species[0].facts.origin.sourceUrls=['https://invalid.example/'];assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].review.status='draft';ext.species[0].care=null;
-ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v9'));
+ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v10'));
 
 const home=fs.readFileSync('scapora-platform/public/index.html','utf8');new Function(home.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);assert(home.includes('href="atlas/"'));assert(home.includes('externer Dienst'));assert(html.includes('href="../" class="homeLink"'));assert(html.includes('href="../manifest.webmanifest"'));const manifest=JSON.parse(fs.readFileSync('scapora-platform/public/manifest.webmanifest','utf8'));assert.equal(manifest.name,'Scapora');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');const rootSw=fs.readFileSync('scapora-platform/public/sw.js','utf8');new Function(rootSw);assert(rootSw.includes('!shell.includes(e.request.url)'));console.log('PASS: shared product navigation, manifest and scoped home cache');
 
@@ -61,7 +61,7 @@ assert.equal(atlas.tycoon(d,m,'constructor'),null);
 console.log("PASS: shared Atlas client, 25 mappings, reviewed care only");
 
 // Revision 4 retains existing species and morph references and adds Atlas-only taxa.
-assert.equal(d.revision,7);
+assert.equal(d.revision,8);
 const newSpecies=d.species.slice(25);
 assert.equal(newSpecies.length,12);
 assert.equal(newSpecies.filter(x=>x.category==='fish').length,9);
@@ -165,7 +165,7 @@ for(const m of anc.morphs){
  const bytes=fs.readFileSync('scapora-platform/public/'+src);
  assert.equal(bytes.toString('ascii',8,16),'WEBPVP8X');
  assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[p.width,p.height]);
- assert(sw.includes(src));
+ assert.equal(sw.includes(src),p.sheet===anc.pigmentation.sheet);
  const siblings=bounds.get(p.sheet)||[];
  for(const row of siblings)assert(row.top+row.rowHeight<=p.top||p.top+p.rowHeight<=row.top);
  siblings.push(p);bounds.set(p.sheet,siblings);
@@ -181,3 +181,32 @@ for(const change of [m=>m.pair.sheet='../x',m=>m.pair.top=-1,m=>m.pair.rowHeight
  change(copy.species[9].morphs[0]);assert.throws(()=>c.validate(copy));
 }
 console.log('PASS: 8 Ancistrus variants, 16 portraits, sourced morphs, bounds, aliases, legacy fallback');
+
+// Revision 8. The dynamic pair is the only Ancistrus art delivered to new clients.
+assert.equal(anc.pigmentation.model,'ancistrus-v1');
+assert.equal((sw.match(/ancistrus-[a-z]+\.webp/g)||[]).length,1);
+assert(html.includes('shared/pigment.js')&&sw.includes('shared/pigment.js'));
+vm.runInThisContext(fs.readFileSync('scapora-platform/public/shared/pigment.js','utf8'));
+const legacy7=structuredClone(d);
+delete legacy7.species[9].pigmentation;
+for(const m of legacy7.species[9].morphs)delete m.pigment;
+assert(c.validate(legacy7));
+for(const mutate of [s=>s.pigmentation.sheet='../bad',s=>s.morphs[0].pigment.eye='bad',s=>s.morphs[1].pigment.pattern='script',s=>delete s.morphs[2].pigment]){
+ const copy=structuredClone(d);mutate(copy.species[9]);assert.throws(()=>c.validate(copy));
+}
+const colorsSeen=new Set();
+for(const side of ['m','w']){
+ const used=new Set();
+ for(const m of anc.morphs){
+  const w=1086,h=676,data=new Uint8ClampedArray(w*h*4);
+  const eye=(355*w+(side==='m'?259:239))*4;
+  data.set([159,8,7,255],eye);
+  for(let i=480;i<1000;i+=4)data.set([209,185,173,141],(350*w+i)*4);
+  ScaporaPigment.tint({width:w,height:h,data},side,m.pigment);
+  assert.equal(data[eye+3],255);assert.equal(data[3],0);
+  assert.equal(data[(350*w+480)*4+3],141);
+  used.add([data.slice(eye,eye+4),data.slice((350*w+480)*4,(350*w+1000)*4)].join());
+ }
+ assert.equal(used.size,8);
+}
+console.log('PASS: dynamic colour, both eye positions, alpha, 8 distinct recipes, catalog 7 fallback');

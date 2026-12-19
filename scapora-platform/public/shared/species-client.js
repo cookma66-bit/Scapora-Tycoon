@@ -38,6 +38,14 @@ function validate(d){
    const sheets={"ancistrus-classic":[1254,1254],"ancistrus-pattern":[1254,1254],"ancistrus-white":[2172,724]};
    if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!Number.isSafeInteger(top)||!Number.isSafeInteger(rowHeight)||top<0||rowHeight<1||top+rowHeight>height||!str(note)||!str(credit)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(url=>x.review.sources.some(s=>s.url===url)))throw Error("Ungültiges Bildpaar");
   }
+  if(x.pigmentation!=null){
+   const p=x.pigmentation;
+   if(!pairs.length||p.model!=="ancistrus-v1"||p.sheet!=="ancistrus-white"||p.width!==2172||p.height!==724||p.rowHeight!==676||p.top!==24)throw Error("Unbekannte Farbvorlage");
+   for(const m of x.morphs){
+    const c=m.pigment;
+    if(!c||!["plain","spots","marble"].includes(c.pattern)||![c.body,c.fin,c.eye,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))throw Error("Ungültige Farbebenen");
+   }
+  }
   if(x.illustration!=null){
    const {credit,views,sourceUrls}=x.illustration;
    if(!str(credit)||!Array.isArray(views)||!views.length||views.length>32||new Set(views.map(v=>v?.id)).size!==views.length)throw Error("Illustrationsnachweis fehlt oder Ansichten ungültig");

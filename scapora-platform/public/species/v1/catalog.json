@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 7,
+  "revision": 8,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -1526,6 +1526,13 @@
               "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#60402b",
+            "fin": "#775333",
+            "eye": "#231710",
+            "pattern": "spots",
+            "mark": "#f1d8a4"
           }
         },
         {
@@ -1551,6 +1558,13 @@
               "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#fbd599",
+            "fin": "#f2bc86",
+            "eye": "#cc1b21",
+            "pattern": "plain",
+            "mark": "#fbd599"
           }
         },
         {
@@ -1581,6 +1595,13 @@
               "https://www.ancistrus.at/ancistrus/ancistrus-sp-gelb-schwarzauge/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#ffd423",
+            "fin": "#f9c332",
+            "eye": "#123761",
+            "pattern": "plain",
+            "mark": "#ffd423"
           }
         },
         {
@@ -1607,6 +1628,13 @@
               "https://www.ancistrus.at/ancistrus/ancistrus-sp-super-red/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#ff541b",
+            "fin": "#f86928",
+            "eye": "#25190f",
+            "pattern": "plain",
+            "mark": "#ff541b"
           }
         },
         {
@@ -1635,6 +1663,13 @@
               "https://nanotanksaustralia.com.au/products/calico-bristlenose-4cm-3cm"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#fa9427",
+            "fin": "#ed8127",
+            "eye": "#241b14",
+            "pattern": "marble",
+            "mark": "#372518"
           }
         },
         {
@@ -1660,6 +1695,13 @@
               "https://www.fishlaboratory.com/fish/green-dragon-pleco/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#555b28",
+            "fin": "#797332",
+            "eye": "#231c13",
+            "pattern": "plain",
+            "mark": "#555b28"
           }
         },
         {
@@ -1686,6 +1728,13 @@
               "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#f5efea",
+            "fin": "#f4eeeb",
+            "eye": "#191418",
+            "pattern": "plain",
+            "mark": "#f5efea"
           }
         },
         {
@@ -1712,6 +1761,13 @@
               "https://www.aquariumglaser.de/fischarchiv/ancistrus-snow-white/"
             ],
             "credit": "Scapora · KI-Illustration"
+          },
+          "pigment": {
+            "body": "#f5efea",
+            "fin": "#f4eeeb",
+            "eye": "#cc1b21",
+            "pattern": "plain",
+            "mark": "#f5efea"
           }
         }
       ],
@@ -1851,6 +1907,14 @@
           "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/",
           "https://www.aqua-spider.de/welse/antennenwels"
         ]
+      },
+      "pigmentation": {
+        "model": "ancistrus-v1",
+        "sheet": "ancistrus-white",
+        "width": 2172,
+        "height": 724,
+        "top": 24,
+        "rowHeight": 676
       }
     },
     {

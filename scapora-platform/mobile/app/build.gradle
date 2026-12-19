@@ -6,15 +6,15 @@ android {
     applicationId 'de.ceoka.scapora.atlas'
     minSdk 26
     targetSdk 35
-    versionCode 8
-    versionName '0.5.1-preview'
+    versionCode 9
+    versionName '0.5.2-preview'
     manifestPlaceholders = [atlasLabel: "Scapora Atlas"]
  }
  buildTypes {
     debug {
       if (project.hasProperty("parallelPreview")) {
-        applicationIdSuffix ".preview051"
-        manifestPlaceholders = [atlasLabel: "Atlas 0.5.1"]
+        applicationIdSuffix ".preview052"
+        manifestPlaceholders = [atlasLabel: "Atlas 0.5.2"]
       }
     }
  }
@@ -32,6 +32,7 @@ def bundleAtlas = tasks.register("bundleAtlas", Sync) {
     into(edition)
     from("../../public") {
         include 'icon.svg', 'manifest.webmanifest', 'species/**', 'shared/**'
+        exclude 'species/v1/art/ancistrus-classic.webp', 'species/v1/art/ancistrus-pattern.webp'
     }
     from("../../public/atlas") {
         include 'colors.js', 'atlas.css'

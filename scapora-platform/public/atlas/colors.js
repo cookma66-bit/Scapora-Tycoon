@@ -162,5 +162,34 @@ async function draw(canvas,v,sex,m,url){
   canvas.parentNode.classList.add("ready");
  }catch(error){console.warn("Farbansicht nicht verfügbar",error);canvas.remove()}
 }
-return {draw};
+// One base per sex, shared by every colour. Limit the full-size cache to two pairs.
+const pairs=new Map();
+async function drawPair(canvas,p,side,m,url){
+ const key=JSON.stringify([url,side,m.pigment]);
+ try{
+  let bitmap=pairs.get(key);
+  if(!bitmap){
+   const img=await source(p.sheet,url);
+   if(!canvas.isConnected)return;
+   if(img.naturalWidth!==p.width||img.naturalHeight!==p.height)throw Error("Bildmaße");
+   const w=p.width/2,h=p.rowHeight;
+   bitmap=raster11(w,h);
+   const ctx=bitmap.getContext("2d",{willReadFrequently:true});
+   ctx.drawImage(img,side==="m"?0:w,p.top,w,h,0,0,w,h);
+   const pixels=ctx.getImageData(0,0,w,h);
+   ctx.putImageData(ScaporaPigment.tint(pixels,side,m.pigment),0,0);
+   pairs.set(key,bitmap);
+   if(pairs.size>4)pairs.delete(pairs.keys().next().value);
+  }
+  const w=bitmap.width,h=bitmap.height,zoom=canvas.dataset.zoom==="1";
+  canvas.getContext("2d").drawImage(bitmap,0,zoom?h*.11:0,zoom?w*.43:w,zoom?h*.72:h,0,0,canvas.width,canvas.height);
+  canvas.parentNode.classList.add("ready");
+ }catch(error){
+  if(!canvas.isConnected)return;
+  console.warn("Farbansicht nicht verfügbar",error);
+  const el=canvas.parentNode;
+  el.classList.add("missing");el.textContent="Farbansicht nicht verfügbar";
+ }
+}
+return {draw,drawPair};
 })();

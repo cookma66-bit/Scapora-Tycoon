@@ -18,9 +18,13 @@ const stateName=x=>({draft:"Entwurf",partial:"Teilweise geprüft",verified:"Gepr
 const active=()=>data?.species.find(x=>x.id===location.hash.slice(1).split("/")[0]);
 const paired=x=>!!x?.morphs?.[0]?.pair;
 function pairImage(x,m,sex,zoom=false,lazy=false){
- const p=m.pair,half=p.width/2,left=sex==="m"?0:half;
+ const p=x.pigmentation||m.pair,half=p.width/2,left=sex==="m"?0:half;
  const w=zoom?half*.43:half,h=zoom?p.rowHeight*.72:p.rowHeight,top=zoom?p.top+p.rowHeight*.11:p.top;
  const label=[x.name,m.name,sexes[sex],zoom?"Kopfausschnitt":"Ganzansicht"].join(" · ");
+ if(x.pigmentation){
+  const scale=lazy?.42:1;
+  return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><canvas role="img" aria-label="'+esc(label)+'" width="'+Math.round(w*scale)+'" height="'+Math.round(h*scale)+'" data-species="'+x.id+'" data-side="'+sex+'" data-color="'+m.id+'" data-zoom="'+Number(zoom)+'"></canvas></span>';
+ }
  return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><img alt="'+esc(label)+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' src="'+artURL(p.sheet)+'" style="width:'+100*p.width/w+'%;height:'+100*p.height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%"></span>';
 }
 function comparison(x){
@@ -35,7 +39,7 @@ function comparison(x){
  const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
  const choices=x.morphs.map(m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.name)+'</button>').join("");
  return '<div class="stage pairStage"><div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div><div class="portraits '+(zoom?'heads':'whole')+'">'+images+'</div>'+mode+
- '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.pair.note)+'</p><div class="credit">'+esc(morph.pair.credit)+' · Ausgewachsene Tiere</div></div>'+
+ '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.pair.note)+'</p><div class="credit">'+esc(morph.pair.credit)+(x.pigmentation?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
  '<div class="variants pairChoices"><div class="bar"><h2>Farbformen</h2><small>'+x.morphs.length+' Varianten</small></div><div class="paint" role="group" aria-label="Farbformen">'+choices+'</div></div>'+
  '<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>';
 }
@@ -58,7 +62,11 @@ function sample(m){
 function paint(root){
  for(const canvas of root.querySelectorAll("canvas[data-species]")){
   const {species,form,side,color}=canvas.dataset,x=data.species.find(s=>s.id===species);
-  const v=x.illustration.views.find(v=>v.id===form),m=x.morphs.find(m=>m.id===color);
+  const m=x.morphs.find(m=>m.id===color);
+  if(x.pigmentation){
+   AtlasColors.drawPair(canvas,x.pigmentation,side,m,artURL(x.pigmentation.sheet));continue;
+  }
+  const v=x.illustration.views.find(v=>v.id===form);
   if(v&&m?.swatches)AtlasColors.draw(canvas,v,side,m,artURL(v.sheet));
  }
 }
