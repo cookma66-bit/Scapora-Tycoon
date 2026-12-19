@@ -1,7 +1,8 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let code=fs.readFileSync('scapora-platform/public/shared/species-client.js','utf8');vm.runInThisContext(code);let d=JSON.parse(fs.readFileSync('scapora-platform/public/species/v1/catalog.json','utf8'));const c=ScaporaSpecies;assert.equal(c.validate(d).species.length,37);assert.equal(c.select(d,{reviewedOnly:true}).length,22);assert.equal(c.select(d,{query:'Japan Blue'})[0].name,'Endler-Guppy');assert.equal(c.select(d,{query:'Yellow Fire'})[0].category,'shrimp');assert(c.select(d,{category:'snail'}).every(x=>x.category==='snail'));assert.equal(c.select(d,{favorites:['sc-0001']}).length,1);let bad=structuredClone(d);bad.species[1].id=bad.species[0].id;assert.throws(()=>c.validate(bad));bad=structuredClone(d);bad.species.find(x=>x.review.status==='draft').care={temperatureC:[20,25]};assert.throws(()=>c.validate(bad));let m=JSON.parse(fs.readFileSync('scapora-platform/integrations/tycoon-map.json'));assert.equal(new Set(Object.values(m.species)).size,25);assert(Object.values(m.species).every(id=>d.species.some(x=>x.id===id)));let html=fs.readFileSync('scapora-platform/public/atlas/index.html','utf8');new Function(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);let sw=fs.readFileSync('scapora-platform/public/atlas/sw.js','utf8');new Function(sw);(async()=>{let storage={v:null,getItem(){return this.v},setItem(k,v){this.v=v}};global.fetch=async()=>({ok:true,json:async()=>d});let r=await c.refresh('https://example.test',{storage});assert.equal(r.status,'online');assert.equal(c.readCached(storage).revision,d.revision);global.fetch=async()=>{throw Error('offline')};r=await c.refresh('https://example.test',{storage});assert.equal(r.status,'cached');assert.equal(r.data.species.length,d.species.length);let old=structuredClone(d);old.revision=d.revision+1;storage.v=JSON.stringify(old);global.fetch=async()=>({ok:true,json:async()=>d});r=await c.refresh('https://example.test',{storage});assert.equal(r.data.revision,d.revision+1);console.log('PASS: catalog, taxonomy keys, search, validation, stable mapping, cache, offline fallback, downgrade protection, JS syntax')})().catch(e=>{console.error(e);process.exit(1)});
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let code=fs.readFileSync('scapora-platform/public/shared/species-client.js','utf8');vm.runInThisContext(code);let d=JSON.parse(fs.readFileSync('scapora-platform/public/species/v1/catalog.json','utf8'));const c=ScaporaSpecies;assert.equal(c.validate(d).species.length,37);assert.equal(c.select(d,{reviewedOnly:true}).length,37);assert.equal(c.select(d,{query:'Japan Blue'})[0].name,'Endler-Guppy');assert.equal(c.select(d,{query:'Yellow Fire'})[0].category,'shrimp');assert(c.select(d,{category:'snail'}).every(x=>x.category==='snail'));assert.equal(c.select(d,{favorites:['sc-0001']}).length,1);let bad=structuredClone(d);bad.species[1].id=bad.species[0].id;assert.throws(()=>c.validate(bad));bad=structuredClone(d);bad.species[0].review.status='draft';assert.throws(()=>c.validate(bad));let m=JSON.parse(fs.readFileSync('scapora-platform/integrations/tycoon-map.json'));assert.equal(new Set(Object.values(m.species)).size,25);assert(Object.values(m.species).every(id=>d.species.some(x=>x.id===id)));let html=fs.readFileSync('scapora-platform/public/atlas/index.html','utf8');new Function(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);let sw=fs.readFileSync('scapora-platform/public/atlas/sw.js','utf8');new Function(sw);(async()=>{let storage={v:null,getItem(){return this.v},setItem(k,v){this.v=v}};global.fetch=async()=>({ok:true,json:async()=>d});let r=await c.refresh('https://example.test',{storage});assert.equal(r.status,'online');assert.equal(c.readCached(storage).revision,d.revision);global.fetch=async()=>{throw Error('offline')};r=await c.refresh('https://example.test',{storage});assert.equal(r.status,'cached');assert.equal(r.data.species.length,d.species.length);let old=structuredClone(d);old.revision=d.revision+1;storage.v=JSON.stringify(old);global.fetch=async()=>({ok:true,json:async()=>d});r=await c.refresh('https://example.test',{storage});assert.equal(r.data.revision,d.revision+1);console.log('PASS: catalog, taxonomy keys, search, validation, stable mapping, cache, offline fallback, downgrade protection, JS syntax')})().catch(e=>{console.error(e);process.exit(1)});
 
 // Atlas 0.2 additive data contract; no test values are published.
-let ext=structuredClone(d);ext.species[0].facts={origin:{value:'Test only',sourceUrls:[ext.species[0].review.sources[0].url]}};c.validate(ext);ext.species[0].facts.origin.sourceUrls=['https://invalid.example/'];assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species.find(x=>x.review.status==='draft').facts={habitat:{value:'Test',sourceUrls:[]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v6'));
+let ext=structuredClone(d);ext.species[0].facts={origin:{value:'Test only',sourceUrls:[ext.species[0].review.sources[0].url]}};c.validate(ext);ext.species[0].facts.origin.sourceUrls=['https://invalid.example/'];assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].review.status='draft';ext.species[0].care=null;
+ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v7'));
 
 const home=fs.readFileSync('scapora-platform/public/index.html','utf8');new Function(home.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);assert(home.includes('href="atlas/"'));assert(home.includes('externer Dienst'));assert(html.includes('href="../" class="homeLink"'));assert(html.includes('href="../manifest.webmanifest"'));const manifest=JSON.parse(fs.readFileSync('scapora-platform/public/manifest.webmanifest','utf8'));assert.equal(manifest.name,'Scapora');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');const rootSw=fs.readFileSync('scapora-platform/public/sw.js','utf8');new Function(rootSw);assert(rootSw.includes('!shell.includes(e.request.url)'));console.log('PASS: shared product navigation, manifest and scoped home cache');
 
@@ -60,7 +61,7 @@ assert.equal(atlas.tycoon(d,m,'constructor'),null);
 console.log("PASS: shared Atlas client, 25 mappings, reviewed care only");
 
 // Revision 4 retains existing species and morph references and adds Atlas-only taxa.
-assert.equal(d.revision,4);
+assert.equal(d.revision,5);
 const newSpecies=d.species.slice(25);
 assert.equal(newSpecies.length,12);
 assert.equal(newSpecies.filter(x=>x.category==='fish').length,9);
@@ -79,4 +80,24 @@ for(const x of [...newSpecies,...[2,7,8,12,13,14,22].map(i=>d.species[i-1])]){
  assert(Object.keys(x.facts).length>=3);
  assert.equal(atlas.lookup(d,x.id).planningCare,null);
 }
-console.log('PASS: 37 profiles, 22 sourced, 89 palette entries, no provisional planning data');
+console.log('PASS: 37 profiles, 37 sourced, 89 palette entries, no provisional planning data');
+
+// Revision 5 completes the original draft set but does not approve any planning rules.
+for(const x of d.species){
+ assert(x.description?.trim() && x.review.sources.length>0,x.id);
+ assert.notEqual(x.review.status,'draft');
+ assert.equal(atlas.lookup(d,x.id).planningCare,null);
+}
+for(const i of [3,4,5,10,11,15,16,17,18,19,20,21,23,24,25]){
+ const x=d.species.find(s=>s.id==='sc-'+String(i).padStart(4,'0'));
+ for(const key of ['social','diet','breeding','scope'])assert(x.care[key]?.trim(),x.id+' '+key);
+ assert(x.care.ph && x.care.temperatureC && x.care.adultSizeCm);
+ assert(x.facts.origin && Object.keys(x.facts).length>=4);
+ for(const item of Object.values(x.facts))assert(item.sourceUrls.length>0);
+}
+const historical=structuredClone(d);
+Object.assign(historical.species[0],{review:{status:'draft',sources:[]},description:null,care:null,facts:null});
+assert.equal(c.select(c.validate(historical),{reviewedOnly:true}).length,36);
+assert.equal(c.select(historical,{}).length,37);
+assert(html.includes('id="sourceFilter"'));
+console.log('PASS: 15 completed profiles, no drafts, legacy draft filter still supported');

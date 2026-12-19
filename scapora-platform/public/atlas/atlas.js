@@ -83,6 +83,9 @@ function card(x){
  return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
 }
 function renderList(){
+ const hasDrafts=data.species.some(x=>x.review.status==="draft");
+ $("sourceFilter").hidden=!hasDrafts;
+ if(!hasDrafts)$("reviewed").checked=false;
  $("filters").innerHTML=Object.entries(catNames).filter(([k])=>k==="all"||data.species.some(x=>x.category===k)).map(([k,v])=>'<button data-cat="'+k+'" aria-pressed="'+(k===category)+'">'+v+'</button>').join("");
  $("favorites").setAttribute("aria-pressed",String(onlyFav));
  $("stats").textContent=data.species.length+" Artprofile · "+data.species.reduce((n,x)=>n+x.morphs.length,0)+" Farbformen · "+data.species.filter(x=>x.review.status!=="draft").length+" mit Quellen";
@@ -97,8 +100,17 @@ function renderList(){
  $("list").innerHTML=rows.slice(0,limit).map(card).join("")||'<p class="muted empty">'+(onlyFav&&!favs.length?'Mit dem Stern merkst du dir eine Art.':'Keine passenden Arten gefunden.')+'</p>';
 }
 function profile(x){
- const care=x.care,range=(v,u)=>v?v.join("–")+u:"Offen";
- const fields=care?[["Temperatur",range(care.temperatureC," °C")],["pH",range(care.ph,"")],["GH",range(care.ghD," °dH")],["KH",range(care.khD," °dKH")],["Beckengröße",care.minTankLiters?care.minTankLiters+" l":"Offen"],["Körpergröße",care.adultSizeCm?care.adultSizeCm+" cm":"Offen"]]:[];
+ const care=x.care;
+ const formatted=n=>String(n).replace(".",",");
+ const range=(v,unit)=>v?v.map(formatted).join("–")+unit:null;
+ const fields=care?[
+  ["Temperatur",range(care.temperatureC," °C")],
+  ["pH",range(care.ph,"")],
+  ["GH",range(care.ghD," °dH")],
+  ["KH",range(care.khD," °dKH")],
+  ["Beckengröße",care.minTankLiters?formatted(care.minTankLiters)+" l":null],
+  [x.category==="snail"?"Gehäusegröße":"Körpergröße",care.adultSizeCm?formatted(care.adultSizeCm)+" cm":null]
+ ].filter(([,value])=>value!==null):[];
  const facts=[["Ernährung",care?.diet],["Fortpflanzung",care?.breeding],["Sozialverhalten",care?.social],...Object.entries(x.facts||{}).map(([k,f])=>[labels[k],f?.value])];
  const photos=x.images.filter(i=>!i.morphId).map(i=>photo(i,x.name,true)).join("");
  const morphPhotos=x.morphs.map(m=>{const im=x.images.find(i=>i.morphId===m.id);return im?'<div>'+photo(im,m.name,true)+'<b>'+esc(m.name)+'</b></div>':""}).join("");
@@ -108,7 +120,7 @@ function profile(x){
  section("Steckbrief",'<p>'+esc(x.description||"Die Beschreibung wird noch geprüft.")+'</p>'+
  (fields.length?'<div class="values">'+fields.map(([l,v])=>'<div class="value"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join("")+'</div><p class="muted">'+esc(care.scope)+'</p>':'')+
  facts.filter(([l,v])=>l&&v).map(([l,v])=>'<h3>'+l+'</h3><p>'+esc(v)+'</p>').join("")+'<p class="notice">'+esc(x.review.note)+'</p>')+
- (!x.illustration&&x.morphs.length?section("Farbformen",'<div class="chips">'+x.morphs.map(m=>'<span>'+sample(m)+esc(m.name)+'</span>').join("")+'</div><p class="notice">Vorläufige Liste der Farb- und Zeichnungsvarianten.</p>'+(morphPhotos?'<div class="morphGrid">'+morphPhotos+'</div>':'')):'')+
+ (!x.illustration&&x.morphs.length?section("Farbformen",'<div class="chips">'+x.morphs.map(m=>'<span>'+sample(m)+esc(m.name)+'</span>').join("")+'</div><p class="notice">Farben und Zeichnungen können je nach Tier variieren.</p>'+(morphPhotos?'<div class="morphGrid">'+morphPhotos+'</div>':'')):'')+
  (x.review.sources.length?section("Quellen",x.review.sources.map(s=>'<p><a rel="noopener noreferrer" target="_blank" href="'+esc(s.url)+'">'+esc(s.title)+'</a><br><small>Geprüft am '+esc(s.checkedAt)+'</small></p>').join("")):'');
 }
 function render(){

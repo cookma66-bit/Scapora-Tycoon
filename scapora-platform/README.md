@@ -52,3 +52,9 @@ Für Scapora und Tycoon zuerst public/shared/species-client.js und dann public/s
 Schema 1 bleibt kompatibel. Die IDs sc-0026 bis sc-0037 stehen vorerst nur im Atlas. Alle 25 Tycoon-Verweise bleiben erhalten. sc-0012 bezeichnet weiterhin Pangio semicincta. Die historische Zuordnung sc-0012/m-002 bleibt auflösbar und ist ausdrücklich als ungeklärt markiert. Pangio oblonga besitzt die eigene ID sc-0026. Keine automatische Umdeutung alter Spielstände. Der Planer erhält bei teilgeprüften Einträgen weiterhin keine Haltungswerte.
 
 Der Standardbuild behält de.ceoka.scapora.atlas. Für einen unabhängigen Test neben einer anders signierten älteren APK erzeugt gradle :app:assembleDebug -PparallelPreview eine isolierte Installation mit der Endung .preview041 und eigener Merkliste.
+
+## Atlas 0.4.2 · Katalogrevision 5
+
+Die 15 früheren Entwürfe haben jetzt Beschreibungen, Quellen, Haltungsangaben, Ernährung, Sozialverhalten und Fortpflanzung. Alle 37 Profile sind mit Quellen belegt und redaktionell teilgeprüft. Gattungsprofile kennzeichnen die Reichweite der Angaben im Steckbrief. Für die automatische Besatzplanung bleibt der bisherige Status verified erforderlich. Weder das Schema noch die IDs oder die Zuordnung zum Spiel haben sich geändert.
+
+Der Atlas zeigt nur belegte Zahlenfelder an. Der Quellenfilter erscheint bei älteren oder späteren Katalogen mit Entwürfen automatisch wieder. Die getrennte Testausgabe für Android nutzt mit -PparallelPreview die Endung .preview042. Sie hat einen eigenen lokalen Speicher. Ohne diese Option bleibt die reguläre Paketkennung erhalten.

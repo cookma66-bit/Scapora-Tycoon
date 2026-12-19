@@ -1,4 +1,4 @@
-const CACHE="scapora-atlas-shell-v6";
+const CACHE="scapora-atlas-shell-v7";
 const shell=["./","./index.html","./atlas.css","./atlas.js","./colors.js","../species/v1/art/betta-long.webp","../species/v1/art/betta-short.webp","../species/v1/art/guppies-shrimp.webp","../species/v1/art/livebearers.webp","../icon.svg","../manifest.webmanifest","../shared/species-client.js","../species/v1/catalog.json"].map(p=>new URL(p,self.location.href).href);
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("scapora-atlas-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

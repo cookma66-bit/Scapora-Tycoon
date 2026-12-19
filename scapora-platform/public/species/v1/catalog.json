@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 4,
+  "revision": 5,
   "updatedAt": "2026-12-19",
   "language": "de",
   "species": [
@@ -270,7 +270,13 @@
       "name": "Turmdeckelschnecke",
       "scientificName": "Melanoides tuberculata",
       "category": "snail",
-      "aliases": [],
+      "aliases": [
+        "Malaiische Turmdeckelschnecke",
+        "Indische Turmdeckelschnecke",
+        "TDS",
+        "Nadel-Kronenschnecke",
+        "Malaysian Trumpet Snail"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -280,13 +286,73 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Tagsüber verraten oft nur feine Spuren im Sand, wo sich die Schnecke eingegraben hat. In der Dämmerung kommt sie mit ihrem langen, spitzen Gehäuse zum Vorschein.",
+      "care": {
+        "temperatureC": [
+          19,
+          28
+        ],
+        "ph": [
+          6.5,
+          8
+        ],
+        "ghD": [
+          5,
+          25
+        ],
+        "khD": [
+          1,
+          15
+        ],
+        "minTankLiters": null,
+        "adultSizeCm": 3,
+        "scope": "Die Größe gibt die Gehäuselänge an. Die Wasserwerte folgen der Haltungsempfehlung des Aquarienmagazins.",
+        "diet": "Sie durchwühlt den Boden nach abgestorbenen Pflanzenresten, Futterkrümeln und Biofilmen. Auch braunes Herbstlaub wird abgeweidet.",
+        "breeding": "Weibchen können ohne Befruchtung Nachwuchs bekommen. Sie entlassen bereits entwickelte Jungschnecken. Schon ein einziges Tier kann einen Bestand begründen.",
+        "social": "Die Tiere sind friedlich. Bei reichlichem Futter steigt ihre Zahl oft rasch."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Wenn sehr viele Schnecken auftauchen, lohnt sich zuerst ein Blick auf die Futtermenge am Boden.",
+        "sources": [
+          {
+            "title": "Garnelenhaus · Malaiische Turmdeckelschnecke",
+            "url": "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarienmagazin · Melanoides tuberculata",
+            "url": "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Das ursprüngliche Verbreitungsgebiet reicht von Ostafrika bis nach Asien.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke"
+          ]
+        },
+        "habitat": {
+          "value": "Sand oder feiner Kies erlaubt es den Tieren, den Bodengrund auf der Nahrungssuche zu durchgraben.",
+          "sourceUrls": [
+            "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/"
+          ]
+        },
+        "zone": {
+          "value": "Im Bodengrund und nachts auch auf seiner Oberfläche.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Die Art hat getrennte Geschlechter. In Aquarien bestehen viele Populationen fast ausschließlich aus Weibchen.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/malaiische-turmdeckelschnecke"
+          ]
+        }
       }
     },
     {
@@ -294,7 +360,12 @@
       "name": "Platy",
       "scientificName": "Xiphophorus maculatus",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Spiegelkärpfling",
+        "Platyfisch",
+        "Southern Platyfish",
+        "Platys"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -328,13 +399,44 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Der Platy ist ein kompakter, lebendgebärender Zahnkarpfen. Die Männchen haben eine schmale, umgebildete Afterflosse. Der lange Fortsatz an der Schwanzflosse, den man vom Schwertträger kennt, fehlt ihnen.",
+      "care": {
+        "temperatureC": [
+          20,
+          26
+        ],
+        "ph": [
+          7,
+          8
+        ],
+        "ghD": [
+          7,
+          20
+        ],
+        "khD": null,
+        "minTankLiters": 112,
+        "adultSizeCm": 6,
+        "scope": "Größe, Beckenmaße und Wasserwerte orientieren sich am Artprofil von my-fish. Die Gruppenempfehlung stammt von OATA.",
+        "diet": "Pflanzliche Flocken und Granulat mit kleinen Wasserflöhen oder Artemia abwechseln.",
+        "breeding": "Die Weibchen bringen lebende Jungfische zur Welt. Sie können Spermien speichern und nach einer Paarung mehrfach Nachwuchs bekommen.",
+        "social": "Platys leben in Gruppen. In einer gemischten Gruppe verteilt ein Weibchenüberschuss die Balzversuche der Männchen."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Feine Pflanzen bieten den Jungfischen Schutz. Vor dem Kauf sollte auch für den zu erwartenden Nachwuchs Platz eingeplant sein.",
+        "sources": [
+          {
+            "title": "my-fish · Platy",
+            "url": "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "OATA · Platys und Schwertträger",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
       },
       "illustration": {
         "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
@@ -345,6 +447,38 @@
             "row": 4
           }
         ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Atlantisches Tiefland Mittelamerikas, unter anderem in Mexiko und Guatemala.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/"
+          ]
+        },
+        "tankDimensions": {
+          "value": "my-fish empfiehlt mindestens 80 cm Beckenlänge für die Gruppenhaltung.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/"
+          ]
+        },
+        "groupSize": {
+          "value": "OATA nennt mindestens drei Tiere und bei gemischter Haltung etwa zwei Weibchen je Männchen.",
+          "sourceUrls": [
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Beim Männchen bildet die Afterflosse ein schmales Gonopodium. Weibchen haben eine fächerförmige Afterflosse und sind meist deutlich größer.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/"
+          ]
+        },
+        "lifespan": {
+          "value": "Etwa drei bis fünf Jahre.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/xiphophorus-maculatus-platy/"
+          ]
+        }
       }
     },
     {
@@ -353,7 +487,10 @@
       "scientificName": "Gastrodermus pygmaeus (Corydoras pygmaeus)",
       "category": "fish",
       "aliases": [
-        "Corydoras pygmaeus"
+        "Corydoras pygmaeus",
+        "Zwerg-Panzerwels",
+        "Pygmy Cory",
+        "Pygmäenpanzerwels"
       ],
       "morphs": [
         {
@@ -364,13 +501,77 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Über die silbrige Flanke läuft ein dunkler Streifen. Anders als viele größere Panzerwelse schwimmt der Zwergpanzerwels häufig mit seiner Gruppe im freien Wasser.",
+      "care": {
+        "temperatureC": [
+          22,
+          26
+        ],
+        "ph": [
+          6.4,
+          7.4
+        ],
+        "ghD": [
+          0,
+          8
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3,
+        "scope": "Die Größe ist die Standardlänge ohne Schwanzflosse.",
+        "diet": "Für das kleine Maul eignen sich feines, sinkendes Futter, kleine Wasserflöhe und frisch geschlüpfte Artemia.",
+        "breeding": "Das Weibchen nimmt jeweils ein Ei zwischen die Bauchflossen und klebt es zum Beispiel an die Scheibe. Die winzigen Jungfische brauchen besonders feines Futter.",
+        "social": "In einer größeren Gruppe zeigen sich die Tiere häufiger und schwimmen enger zusammen."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Beim ähnlichen Gastrodermus hastatus fällt ein dunkler, rautenförmiger Fleck am Schwanzstiel auf. Beim Zwergpanzerwels zieht sich der Streifen über die Flanke.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Gastrodermus pygmaeus",
+            "url": "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Einzugsgebiet des Rio Madeira in Brasilien.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        },
+        "zone": {
+          "value": "Bodennähe und mittlere Wasserschichten.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        },
+        "habitat": {
+          "value": "Feiner Sand, schattige Wurzeln und bepflanzte Ruheplätze lassen sich mit offenen Schwimmbereichen kombinieren.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        },
+        "groupSize": {
+          "value": "Mindestens sechs, nach Möglichkeit zehn oder mehr Tiere derselben Art.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        },
+        "compatibility": {
+          "value": "Ruhige kleine Fische passen gut dazu. Große oder sehr lebhafte Arten können die Zwergpanzerwelse einschüchtern.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Von oben wirken geschlechtsreife Weibchen breiter und rundlicher als Männchen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/"
+          ]
+        }
       }
     },
     {
@@ -899,7 +1100,12 @@
       "name": "Antennenwels",
       "scientificName": "Ancistrus sp.",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Brauner Antennenwels",
+        "Ancistrus spec.",
+        "Bristlenose Pleco",
+        "Antennenwelse"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -916,13 +1122,68 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Vor allem abends sucht der Antennenwels mit seinem Saugmaul Wurzeln und Steine nach Fressbarem ab. Tagsüber ruht er häufig in einer Höhle.",
+      "care": {
+        "temperatureC": [
+          22,
+          27
+        ],
+        "ph": [
+          6,
+          7.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": 112,
+        "adultSizeCm": 15,
+        "scope": "Die Angaben gelten für den verbreiteten Aquarienstamm des Braunen Antennenwelses. Die Größe ist die Gesamtlänge.",
+        "diet": "Sinkende Tabletten mit hohem Pflanzenanteil, überbrühte Zucchini und gelegentlich kleine Portionen Frostfutter ergänzen den Aufwuchs.",
+        "breeding": "Das Weibchen legt die Eier in einer Höhle ab. Das Männchen bewacht das Gelege und fächelt ihm Frischwasser zu.",
+        "social": "Männchen beanspruchen Höhlen als Revier. Mehrere geschützte Rückzugsorte verringern den Streit um einzelne Plätze."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "„Ancistrus sp.“ lässt die genaue Art offen. Eine helle oder albinotische Färbung reicht zur Artbestimmung nicht aus.",
+        "sources": [
+          {
+            "title": "my-fish · Antennenwels",
+            "url": "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südamerika. Die hier beschriebene Aquarienform wird seit vielen Generationen nachgezogen.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Ab 80 cm Kantenlänge. Unter 120 cm empfiehlt my-fish höchstens ein Männchen.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+          ]
+        },
+        "zone": {
+          "value": "Bodennah auf Holz und Steinen sowie in Höhlen.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+          ]
+        },
+        "compatibility": {
+          "value": "Mit friedlichen Fischen, Garnelen und Schnecken meist gut verträglich.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Ausgewachsene Männchen entwickeln verzweigte Fortsätze auf der Schnauze. Weibchen haben meist nur kurze oder keine Fortsätze.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/ancistrus-spec-antennenwels/"
+          ]
+        }
       }
     },
     {
@@ -930,7 +1191,13 @@
       "name": "Ohrgitterharnischwels",
       "scientificName": "Otocinclus sp.",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Otocinclus",
+        "Otos",
+        "Ohrgitter-Harnischwels",
+        "Zwergsaugwels",
+        "Oto"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -941,13 +1208,68 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die kleinen Welse weiden tagsüber Blattflächen, Holz und Scheiben ab. Ein gut gefüllter, leicht gerundeter Bauch hilft einzuschätzen, ob ein Tier genug Nahrung findet.",
+      "care": {
+        "temperatureC": [
+          21,
+          26
+        ],
+        "ph": [
+          6,
+          7.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 5,
+        "scope": "Orientierung für häufig gehandelte Otocinclus-Arten. Viele bleiben bei etwa vier bis fünf Zentimetern.",
+        "diet": "Zum natürlichen Aufwuchs gehören weiche Algen und Mikroorganismen. Zusätzliche Algenwaffeln oder weich gegarte Zucchini werden je nach Tier unterschiedlich gut angenommen.",
+        "breeding": "Die klebrigen Eier haften an Blättern oder anderen Oberflächen. Jungtiere brauchen feinsten Aufwuchs.",
+        "social": "Gesellige Welse, die mit Artgenossen gehalten werden sollten. Die verfügbare Weidefläche begrenzt die Gruppengröße."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Vor dem Einsetzen sollte das Aquarium bereits gut eingelaufen sein. Eine frisch eingerichtete, algenfreie Umgebung bietet kaum Nahrung.",
+        "sources": [
+          {
+            "title": "Aquarium Co-Op · Otocinclus",
+            "url": "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südamerika. Im Handel begegnet man unter anderem Otocinclus vittatus und Otocinclus macrospilus.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+          ]
+        },
+        "habitat": {
+          "value": "Ein bepflanztes Becken mit vielen bewachsenen Oberflächen und Verstecken.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+          ]
+        },
+        "zone": {
+          "value": "Tagsüber auf Blättern, Scheiben und anderen Flächen im ganzen Becken.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Geschlechtsreife Weibchen sind oft etwas größer und von oben breiter, besonders mit Laichansatz.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+          ]
+        },
+        "specialNotes": {
+          "value": "Bei einem eingefallenen Bauch genau prüfen, ob das betroffene Tier tatsächlich frisst. Ein Futterangebot allein sagt darüber wenig aus.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+          ]
+        }
       }
     },
     {
@@ -1268,7 +1590,12 @@
       "name": "Rennschnecke",
       "scientificName": "Vittina sp.",
       "category": "snail",
-      "aliases": [],
+      "aliases": [
+        "Rennschnecken",
+        "Vittina",
+        "Zebra-Rennschnecke",
+        "Nixenschnecke"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1287,13 +1614,74 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Rennschnecken ziehen mit ihrer Raspelzunge sichtbare Bahnen durch den Algenbelag. Die Streifen und Flecken der Gehäuse können selbst bei ähnlich aussehenden Tieren stark variieren.",
+      "care": {
+        "temperatureC": [
+          20,
+          30
+        ],
+        "ph": [
+          7,
+          8.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 3.5,
+        "scope": "Orientierungswerte für häufig gehandelte Rennschnecken. Die Größe bezieht sich auf das Gehäuse.",
+        "diet": "Die Tiere weiden Kieselalgen, feine Grünalgen und Biofilme ab. In sehr sauberen Aquarien kann das natürliche Futter knapp werden.",
+        "breeding": "Weibchen heften helle Eikapseln an harte Flächen. Zur weiteren Entwicklung benötigen die Larven der hier beschriebenen Formen salzhaltiges Wasser.",
+        "social": "Friedliche Weidegänger. Die Anzahl der Tiere sollte zur Menge des verfügbaren Aufwuchses passen."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Handelsnamen wie „Zebra“ und „Tiger“ beschreiben das Muster. Sie erlauben keine sichere Zuordnung zu einer einzelnen Vittina-Art.",
+        "sources": [
+          {
+            "title": "Garnelen Gümmer · Rennschnecken der Gattungen Vittina und Neritina",
+            "url": "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelen Gümmer · Zebra-Rennschnecke",
+            "url": "https://www.garnelen-guemmer.de/zebra-rennschnecke-neritina-vittina-turrita",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Viele der im Handel angebotenen Tiere stammen aus Südostasien.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
+          ]
+        },
+        "habitat": {
+          "value": "Flussunterläufe, Mangroven und Mündungsbereiche mit wechselndem Salzgehalt.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
+          ]
+        },
+        "zone": {
+          "value": "Scheiben, Steine, Wurzeln und andere feste Oberflächen.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Es gibt Männchen und Weibchen. Äußerlich lassen sich die Geschlechter nur schwer unterscheiden.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Für die Zebra-Rennschnecke nennt Garnelen Gümmer 50 Liter als Richtwert. Entscheidend ist auch die bewachsene Oberfläche.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/zebra-rennschnecke-neritina-vittina-turrita",
+            "https://www.garnelen-guemmer.de/blog/wirbellose/rennschnecken-der-hauptartikel"
+          ]
+        }
       }
     },
     {
@@ -1301,7 +1689,13 @@
       "name": "Tylomelania",
       "scientificName": "Tylomelania sp.",
       "category": "snail",
-      "aliases": [],
+      "aliases": [
+        "Sulawesi-Schnecke",
+        "Felsenschnecke",
+        "Orange Tylomelania",
+        "Kaninchen-Schnecke",
+        "Rabbit Snail"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1318,13 +1712,74 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Bei der orangefarbenen Tylomelania kontrastiert der leuchtende Fuß mit dem langen dunklen Gehäuse. Verschiedene Arten der Gattung sind in der Natur auf unterschiedliche Untergründe spezialisiert.",
+      "care": {
+        "temperatureC": [
+          26,
+          30
+        ],
+        "ph": [
+          7.5,
+          8.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 8,
+        "scope": "Die Zahlen beziehen sich ausschließlich auf die orange Handelsform aus Sulawesi. Für andere Tylomelania-Arten können die Ansprüche abweichen.",
+        "diet": "Biofilme und Algen auf festen Flächen dienen als Nahrung. Spirulina und kleine Stücke überbrühten Gemüses eignen sich als Ergänzung.",
+        "breeding": "Das Weibchen trägt den Nachwuchs im Körper und setzt in größeren Abständen einzelne, bereits entwickelte Jungschnecken ab.",
+        "social": "Die orange Form kann einzeln oder in einer Gruppe leben. Sie bewegt sich friedlich zwischen anderen Aquarienbewohnern."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Fußfarbe allein bestimmt die Art nicht. Bei bekannter Herkunft lohnt es sich, den bevorzugten Untergrund der jeweiligen Art zu prüfen.",
+        "sources": [
+          {
+            "title": "Interaquaristik · Orange Tylomelania",
+            "url": "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelenhaus · Fortpflanzung bei Tylomelania",
+            "url": "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Sulawesi in Indonesien.",
+          "sourceUrls": [
+            "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/"
+          ]
+        },
+        "habitat": {
+          "value": "Die orange Form besiedelt warme, klare Gewässer mit Felsen. Andere Vertreter der Gattung leben etwa auf Holz.",
+          "sourceUrls": [
+            "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/",
+            "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Für die orange Handelsform nennt Interaquaristik ein Becken ab 54 Litern.",
+          "sourceUrls": [
+            "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/"
+          ]
+        },
+        "compatibility": {
+          "value": "Ruhige Fische und Garnelen mit passenden Temperaturansprüchen kommen als Mitbewohner infrage.",
+          "sourceUrls": [
+            "https://www.interaquaristik.de/Tiere/Schnecken/Orange-Tylomelania-Tylomelania-sp/a-12455/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Tylomelania sind getrenntgeschlechtlich. Von außen gelingt eine zuverlässige Unterscheidung am lebenden Tier kaum.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania"
+          ]
+        }
       }
     },
     {
@@ -1332,7 +1787,13 @@
       "name": "Oranger Zwergflusskrebs",
       "scientificName": "Cambarellus patzcuarensis",
       "category": "cray",
-      "aliases": [],
+      "aliases": [
+        "CPO",
+        "Orangefarbener Zwergflusskrebs",
+        "Mexikanischer Zwergflusskrebs",
+        "Gestreifter Zwergflusskrebs",
+        "Pátzcuaro-Zwergkrebs"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1349,13 +1810,73 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Der leuchtend orange CPO ist eine Zuchtform des Gestreiften Zwergflusskrebses. Die Wildform aus Mexiko ist bräunlich gemustert. Auch tagsüber erkundet der kleine Krebs den Boden und klettert über Wurzeln.",
+      "care": {
+        "temperatureC": [
+          15,
+          28
+        ],
+        "ph": [
+          7,
+          9
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 5,
+        "scope": "Die Körperlänge ist ohne Scheren angegeben. Garnelenhaus nennt eine breite Spanne für die Art. Die Grenzwerte sind keine anzustrebenden Dauerwerte.",
+        "diet": "Krebsfutter, braunes Herbstlaub und kleine Mengen tierischer Nahrung wie Wasserflöhe oder Mückenlarven sorgen für Abwechslung.",
+        "breeding": "Das Weibchen pflegt die Eier etwa vier Wochen unter dem Hinterleib. Nach dem Schlupf bleiben die Jungen dort noch einige Tage, bevor sie selbstständig werden.",
+        "social": "Einzelhaltung ist möglich. Vor allem orange Tiere können ihr Revier energisch verteidigen. Bei mehreren Krebsen sind Sichtbarrieren und getrennte Verstecke wichtig."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Das Becken ausbruchssicher abdecken. Auch kleine Lücken an Schläuchen und Kabeln können zum Ausstieg werden.",
+        "sources": [
+          {
+            "title": "Garnelenhaus · Gestreifter Zwergflusskrebs",
+            "url": "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelenhaus · Orange Zuchtform des Zwergflusskrebses",
+            "url": "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis-orange-cpo",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Pátzcuaro-See in Michoacán, Mexiko.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
+          ]
+        },
+        "zone": {
+          "value": "Am Boden sowie auf Ästen, Steinen und Wurzeln.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Garnelenhaus nennt für ein Paar oder Trio mindestens 60 × 30 cm Grundfläche. Pro Tier sollten mindestens zwei Höhlen zur Verfügung stehen.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
+          ]
+        },
+        "compatibility": {
+          "value": "Garnelen und Schnecken können erbeutet werden. Auch der eigene Nachwuchs braucht Schutz vor den erwachsenen Krebsen.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Beim Männchen zeigen die umgebildeten ersten beiden Schwimmbeinpaare als V nach vorn. Diese Begattungsorgane heißen Gonopoden.",
+          "sourceUrls": [
+            "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis"
+          ]
+        }
       }
     },
     {
@@ -1363,7 +1884,14 @@
       "name": "Molly",
       "scientificName": "Poecilia sphenops",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Spitzmaulkärpfling",
+        "Spitzmaulkärpflinge",
+        "Black Molly",
+        "Mollys",
+        "Mollies",
+        "Kurzflossenmolly"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1388,13 +1916,84 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die Wildform des Spitzmaulkärpflings ist silbrig grün. Besonders bekannt ist die samtig schwarze Zuchtform. Beim Beobachten fällt auf, wie häufig die Tiere an Algenbelägen zupfen.",
+      "care": {
+        "temperatureC": [
+          24,
+          28
+        ],
+        "ph": [
+          7.2,
+          8.2
+        ],
+        "ghD": [
+          11,
+          30
+        ],
+        "khD": null,
+        "minTankLiters": 100,
+        "adultSizeCm": 10,
+        "scope": "Die Werte beziehen sich auf den kurzflossigen Black Molly nach Aquarium Guide. Größere Segelkärpflinge brauchen eine eigene Beurteilung.",
+        "diet": "Pflanzliche Bestandteile bilden die Basis. Algen, geeignetes Trockenfutter und gelegentlich kleine Mückenlarven ergänzen den Speiseplan.",
+        "breeding": "Mollys bringen lebende Jungfische zur Welt. Dichte Pflanzen geben den Kleinen Deckung vor den Erwachsenen.",
+        "social": "In einer Gruppe mit mehr Weibchen als Männchen verteilt sich der Balzdruck."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Unter dem Namen Molly werden verschiedene Zuchtformen angeboten. Für die Beckenplanung ist die zu erwartende Endgröße wichtiger als die Farbe.",
+        "sources": [
+          {
+            "title": "Aquarium Guide · Black Molly",
+            "url": "https://mobil.aquarium-guide.de/black_molly.htm",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "OATA · Guppys und Mollys",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Die Wildform kommt von Mittelamerika bis nach Kolumbien vor.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm"
+          ]
+        },
+        "habitat": {
+          "value": "Langsam fließende Gewässer.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm"
+          ]
+        },
+        "zone": {
+          "value": "Vor allem in der mittleren Wasserschicht.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm"
+          ]
+        },
+        "groupSize": {
+          "value": "Aquarium Guide empfiehlt für Black Mollys mindestens fünf Tiere. OATA rät zu etwa zwei Weibchen je Männchen.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm",
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Weibchen sind meist größer und rundlicher. Männchen haben eine zum Gonopodium umgebildete Afterflosse.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm",
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/"
+          ]
+        },
+        "lifespan": {
+          "value": "Bis etwa fünf Jahre.",
+          "sourceUrls": [
+            "https://mobil.aquarium-guide.de/black_molly.htm"
+          ]
+        }
       }
     },
     {
@@ -1402,7 +2001,12 @@
       "name": "Schwertträger",
       "scientificName": "Xiphophorus hellerii",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Grüner Schwertträger",
+        "Xiphophorus helleri",
+        "Green Swordtail",
+        "Schwertträger"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1428,13 +2032,41 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Das namensgebende Schwert ist eine Verlängerung der unteren Schwanzflossenstrahlen des Männchens. Trotz ihrer Verwandtschaft mit Platys brauchen die größeren Schwertträger deutlich längere Schwimmstrecken.",
+      "care": {
+        "temperatureC": [
+          22,
+          27
+        ],
+        "ph": [
+          7,
+          8
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 14,
+        "scope": "Temperatur nach OATA für die Aquarienhaltung. Seriously Fish nennt für die Art eine breitere Spanne. Die Standardlänge schließt die Schwanzflosse und das Schwert aus.",
+        "diet": "Pflanzliche Flocken, Algen und kleine Wirbellose kommen dem abwechslungsreichen Nahrungsspektrum der Art nahe.",
+        "breeding": "Die Weibchen gebären lebende Junge. Sie können Spermien über Monate speichern und auch ohne erneute Paarung weitere Würfe bekommen.",
+        "social": "Männchen bilden eine Rangordnung. Pflanzen am Rand schaffen Rückzugsorte, während in der Mitte eine lange Schwimmbahn frei bleibt."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Bei der Bestimmung junger Tiere ist das fehlende Schwert allein kein sicheres Zeichen für ein Weibchen. Auch die Afterflosse beachten.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Xiphophorus hellerii",
+            "url": "https://www.seriouslyfish.com/species/xiphophorus-hellerii",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "OATA · Platys und Schwertträger",
+            "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
       },
       "illustration": {
         "credit": "Scapora · KI-Illustration aus dem Naturmodus von Scapora Tycoon",
@@ -1445,6 +2077,38 @@
             "row": 6
           }
         ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südöstliches Mexiko, Guatemala, Belize und Honduras.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/xiphophorus-hellerii"
+          ]
+        },
+        "habitat": {
+          "value": "In Fließgewässern suchen Jungtiere gern ruhige Uferbereiche auf. Erwachsene Tiere nutzen auch stärker durchströmte Abschnitte.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/xiphophorus-hellerii"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Seriously Fish empfiehlt eine Grundfläche von mindestens 120 × 30 cm.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/xiphophorus-hellerii"
+          ]
+        },
+        "groupSize": {
+          "value": "OATA empfiehlt mindestens drei Tiere und bei gemischten Gruppen etwa zwei Weibchen je Männchen.",
+          "sourceUrls": [
+            "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-platies-and-swordtails/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Geschlechtsreife Männchen besitzen ein Gonopodium und meist ein ausgeprägtes Schwert. Weibchen werden häufig kräftiger.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/xiphophorus-hellerii"
+          ]
+        }
       }
     },
     {
@@ -1452,7 +2116,12 @@
       "name": "Panda-Panzerwels",
       "scientificName": "Hoplisoma panda",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Corydoras panda",
+        "Panda Panzerwels",
+        "Pandapanzerwels",
+        "Panda Cory"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1463,13 +2132,83 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Eine dunkle Augenmaske, ein Fleck an der Rückenflosse und einer an der Schwanzwurzel prägen die Zeichnung des Panda-Panzerwelses. In der Gruppe durchsuchen die Tiere sandige Flächen nach Futter.",
+      "care": {
+        "temperatureC": [
+          22,
+          25
+        ],
+        "ph": [
+          6,
+          7.4
+        ],
+        "ghD": [
+          2,
+          12
+        ],
+        "khD": null,
+        "minTankLiters": 112,
+        "adultSizeCm": 5,
+        "scope": "Die Größe ist die Gesamtlänge. Becken- und Gruppenempfehlung folgen dem großzügigeren Ansatz von my-fish. Die Temperatur entspricht dessen Haltungstext.",
+        "diet": "Sinkende Futtertabletten oder Granulat mit Wasserflöhen, Artemia und Mückenlarven ergänzen. Das Futter sollte auch die ruhigeren Gruppenmitglieder erreichen.",
+        "breeding": "Das Weibchen klebt die Eier einzeln an geeignete Flächen wie die Aquarienscheibe. Die Eltern bewachen das Gelege nicht.",
+        "social": "Ein friedlicher Gruppenfisch. Weitere Panzerwelsarten im Becken ersetzen die Gemeinschaft mit Artgenossen nicht."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Bei der Wahl der Mitbewohner die Temperatur mitprüfen. Für eine dauerhaft sehr warme Umgebung ist dieser Panzerwels ungeeignet.",
+        "sources": [
+          {
+            "title": "my-fish · Panda-Panzerwels",
+            "url": "https://my-fish.org/my-fishothek/hoplisoma-panda-panzerwels/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Seriously Fish · Hoplisoma panda",
+            "url": "https://www.seriouslyfish.com/species/hoplisoma-panda/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Oberes Amazonasgebiet in Peru.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hoplisoma-panda/"
+          ]
+        },
+        "habitat": {
+          "value": "Sandige Zuflüsse, die durch Schmelzwasser aus den Anden zeitweise abkühlen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hoplisoma-panda/"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Für eine Gruppe empfiehlt my-fish mindestens 80 cm Beckenlänge.",
+          "sourceUrls": [
+            "https://my-fish.org/my-fishothek/hoplisoma-panda-panzerwels/"
+          ]
+        },
+        "groupSize": {
+          "value": "Seriously Fish nennt mindestens sechs Tiere. my-fish empfiehlt acht oder mehr, bei genügend Platz zehn bis fünfzehn.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hoplisoma-panda/",
+            "https://my-fish.org/my-fishothek/hoplisoma-panda-panzerwels/"
+          ]
+        },
+        "compatibility": {
+          "value": "Kleine friedliche Fische mit ähnlichen Temperaturansprüchen eignen sich als Nachbarn.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hoplisoma-panda/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Von oben betrachtet wirken geschlechtsreife Weibchen meist breiter und etwas größer als Männchen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/hoplisoma-panda/"
+          ]
+        }
       }
     },
     {
@@ -1478,7 +2217,11 @@
       "scientificName": "Osteogaster aenea",
       "category": "fish",
       "aliases": [
-        "Bronze-Panzerwels"
+        "Bronze-Panzerwels",
+        "Corydoras aeneus",
+        "Metall-Panzerwels",
+        "Bronzepanzerwels",
+        "Bronze Cory"
       ],
       "morphs": [
         {
@@ -1496,13 +2239,77 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Der Metallpanzerwels sucht mit seinen Barteln im Boden nach Nahrung. Gelegentlich schießt ein Tier zur Oberfläche, schluckt Luft und kehrt direkt zur Gruppe zurück. Panzerwelse können über den Darm zusätzlich Sauerstoff aufnehmen.",
+      "care": {
+        "temperatureC": [
+          21,
+          27
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": [
+          2,
+          15
+        ],
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 7.5,
+        "scope": "Die Körpergröße ist die Standardlänge ohne Schwanzflosse. Die Werte gelten für den unter diesem Namen beschriebenen Aquarienfisch.",
+        "diet": "Gezielt sinkendes Futter anbieten und durch kleine lebende oder gefrorene Wirbellose ergänzen. Die Reste der anderen Fische reichen als Versorgung nicht aus.",
+        "breeding": "Die Weibchen heften die Eier oft an Scheiben oder feine Pflanzen. Der Schlupf erfolgt je nach Bedingungen nach wenigen Tagen.",
+        "social": "Die Tiere sind gesellig und suchen gemeinsam nach Futter. Offene Sandflächen zwischen den Verstecken lassen Platz für die ganze Gruppe."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Der Name umfasst im Handel möglicherweise mehrere nahe verwandte Formen. Bei unbekannter Herkunft bleibt die genaue Zuordnung unsicher.",
+        "sources": [
+          {
+            "title": "Seriously Fish · Osteogaster aenea",
+            "url": "https://www.seriouslyfish.com/species/osteogaster-aenea/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Die Art wurde von Trinidad beschrieben. Nicht alle Festlandpopulationen in Südamerika sind eindeutig zugeordnet.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        },
+        "zone": {
+          "value": "Überwiegend am Boden, mit kurzen Ausflügen an die Oberfläche.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        },
+        "habitat": {
+          "value": "Feiner Sand eignet sich zum Gründeln. Auch sauberer, abgerundeter Kies ist möglich.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Als Orientierung nennt Seriously Fish eine Grundfläche von 80 × 30 cm.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        },
+        "groupSize": {
+          "value": "Seriously Fish nennt vier bis sechs Tiere als Untergrenze. Bei ausreichend Platz eine größere Gruppe vorsehen.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Weibchen werden meist größer. Besonders bei Laichansatz erscheint ihr Körper von oben breiter.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/osteogaster-aenea/"
+          ]
+        }
       }
     },
     {
@@ -1594,7 +2401,14 @@
       "name": "Siamesische Rüsselbarbe",
       "scientificName": "Crossocheilus oblongus",
       "category": "fish",
-      "aliases": [],
+      "aliases": [
+        "Siamesische Algenfresser",
+        "Siamesischer Algenfresser",
+        "Crossocheilus siamensis",
+        "Grüne Rüsselbarbe",
+        "Siamese Algae Eater",
+        "SAE"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1605,13 +2419,85 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Ein dunkler Längsstreifen, die spitze Schnauze und durchsichtige Flossen prägen die schlanke Rüsselbarbe. Junge Tiere weiden unermüdlich Oberflächen ab. Mit zunehmender Größe fressen sie auch gern das Futter ihrer Mitbewohner.",
+      "care": {
+        "temperatureC": [
+          20,
+          27
+        ],
+        "ph": [
+          6,
+          8
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 15,
+        "scope": "Temperatur, pH und Endgröße folgen Aquarium Co-Op. Das DRTA-Archiv nennt teilweise höhere Temperaturen und betont den Platzbedarf ausgewachsener Tiere.",
+        "diet": "Neben Algen gehören Flocken, Futtertabletten, Gemüse und gelegentlich Frostfutter auf den Speiseplan. Wie viel Algen ein Tier frisst, verändert sich mit dem Alter.",
+        "breeding": "Eine regelmäßige Nachzucht im Heimaquarium ist kaum dokumentiert. Einzelne Laichberichte erlauben keine verlässliche Zuchtempfehlung.",
+        "social": "Jungtiere schwimmen oft gemeinsam. Ältere Tiere können eine Rangordnung bilden und Artgenossen verfolgen. Sichtschutz und viel Schwimmraum sind wichtig."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Die Art kann springen. Das Becken gut abdecken und die Einrichtung an der Größe erwachsener Tiere ausrichten.",
+        "sources": [
+          {
+            "title": "Aquarium Co-Op · Siamesische Rüsselbarbe",
+            "url": "https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Unterscheidung der Rüsselbarben",
+            "url": "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/",
+            "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "DRTA-Archiv · Siamesische Rüsselbarben",
+            "url": "https://www.drta-archiv.de/siamesische-ruesselbarben/",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südostasien.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater"
+          ]
+        },
+        "habitat": {
+          "value": "Klare Bäche mit Algenbelägen auf festen Oberflächen.",
+          "sourceUrls": [
+            "https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater"
+          ]
+        },
+        "tankDimensions": {
+          "value": "Das DRTA-Archiv empfiehlt für die dauerhafte Haltung ein langes Becken mit mindestens 150 cm Länge und 60 cm Breite.",
+          "sourceUrls": [
+            "https://www.drta-archiv.de/siamesische-ruesselbarben/"
+          ]
+        },
+        "groupSize": {
+          "value": "Aquarium Glaser empfiehlt Gruppenhaltung. Aquarium Co-Op beschreibt auch Einzelhaltung und rät bei einer Gruppe zu mindestens drei Tieren mit entsprechend mehr Platz.",
+          "sourceUrls": [
+            "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/",
+            "https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Beide Geschlechter sehen einander sehr ähnlich. Weibchen wirken mitunter fülliger.",
+          "sourceUrls": [
+            "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/"
+          ]
+        },
+        "specialNotes": {
+          "value": "Der Handelsname Rüsselbarbe wird für verschiedene Arten verwendet. Beim Vergleich mit Garra cambodgiensis auf die Zeichnung und die Kopfform achten.",
+          "sourceUrls": [
+            "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/"
+          ]
+        }
       }
     },
     {
@@ -1619,7 +2505,12 @@
       "name": "Posthornschnecke",
       "scientificName": "Planorbella duryi",
       "category": "snail",
-      "aliases": [],
+      "aliases": [
+        "Amerikanische Posthornschnecke",
+        "PHS",
+        "Blaue Posthornschnecke",
+        "Ramshorn Snail"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1643,13 +2534,68 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Das Gehäuse ist flach wie ein aufgerolltes Posthorn. Neben der bräunlichen Wildform sind verschiedene Farbformen im Umlauf. An Scheiben lassen sich die Schnecken besonders gut beim Abweiden feiner Beläge beobachten.",
+      "care": {
+        "temperatureC": [
+          15,
+          28
+        ],
+        "ph": [
+          7.5,
+          8.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 2.5,
+        "scope": "Die Zahlen beziehen sich auf die blaue Zuchtform aus dem verlinkten Steckbrief. Die Größenangabe gilt für das Gehäuse.",
+        "diet": "Algenaufwuchs, abgestorbene Pflanzenteile und liegen gebliebenes Futter. Auch Flocken und Garnelenfutter werden gefressen.",
+        "breeding": "Die Tiere sind Zwitter. Sie heften kleine Gelege an Scheiben und Einrichtung. Nach etwa zwei bis drei Wochen können Jungschnecken schlüpfen.",
+        "social": "Friedliche Schnecken, die sich bei großem Futterangebot schnell vermehren können."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Bei stark ansteigender Schneckenzahl zuerst prüfen, wie viel Futter nach den Mahlzeiten im Becken liegen bleibt.",
+        "sources": [
+          {
+            "title": "Garnelen Gümmer · Blaue Posthornschnecke",
+            "url": "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Die Wildform stammt aus Florida in den USA.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
+          ]
+        },
+        "zone": {
+          "value": "Boden, Wurzeln, Steine, Pflanzen und Scheiben.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
+          ]
+        },
+        "compatibility": {
+          "value": "Gut mit Garnelen und friedlichen Fischen kombinierbar, sofern diese keine Schnecken fressen.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Ein Tier besitzt männliche und weibliche Geschlechtsorgane. Eine Einteilung in Männchen und Weibchen entfällt.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
+          ]
+        },
+        "specialNotes": {
+          "value": "Ausreichend Mineralstoffe im Wasser unterstützen den Gehäuseaufbau.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi"
+          ]
+        }
       }
     },
     {
@@ -1657,7 +2603,12 @@
       "name": "Geweihschnecke",
       "scientificName": "Clithon sp.",
       "category": "snail",
-      "aliases": [],
+      "aliases": [
+        "Geweihschnecken",
+        "Clithon",
+        "Hörnchenschnecke",
+        "Horned Nerite"
+      ],
       "morphs": [
         {
           "id": "m-001",
@@ -1675,13 +2626,68 @@
           ]
         }
       ],
-      "description": null,
-      "care": null,
+      "description": "Die namensgebenden Fortsätze sitzen auf dem Gehäuse. Wächst der neue Gehäuserand im Aquarium glatt weiter, kann der Unterschied zum älteren Teil deutlich sichtbar sein.",
+      "care": {
+        "temperatureC": [
+          20,
+          28
+        ],
+        "ph": [
+          7,
+          8.5
+        ],
+        "ghD": null,
+        "khD": null,
+        "minTankLiters": null,
+        "adultSizeCm": 2,
+        "scope": "Die Werte beschreiben häufig gehandelte Clithon-Formen. Die Größe ist der Gehäusedurchmesser.",
+        "diet": "Die Tiere raspeln Biofilm, Kieselalgen und feine Grünalgen ab. Bei knappem Aufwuchs können bewachsene Steine und Algenplatten helfen.",
+        "breeding": "Aus hellen Eikapseln auf Steinen und anderen festen Flächen schlüpfen Larven. Diese brauchen für ihre weitere Entwicklung Brack- oder Meerwasser.",
+        "social": "Mehrere Tiere können dieselben Flächen abweiden, solange sich genug neuer Aufwuchs bildet."
+      },
       "images": [],
       "review": {
-        "status": "draft",
-        "note": "Artname und Varianten aus dem Spiel übernommen; taxonomische Zuordnung und Haltungsdaten noch redaktionell zu prüfen.",
-        "sources": []
+        "status": "partial",
+        "note": "Eine blitzsaubere Scheibe bedeutet für die Schnecke wenig Nahrung. Vor dem Einsetzen ausreichend bewachsene Flächen einplanen.",
+        "sources": [
+          {
+            "title": "Garnelen Gümmer · Geweihschnecken",
+            "url": "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "facts": {
+        "origin": {
+          "value": "Südostasien.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
+          ]
+        },
+        "habitat": {
+          "value": "Unterläufe von Flüssen und teilweise brackige Mündungsbereiche.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
+          ]
+        },
+        "zone": {
+          "value": "Feste Oberflächen mit gutem Algenbewuchs.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
+          ]
+        },
+        "compatibility": {
+          "value": "Friedliche Fische eignen sich als Nachbarn. Raubschnecken können die Geweihschnecken gefährden.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
+          ]
+        },
+        "specialNotes": {
+          "value": "Die Länge der Stacheln kann sich beim Weiterwachsen des Gehäuses verändern. Sie ist für sich genommen kein verlässliches Artmerkmal.",
+          "sourceUrls": [
+            "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel"
+          ]
+        }
       }
     },
     {
