@@ -38,6 +38,15 @@ function validate(d){
    const sheets={"ancistrus-classic":[1254,1254],"ancistrus-pattern":[1254,1254],"ancistrus-white":[2172,724]};
    if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!Number.isSafeInteger(top)||!Number.isSafeInteger(rowHeight)||top<0||rowHeight<1||top+rowHeight>height||!str(note)||!str(credit)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(url=>x.review.sources.some(s=>s.url===url)))throw Error("Ungültiges Bildpaar");
   }
+  if(x.colorView!=null){
+   const frames={"sc-0008":["danio","fish-pairs",1254,1254,[0,24,627,274],true,["gold","leopard","stripe"]],"sc-0015":["nerite","plates-shells",1254,1254,[627,56,627,340],false,["tiger","zebra"]],"sc-0016":["tylo","plates-shells",1254,1254,[0,420,627,386],false,["foot"]],"sc-0017":["cray","plates-fans",1024,1536,[0,54,1024,410],false,["natural","orange"]],"sc-0018":["molly","fish-pairs",1254,1254,[0,310,627,278],true,["dalm","dust","plain"]],"sc-0021":["cory","fish-pairs",1254,1254,[0,593,627,312],true,["albino","bronze"]],"sc-0022":["honey","fish-pairs",1254,1254,[0,909,627,335],true,["honey","wild"]],"sc-0024":["ram","plates-shells",1254,1254,[627,420,627,386],false,["shell"]],"sc-0025":["horn","plates-shells",1254,1254,[0,840,627,374],false,["band"]]};
+   const f=frames[x.id],p=x.colorView;
+   if(!f||!x.portrait||pairs.length||x.illustration||!x.morphs.length||p.paired&&!str(x.facts?.sexDifferences?.value)||JSON.stringify([p.model,p.sheet,p.width,p.height,p.rect,p.paired])!==JSON.stringify(f.slice(0,6)))throw Error("Farbvorlage ungültig");
+   for(const m of x.morphs){
+    const c=m.pigment;
+    if(!str(m.colorNote)||!c||!f[6].includes(c.pattern)||![c.body,c.fin,c.eye,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))throw Error("Farbwerte ungültig");
+   }
+  }
   if(x.pigmentation!=null){
    const p=x.pigmentation;
    if(!pairs.length||p.model!=="ancistrus-v1"||p.sheet!=="ancistrus-white"||p.width!==2172||p.height!==724||p.rowHeight!==676||p.top!==24)throw Error("Unbekannte Farbvorlage");

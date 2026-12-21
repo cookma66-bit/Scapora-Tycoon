@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 8,
-  "updatedAt": "2026-12-19",
+  "revision": 9,
+  "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
     {
@@ -1049,7 +1049,15 @@
           "swatches": [
             "#2b3359",
             "#cfd4d9"
-          ]
+          ],
+          "pigment": {
+            "pattern": "stripe",
+            "body": "#eadcb5",
+            "fin": "#c3c0a3",
+            "mark": "#243966",
+            "eye": "#1b1b1c"
+          },
+          "colorNote": "Dunkelblaue Längsstreifen ziehen sich bis in die Schwanzflosse. Beim Weibchen fällt vor allem der rundere Bauch auf."
         },
         {
           "id": "m-002",
@@ -1057,7 +1065,39 @@
           "swatches": [
             "#edac37",
             "#ecdc9a"
-          ]
+          ],
+          "aliases": [
+            "Goldener Zebrabärbling"
+          ],
+          "pigment": {
+            "pattern": "gold",
+            "body": "#ffecaf",
+            "fin": "#ffd573",
+            "mark": "#df9330",
+            "eye": "#331c10"
+          },
+          "colorNote": "Die helleren, goldfarbenen Streifen heben sich weniger stark vom Körper ab."
+        },
+        {
+          "id": "m-003",
+          "name": "Leopard",
+          "swatches": [
+            "#e8cd90",
+            "#243657"
+          ],
+          "aliases": [
+            "Leopardbärbling",
+            "Leopardenbärbling",
+            "Leopard Danio"
+          ],
+          "pigment": {
+            "pattern": "leopard",
+            "body": "#e8cd90",
+            "fin": "#e2c481",
+            "mark": "#243657",
+            "eye": "#211f1e"
+          },
+          "colorNote": "Auf der goldenen Flanke liegen viele kleine dunkle Punkte."
         }
       ],
       "description": "Die waagerechten Streifen lassen sich gut verfolgen, wenn der ganze Trupp die Richtung wechselt. Für diesen aktiven Schwimmer ist vor allem die Beckenlänge wichtig.",
@@ -1096,6 +1136,21 @@
             "url": "https://www.aquarium-guide.de/t_kar_zebrabaerbling.htm",
             "title": "Aquarium Guide · Zebrabärbling",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Industries · Zebrabärbling und Goldform",
+            "url": "https://aquariumindustries.com.au/wp-content/uploads/2015/03/Danio-Zebra.pdf#page=1",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Potomac Valley Aquarium Society · Leopardzeichnung",
+            "url": "https://www.pvas.com/post/leopard-danio-danio-reiro-brachydanio-frankei-meinken-1963",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Exotic Zoo · Leopardbärbling",
+            "url": "https://www.exotic-zoo.info/danios.html",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -1173,6 +1228,19 @@
           "https://www.seriouslyfish.com/species/danio-rerio",
           "https://www.aquarium-guide.de/t_kar_zebrabaerbling.htm"
         ]
+      },
+      "colorView": {
+        "model": "danio",
+        "sheet": "fish-pairs",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          24,
+          627,
+          274
+        ],
+        "paired": true
       }
     },
     {
@@ -2052,7 +2120,8 @@
           "name": "Dunkelbraun (alter Spieleintrag, Zuordnung offen)",
           "swatches": [
             "#4f3427"
-          ]
+          ],
+          "legacyOnly": true
         }
       ],
       "description": "Dunkle Querbänder auf hellem Grund sind typisch. Die Zeichnung variiert von Tier zu Tier. Einfarbig braune Dornaugen sind im Atlas separat unter Pangio oblonga zu finden.",
@@ -2481,7 +2550,18 @@
           "swatches": [
             "#c6a058",
             "#252421"
-          ]
+          ],
+          "aliases": [
+            "Zebra Rennschnecke"
+          ],
+          "pigment": {
+            "pattern": "zebra",
+            "body": "#a58960",
+            "fin": "#ecb24b",
+            "mark": "#28201b",
+            "eye": "#151212"
+          },
+          "colorNote": "Dunkle Streifen ziehen sich wellenförmig über das helle Gehäuse."
         },
         {
           "id": "m-002",
@@ -2489,7 +2569,19 @@
           "swatches": [
             "#e58b39",
             "#422c21"
-          ]
+          ],
+          "aliases": [
+            "Orange Track",
+            "Tiger Rennschnecke"
+          ],
+          "pigment": {
+            "pattern": "tiger",
+            "body": "#a58960",
+            "fin": "#e18a38",
+            "mark": "#382015",
+            "eye": "#151212"
+          },
+          "colorNote": "Kurze dunkle Striche und Punkte auf Orange zeigen ein Beispiel für die im Handel als Tiger bezeichnete Zeichnung."
         }
       ],
       "description": "Rennschnecken ziehen mit ihrer Raspelzunge sichtbare Bahnen durch den Algenbelag. Die Streifen und Flecken der Gehäuse können selbst bei ähnlich aussehenden Tieren stark variieren.",
@@ -2530,6 +2622,11 @@
             "url": "https://www.garnelen-guemmer.de/orange-track-rennschnecke-neritina-vittina-semiconica",
             "title": "Garnelen Gümmer · Orange Track",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelen Gümmer · Muster der Tiger-Rennschnecke",
+            "url": "https://www.garnelen-guemmer.de/blog/wirbellose/orange-track-rennschnecke",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -2586,6 +2683,19 @@
           "https://www.garnelen-guemmer.de/zebra-rennschnecke-neritina-vittina-turrita",
           "https://www.garnelen-guemmer.de/orange-track-rennschnecke-neritina-vittina-semiconica"
         ]
+      },
+      "colorView": {
+        "model": "nerite",
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          627,
+          56,
+          627,
+          340
+        ],
+        "paired": false
       }
     },
     {
@@ -2606,14 +2716,30 @@
           "name": "Orangefuß",
           "swatches": [
             "#ff8126"
-          ]
+          ],
+          "pigment": {
+            "pattern": "foot",
+            "body": "#ff7c17",
+            "fin": "#432a20",
+            "mark": "#432a20",
+            "eye": "#121111"
+          },
+          "colorNote": "Der orangefarbene Fuß hebt sich deutlich vom dunklen Gehäuse ab."
         },
         {
           "id": "m-002",
           "name": "Gelbfuß",
           "swatches": [
             "#f6c036"
-          ]
+          ],
+          "pigment": {
+            "pattern": "foot",
+            "body": "#fada32",
+            "fin": "#432a20",
+            "mark": "#432a20",
+            "eye": "#121111"
+          },
+          "colorNote": "Hier ist der Fuß gelb. Die Gehäuseform bleibt für den Farbvergleich gleich."
         }
       ],
       "description": "Bei der orangefarbenen Tylomelania kontrastiert der leuchtende Fuß mit dem langen dunklen Gehäuse. Verschiedene Arten der Gattung sind in der Natur auf unterschiedliche Untergründe spezialisiert.",
@@ -2654,6 +2780,11 @@
             "url": "https://www.garnelen-guemmer.de/tylomelania-sp.-orange",
             "title": "Garnelen Gümmer · Tylomelania Orange",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "GarnelenBob · Fußfarben bei Tylomelania",
+            "url": "https://www.garnelenbob.de/product-page/orange-felsenschnecke-tylomelania-sp-orange",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -2710,6 +2841,19 @@
           "https://www.garnelenhaus.de/wiki/fortpflanzung-bei-tylomelania",
           "https://www.garnelen-guemmer.de/tylomelania-sp.-orange"
         ]
+      },
+      "colorView": {
+        "model": "tylo",
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          420,
+          627,
+          386
+        ],
+        "paired": false
       }
     },
     {
@@ -2730,14 +2874,34 @@
           "name": "CPO Orange",
           "swatches": [
             "#ed6625"
-          ]
+          ],
+          "pigment": {
+            "pattern": "orange",
+            "body": "#f97827",
+            "fin": "#fc8938",
+            "mark": "#a7481e",
+            "eye": "#141414"
+          },
+          "colorNote": "Die Scheren und der Rücken zeigen ein kräftiges Orange."
         },
         {
           "id": "m-002",
           "name": "Natur",
           "swatches": [
             "#ad8558"
-          ]
+          ],
+          "aliases": [
+            "Gestreifter Zwergflusskrebs",
+            "Wildform"
+          ],
+          "pigment": {
+            "pattern": "natural",
+            "body": "#a17b51",
+            "fin": "#be9462",
+            "mark": "#493324",
+            "eye": "#141414"
+          },
+          "colorNote": "Brauntöne, dunkle Sprenkel und ein Längsband prägen diese Beispielzeichnung."
         }
       ],
       "description": "Der leuchtend orange CPO ist eine Zuchtform des Gestreiften Zwergflusskrebses. Die Wildform aus Mexiko ist bräunlich gemustert. Auch tagsüber erkundet der kleine Krebs den Boden und klettert über Wurzeln.",
@@ -2778,6 +2942,11 @@
             "url": "https://www.garnelen-guemmer.de/cpo-cambarellus-patzcuarensis-orange-i-orangener-zwergflusskrebs",
             "title": "Garnelen Gümmer · CPO",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Flowgrow · Orange Zuchtform",
+            "url": "https://www.flowgrow.de/db/shrimp/cambarellus-patzcuarensis-var-orange",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -2862,6 +3031,19 @@
           "https://www.garnelenhaus.de/wiki/cambarellus-patzcuarensis-orange-cpo",
           "https://www.garnelen-guemmer.de/cpo-cambarellus-patzcuarensis-orange-i-orangener-zwergflusskrebs"
         ]
+      },
+      "colorView": {
+        "model": "cray",
+        "sheet": "plates-fans",
+        "width": 1024,
+        "height": 1536,
+        "rect": [
+          0,
+          54,
+          1024,
+          410
+        ],
+        "paired": false
       }
     },
     {
@@ -2883,7 +3065,15 @@
           "name": "Black Molly",
           "swatches": [
             "#202326"
-          ]
+          ],
+          "pigment": {
+            "pattern": "plain",
+            "body": "#22242a",
+            "fin": "#222126",
+            "mark": "#22242a",
+            "eye": "#100f10"
+          },
+          "colorNote": "Auch die Flossen sind dunkel. Im Seitenlicht erkennt man die einzelnen Schuppen."
         },
         {
           "id": "m-002",
@@ -2891,14 +3081,76 @@
           "swatches": [
             "#f3f6fa",
             "#191924"
-          ]
+          ],
+          "aliases": [
+            "Dalmatiner Molly",
+            "Dalmatian"
+          ],
+          "pigment": {
+            "pattern": "dalm",
+            "body": "#e9edf0",
+            "fin": "#d9e3ed",
+            "mark": "#191b21",
+            "eye": "#17120d"
+          },
+          "colorNote": "Schwarze Flecken verteilen sich unregelmäßig auf dem hellen Körper."
         },
         {
           "id": "m-003",
           "name": "Goldmolly",
           "swatches": [
             "#f6b324"
-          ]
+          ],
+          "aliases": [
+            "Gold Molly"
+          ],
+          "pigment": {
+            "pattern": "plain",
+            "body": "#ffb328",
+            "fin": "#fb9524",
+            "mark": "#ffb328",
+            "eye": "#1d140d"
+          },
+          "colorNote": "Der Körper leuchtet goldgelb, die Flossen wirken etwas wärmer."
+        },
+        {
+          "id": "m-004",
+          "name": "Silbermolly",
+          "swatches": [
+            "#dce8f2"
+          ],
+          "aliases": [
+            "Silber Molly",
+            "Silver Molly"
+          ],
+          "pigment": {
+            "pattern": "plain",
+            "body": "#dce8f2",
+            "fin": "#d0dbe2",
+            "mark": "#dce8f2",
+            "eye": "#17161c"
+          },
+          "colorNote": "Ein feiner silbriger Glanz liegt über den hellen Schuppen."
+        },
+        {
+          "id": "m-005",
+          "name": "Gold Dust",
+          "swatches": [
+            "#ffb928",
+            "#191b20"
+          ],
+          "aliases": [
+            "Goldstaub",
+            "Gold Dust Molly"
+          ],
+          "pigment": {
+            "pattern": "dust",
+            "body": "#ffb928",
+            "fin": "#e98124",
+            "mark": "#191b20",
+            "eye": "#180e0c"
+          },
+          "colorNote": "Gold und Schwarz gehen in einem unregelmäßigen Fleckenmuster ineinander über."
         }
       ],
       "description": "Die Wildform des Spitzmaulkärpflings ist silbrig grün. Besonders bekannt ist die samtig schwarze Zuchtform. Beim Beobachten fällt auf, wie häufig die Tiere an Algenbelägen zupfen.",
@@ -2942,6 +3194,16 @@
             "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/black-molly-poecilia-sphenops",
             "title": "Aqua-Spider · Black Molly",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Dehner · Farbformen des Mollys",
+            "url": "https://www.dehner.de/tipps-trends/zoo/aquaristik-terraristik/mollys",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "LiveAquaria · Gold Dust Molly",
+            "url": "https://www.liveaquaria.com/products/gold-dust-molly",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3030,6 +3292,19 @@
           "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
           "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/black-molly-poecilia-sphenops"
         ]
+      },
+      "colorView": {
+        "model": "molly",
+        "sheet": "fish-pairs",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          310,
+          627,
+          278
+        ],
+        "paired": true
       }
     },
     {
@@ -3359,14 +3634,34 @@
           "name": "Bronze",
           "swatches": [
             "#ad7f47"
-          ]
+          ],
+          "pigment": {
+            "pattern": "bronze",
+            "body": "#bd9364",
+            "fin": "#c18c63",
+            "mark": "#38584c",
+            "eye": "#171410"
+          },
+          "colorNote": "Ein dunkles, grünlich schimmerndes Feld hebt sich von der bronzefarbenen Flanke ab."
         },
         {
           "id": "m-002",
           "name": "Albino-Metall",
           "swatches": [
             "#eacbaf"
-          ]
+          ],
+          "aliases": [
+            "Albino Panzerwels",
+            "Albino Metallpanzerwels"
+          ],
+          "pigment": {
+            "pattern": "albino",
+            "body": "#f7d8c0",
+            "fin": "#f3cdaf",
+            "mark": "#f7d8c0",
+            "eye": "#be2634"
+          },
+          "colorNote": "Der blassrosa Körper und die roten Augen fallen besonders im Vergleich mit der Bronzeform auf."
         }
       ],
       "description": "Der Metallpanzerwels sucht mit seinen Barteln im Boden nach Nahrung. Gelegentlich schießt ein Tier zur Oberfläche, schluckt Luft und kehrt direkt zur Gruppe zurück. Panzerwelse können über den Darm zusätzlich Sauerstoff aufnehmen.",
@@ -3405,6 +3700,11 @@
             "url": "https://www.aquarium-guide.de/metallpanzerwels.htm",
             "title": "Aquarium Guide · Metallpanzerwels",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Industries · Bronze und Albino",
+            "url": "https://www.aquariumindustries.com.au/wp-content/uploads/2015/03/Corydoras-Albino-Bronze-Catfish.pdf#page=1",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3494,6 +3794,19 @@
           "https://www.seriouslyfish.com/species/osteogaster-aenea/",
           "https://www.aquarium-guide.de/metallpanzerwels.htm"
         ]
+      },
+      "colorView": {
+        "model": "cory",
+        "sheet": "fish-pairs",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          593,
+          627,
+          312
+        ],
+        "paired": true
       }
     },
     {
@@ -3512,14 +3825,36 @@
           "name": "Honig",
           "swatches": [
             "#edaf3a"
-          ]
+          ],
+          "aliases": [
+            "Honiggurami Gold"
+          ],
+          "pigment": {
+            "pattern": "honey",
+            "body": "#f4aa26",
+            "fin": "#fbc140",
+            "mark": "#ac681b",
+            "eye": "#271909"
+          },
+          "colorNote": "Die goldene Form zeigt gelbe bis orangefarbene Töne. Die Färbung allein reicht zur Geschlechtsbestimmung nicht aus."
         },
         {
           "id": "m-002",
           "name": "Natur-Honig",
           "swatches": [
             "#bd955d"
-          ]
+          ],
+          "aliases": [
+            "Wildfarbe"
+          ],
+          "pigment": {
+            "pattern": "wild",
+            "body": "#df7b26",
+            "fin": "#f8c332",
+            "mark": "#162b3c",
+            "eye": "#161211"
+          },
+          "colorNote": "Das Männchen ist hier in Balzfärbung mit dunkler Kehle dargestellt. Beim Weibchen verläuft ein dunkler Streifen über die Flanke."
         }
       ],
       "description": "Der Honiggurami nimmt an der Wasseroberfläche Luft auf. Sein Labyrinthorgan ermöglicht ihm, den darin enthaltenen Sauerstoff zu nutzen.",
@@ -3555,6 +3890,21 @@
             "url": "https://mobil.aquarium-guide.de/b1_kle_honiggurami.htm",
             "title": "Aquarium Guide · Honiggurami",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Zooplus · Geschlechter und Balzfarben",
+            "url": "https://www.zooplus.de/magazin/aquaristik/fischarten-portraits/honiggurami",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "AQ4Aquaristik · Honiggurami",
+            "url": "https://blog.aq4aquaristik.de/honiggurami-trichogaster-chuna/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Zierfischwelt · Goldform des Honigguramis",
+            "url": "https://www.zierfischwelt24.de/honiggurami-gold",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3620,6 +3970,19 @@
           "https://www.aquariumcoop.com/blogs/aquarium/honey-gourami",
           "https://mobil.aquarium-guide.de/b1_kle_honiggurami.htm"
         ]
+      },
+      "colorView": {
+        "model": "honey",
+        "sheet": "fish-pairs",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          909,
+          627,
+          335
+        ],
+        "paired": true
       }
     },
     {
@@ -3795,21 +4158,86 @@
           "name": "Rot-Posthorn",
           "swatches": [
             "#e74136"
-          ]
+          ],
+          "pigment": {
+            "pattern": "shell",
+            "body": "#dc463b",
+            "fin": "#c54a37",
+            "mark": "#85362a",
+            "eye": "#241713"
+          },
+          "colorNote": "Der rote Körper scheint durch das rötlich braune Gehäuse."
         },
         {
           "id": "m-002",
           "name": "Blau-Posthorn",
           "swatches": [
             "#678cbb"
-          ]
+          ],
+          "pigment": {
+            "pattern": "shell",
+            "body": "#84423f",
+            "fin": "#829fc2",
+            "mark": "#425777",
+            "eye": "#211411"
+          },
+          "colorNote": "Das blaugraue Gehäuse kontrastiert mit dem rotbraunen Fuß."
         },
         {
           "id": "m-003",
           "name": "Rosa-Posthorn",
           "swatches": [
             "#f3a7af"
-          ]
+          ],
+          "aliases": [
+            "Pink"
+          ],
+          "pigment": {
+            "pattern": "shell",
+            "body": "#e7595f",
+            "fin": "#fac5cb",
+            "mark": "#d47683",
+            "eye": "#251617"
+          },
+          "colorNote": "Der rote Körper lässt das helle, durchscheinende Gehäuse rosa wirken."
+        },
+        {
+          "id": "m-004",
+          "name": "Braun-Posthorn",
+          "swatches": [
+            "#72412c",
+            "#502d1c"
+          ],
+          "aliases": [
+            "Braune Posthornschnecke"
+          ],
+          "pigment": {
+            "pattern": "shell",
+            "body": "#72412c",
+            "fin": "#92603c",
+            "mark": "#502d1c",
+            "eye": "#211511"
+          },
+          "colorNote": "Das Gehäuse zeigt warme Brauntöne und eine dunklere Spiralzeichnung."
+        },
+        {
+          "id": "m-005",
+          "name": "Orange-Posthorn",
+          "swatches": [
+            "#f45925",
+            "#ad4120"
+          ],
+          "aliases": [
+            "Orangerot"
+          ],
+          "pigment": {
+            "pattern": "shell",
+            "body": "#f45925",
+            "fin": "#ed8947",
+            "mark": "#ad4120",
+            "eye": "#231417"
+          },
+          "colorNote": "Ein orangefarbenes Gehäuse trifft auf einen kräftig orangeroten Fuß."
         }
       ],
       "description": "Das Gehäuse ist flach wie ein aufgerolltes Posthorn. Neben der bräunlichen Wildform sind verschiedene Farbformen im Umlauf. An Scheiben lassen sich die Schnecken besonders gut beim Abweiden feiner Beläge beobachten.",
@@ -3845,6 +4273,26 @@
             "url": "https://www.wirbellosen-aquarium.de/schnecken/arten/posthornschnecken/amerikanische-posthornschnecke/",
             "title": "Wirbellosen Aquarium · Posthornschnecke",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "AquaPurist · Rote und rosa Posthornschnecken",
+            "url": "https://aquapurist.de/rosa-posthornschnecke/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "AquaPurist · Blaue Posthornschnecke",
+            "url": "https://aquapurist.de/blaue-posthornschnecke/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelen Gümmer · Braune Posthornschnecke",
+            "url": "https://www.garnelen-guemmer.de/braune-posthornschnecke-planorbella-duryi",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "AQ4Aquaristik · Orangerote Posthornschnecken",
+            "url": "https://www.aq4aquaristik.de/wirbellose/posthornschnecken/orange-rote-posthornschnecken-planorbella-duryi-reinigungscrew_266_1561",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3908,6 +4356,19 @@
           "https://www.garnelen-guemmer.de/blaue-posthornschnecke-planorbella-duryi",
           "https://www.wirbellosen-aquarium.de/schnecken/arten/posthornschnecken/amerikanische-posthornschnecke/"
         ]
+      },
+      "colorView": {
+        "model": "ram",
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          627,
+          420,
+          627,
+          386
+        ],
+        "paired": false
       }
     },
     {
@@ -3928,14 +4389,49 @@
           "swatches": [
             "#ecc230",
             "#1c1824"
-          ]
+          ],
+          "pigment": {
+            "pattern": "band",
+            "body": "#aa8b65",
+            "fin": "#f8b92d",
+            "mark": "#272324",
+            "eye": "#171210"
+          },
+          "colorNote": "Breite dunkle Bänder wechseln mit goldgelben Flächen."
         },
         {
           "id": "m-002",
           "name": "Dunkel-Geweih",
           "swatches": [
             "#383230"
-          ]
+          ],
+          "pigment": {
+            "pattern": "band",
+            "body": "#aa8b65",
+            "fin": "#59463b",
+            "mark": "#231c1b",
+            "eye": "#171210"
+          },
+          "colorNote": "Auf dem dunkelbraunen Haus ist die Bänderung nur schwach sichtbar."
+        },
+        {
+          "id": "m-003",
+          "name": "Oliv-Geweih",
+          "swatches": [
+            "#aa8b65",
+            "#433b25"
+          ],
+          "aliases": [
+            "Olivgrün"
+          ],
+          "pigment": {
+            "pattern": "band",
+            "body": "#aa8b65",
+            "fin": "#858444",
+            "mark": "#433b25",
+            "eye": "#171210"
+          },
+          "colorNote": "Das Gehäuse wirkt olivgrün mit dunkleren Bändern. Die Stacheln können bei einzelnen Tieren unterschiedlich ausgeprägt sein."
         }
       ],
       "description": "Die namensgebenden Fortsätze sitzen auf dem Gehäuse. Wächst der neue Gehäuserand im Aquarium glatt weiter, kann der Unterschied zum älteren Teil deutlich sichtbar sein.",
@@ -3971,6 +4467,11 @@
             "url": "https://www.flowgrow.de/db/wirbellose/clithon-sp",
             "title": "Flowgrow · Geweihschnecke",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarienmagazin · Farbspektrum der Geweihschnecken",
+            "url": "https://aquarienmagazin.com/aquarienbewohner/schnecken/kahnschnecken/geweihschnecken/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -4025,6 +4526,19 @@
           "https://www.garnelen-guemmer.de/blog/wirbellose/geweihschnecken-der-hauptartikel",
           "https://www.flowgrow.de/db/wirbellose/clithon-sp"
         ]
+      },
+      "colorView": {
+        "model": "horn",
+        "sheet": "plates-shells",
+        "width": 1254,
+        "height": 1254,
+        "rect": [
+          0,
+          840,
+          627,
+          374
+        ],
+        "paired": false
       }
     },
     {

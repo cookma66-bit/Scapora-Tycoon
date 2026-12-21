@@ -165,19 +165,19 @@ async function draw(canvas,v,sex,m,url){
 // One base per sex, shared by every colour. Limit the full-size cache to two pairs.
 const pairs=new Map();
 async function drawPair(canvas,p,side,m,url){
- const key=JSON.stringify([url,side,m.pigment]);
+ const key=JSON.stringify([url,p.model,p.rect,side,m.pigment]);
  try{
   let bitmap=pairs.get(key);
   if(!bitmap){
    const img=await source(p.sheet,url);
    if(!canvas.isConnected)return;
    if(img.naturalWidth!==p.width||img.naturalHeight!==p.height)throw Error("Bildmaße");
-   const w=p.width/2,h=p.rowHeight;
+   const [left,top,w,h]=p.rect||[0,p.top,p.width/2,p.rowHeight];
    bitmap=raster11(w,h);
    const ctx=bitmap.getContext("2d",{willReadFrequently:true});
-   ctx.drawImage(img,side==="m"?0:w,p.top,w,h,0,0,w,h);
+   ctx.drawImage(img,left+(side==="m"?0:w),top,w,h,0,0,w,h);
    const pixels=ctx.getImageData(0,0,w,h);
-   ctx.putImageData(ScaporaPigment.tint(pixels,side,m.pigment),0,0);
+   ctx.putImageData(p.rect?ScaporaPigment.colorView(pixels,p.model,side,m.pigment):ScaporaPigment.tint(pixels,side,m.pigment),0,0);
    pairs.set(key,bitmap);
    if(pairs.size>4)pairs.delete(pairs.keys().next().value);
   }

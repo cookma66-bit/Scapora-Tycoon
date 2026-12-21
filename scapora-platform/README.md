@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 8).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 9).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -78,3 +78,9 @@ Die Android-Testversion de.ceoka.scapora.atlas.preview051 ist parallel installie
 ## Atlas 0.5.2 · Katalogrevision 8
 
 Dynamische Einfärbung ist die feste Projektentscheidung für neue Farbvarianten in Scapora. Die Vorgabe steht in AGENTS.md. Der Antennenwels verwendet für acht Varianten ein transparentes Bildpaar. Körper, Musterung, Flossen und Augen entstehen beim Anzeigen. Das Vergleichsbild und der Kopfzoom verwenden dieselbe berechnete Ansicht. Die Android-Vorschau de.ceoka.scapora.atlas.preview052 hat eine eigene Merkliste.
+
+## Atlas 0.6.0 · Katalogrevision 9
+
+Neun zusätzliche Profile verwenden dynamische Farben. Beim Zebrabärbling, Molly, Metallpanzerwels und Honiggurami lassen sich beide Geschlechter in jeder dieser Farben nebeneinander oder im Kopfzoom betrachten. Bei vier Schneckenprofilen und dem Zwergflusskrebs gibt es eine gemeinsame Ansicht je Farbform.
+
+Die 37 Profile enthalten 100 sichtbare Einträge. Die alte Zuordnung Dunkelbraun beim Halbgebänderten Dornauge bleibt für existierende Spielstände lesbar. Das Profil verweist auf das Braune Dornauge. Die Android-Vorschau de.ceoka.scapora.atlas.preview060 lässt sich separat installieren und hat eine eigene Merkliste.
