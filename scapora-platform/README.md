@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 11).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 12).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -96,3 +96,9 @@ Android verwendet dieselben Daten. Die Vorschau de.ceoka.scapora.atlas.preview07
 37 Artprofile enthalten 140 sichtbare Farbformen. Guppy, Endler-Guppy, Platy und Schwertträger haben zusammen 36 auswählbare Varianten. Die vorhandenen transparenten Vorlagen beider Geschlechter dienen der Ganzansicht und den Ausschnitten für Afterflosse und Schwanz. Beim Endler-Guppy verwenden alle Varianten dasselbe dezente Weibchen als Vergleich.
 
 Die offline nutzbare Android-Vorschau de.ceoka.scapora.atlas.preview080 hat ihre eigene Merkliste.
+
+## Atlas 0.9.0 · Katalogrevision 12
+
+Die 37 Profile enthalten 160 Farb- und Musteransichten. Für die fünf Garnelenprofile stehen zusammen 46 Ansichten zur Auswahl. Neocaridina, Bienen- und Amanogarnelen lassen sich nach Geschlecht und im Detail vergleichen. Die Detailauswahl zeigt den Kopf oder den Hinterleib. Für die beiden Fächergarnelen gibt es Ausschnitte von Fächern und Panzer.
+
+Bei den Bienengarnelen steht die Zuchtgruppe Taiwan Bees zum Vergleich in einem eigenen Abschnitt. Die natürlichen Farbtöne der Fächergarnelen sind als Beispiele gekennzeichnet. Die Android-Vorschau de.ceoka.scapora.atlas.preview090 hat eine eigene Merkliste und nutzt alle Ansichten offline.

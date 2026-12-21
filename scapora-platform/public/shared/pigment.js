@@ -181,7 +181,91 @@ function ramirezi(image,side,c){
  }
  return image;
 }
+// Colour and detail geometry are evaluated on each unscaled plate.
+function detailCrop(view,side,part){
+ if(view.sheet==="guppies-shrimp"&&[2,4,6].includes(view.row)){
+  if(part==="body")return [65,side==="w"?26:42,214,129];
+  if(part==="head")return [222,14,177,128];
+ }
+ if(view.sheet==="plates-fans"){
+  if(part==="fan")return view.model==="gabon"?[54,137,360,338]:[78,132,325,286];
+  if(part==="shell")return [240,18,628,254];
+ }
+ return finCrop(view,side,part);
+}
+const flank=[[117,106],[139,105],[166,106],[184,106],[204,104],[230,103],[261,98],[283,97],[307,94]];
+function caridina(image,row,side,c){
+ const {width:w,height:h,data:d}=image;
+ const female=side==="w",bee=row===4;
+ const ex=bee?342:female?349:342,ey=bee?(female?61:67):(female?60:72);
+ const b=rgb(c.body),m=rgb(c.mark),style=c.pattern;
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3]||x>397||(x-ex)**2+(y-ey)**2<72)continue;
+  const v=.28*d[p]+.58*d[p+1]+.14*d[p+2];
+  const fringe=1-smooth((x-338)/52);
+  let fill=0,tone=0,light=1,shine=0;
+  if(bee){
+   const u=x+(y-79)*.145+noise(x/11,y/9,7)*3;
+   const band=(at,r)=>smooth((r-Math.abs(u-at))/3);
+   const dot=(at,cy,a,z)=>smooth((1-((u-at)/a)**2-((y-cy)/z)**2)*6);
+   const cy=female?43:67,depth=female?92:54;
+   const head=band(281,34);
+   let color=0;
+   if(style==="bands")color=Math.max(head,band(191,22),band(112,15));
+   if(style==="vband")color=Math.max(head,band(113,14),band(192,28*(1-sat((y-cy)/depth))));
+   if(style==="hino")color=Math.max(head,band(113,13),dot(190,cy+6,21,22));
+   if(style==="mosura")color=Math.max(head*(1-dot(282,cy+14,11,8)),dot(110,cy+29,9,10));
+   if(style==="shadow")color=smooth((u-58)/9);
+   if(style==="line")color=(1-band(196,6))*smooth((u-69)/6);
+   if(style==="panda")color=(1-Math.max(band(220,22),band(132,17),band(312,10)))*smooth((u-70)/8);
+   if(style==="bolt")color=.1+.87*smooth((u-53)/252);
+   tone=1-color;
+   const edges=smooth((y-(female?124:110))/29);
+   fill=fringe*(.98-.56*edges);
+   light=.805+v/1780+(noise(x/6,y/5,79)-.5)*.11;
+   if(style==="snow"||style==="bolt")fill=fringe*(1-.59*edges);
+   shine=Math.max(0,v-172)*.32;
+   if(color>.5)shine+=v*.051;
+  }else{
+   const snow=style==="snow",clear=style==="clear";
+   let dash=0;
+   if(female&&y>=90&&y<=110)for(const [ax,ay] of flank){
+    if(Math.abs(x-ax)<9)dash=Math.max(dash,smooth((1-((x-ax)/8.1)**2-((y-ay)/2.3)**2)*2));
+   }
+   if(clear&&!dash)continue;
+   tone=snow?.07*dash:Math.max(dash,smooth((122-v)/62)*.84);
+   light=snow?.70+v/858:.58+v/390;
+   fill=fringe*(clear?.86*dash:snow?.96:.81)*(1-.55*smooth((y-124)/48));
+   shine=Math.max(0,v-197)*1.25;
+  }
+  for(let k=0;k<3;k++){
+   const col=(b[k]+(m[k]-b[k])*tone)*light+shine;
+   d[p+k]=d[p+k]*(1-fill)+col*fill;
+  }
+ }
+ return image;
+}
+function fanShrimp(image,model,c){
+ if(c.pattern==="native")return image;
+ const {data:d,width:w,height:h}=image,b=rgb(c.body),m=rgb(c.mark),gabon=model==="gabon";
+ const ex=gabon?311:298,ey=gabon?105:102;
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3]||(x-ex)**2+(y-ey)**2<19**2)continue;
+  const v=d[p]*.3+d[p+1]*.6+d[p+2]*.1;
+  const feather=smooth(((gabon?336:308)-x)/70)*smooth((y-120)/60);
+  const amount=.95*(1-feather)*smooth((x-116)/100);
+  if(!amount)continue;
+  const shine=smooth((v-(gabon?116:174))/64);
+  const light=.21+v/(gabon?129:168);
+  for(let k=0;k<3;k++){
+   const color=b[k]*light+(m[k]-b[k]*light)*shine;
+   d[p+k]+=amount*(color-d[p+k]);
+  }
+ }
+ return image;
+}
 function colorView(image,model,side,c){
+ if(model==="bamboo"||model==="gabon")return fanShrimp(image,model,c);
  if(model==="ramirezi")return ramirezi(image,side,c);
  if(model==="neon"||model==="cardinal"||model==="harlequin")return school(image,model,c);
  const {width:w,height:h,data:d}=image;
@@ -374,5 +458,5 @@ function livebearer(image,view,side,c){
  }
  return image;
 }
-root.ScaporaPigment=Object.freeze({tint,colorView,shrimp,livebearer,finCrop});
+root.ScaporaPigment=Object.freeze({tint,colorView,shrimp,livebearer,finCrop,caridina,detailCrop});
 })(typeof globalThis!=="undefined"?globalThis:this);

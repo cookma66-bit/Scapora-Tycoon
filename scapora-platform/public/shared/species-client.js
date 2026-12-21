@@ -5,7 +5,17 @@ const categories=["fish","shrimp","snail","cray","plant"]; // crab requires coor
 const factKeys=["origin","habitat","lifespan","tankDimensions","groupSize","compatibility","sexDifferences","difficulty","zone","specialNotes"];
 // Resolve approved sheet coordinates locally. Older clients ignore new model IDs.
 const frames={"sc-0008":["danio","fish-pairs",1254,1254,[0,24,627,274],true,["gold","leopard","stripe"]],"sc-0015":["nerite","plates-shells",1254,1254,[627,56,627,340],false,["tiger","zebra"]],"sc-0016":["tylo","plates-shells",1254,1254,[0,420,627,386],false,["foot"]],"sc-0017":["cray","plates-fans",1024,1536,[0,54,1024,410],false,["natural","orange"]],"sc-0018":["molly","fish-pairs",1254,1254,[0,310,627,278],true,["dalm","dust","plain"]],"sc-0021":["cory","fish-pairs",1254,1254,[0,593,627,312],true,["albino","bronze"]],"sc-0022":["honey","fish-pairs",1254,1254,[0,909,627,335],true,["honey","wild"]],"sc-0024":["ram","plates-shells",1254,1254,[627,420,627,386],false,["shell"]],"sc-0025":["horn","plates-shells",1254,1254,[0,840,627,374],false,["band"]],"sc-0007":["neon","plates-schools",1086,1448,[0,45,543,280],false,["albino","diamond","gold","original"]],"sc-0027":["cardinal","plates-schools",1086,1448,[543,45,543,280],false,["gold","original"]],"sc-0031":["harlequin","plates-schools",1086,1448,[0,1118,543,275],false,["black","blue","gold","original"]],"sc-0033":["ramirezi","ramirezi",1536,512,[0,0,768,512],true,["black","electric","gold","wild"]]};
+const fanModels={"sc-0035":["bamboo",550,428],"sc-0036":["gabon",1030,494]};
+const shrimpRows={"sc-0002":2,"sc-0013":4,"sc-0014":6};
+function hasShrimpViews(x){
+ const v=x?.illustration?.views?.[0];
+ return !!(v?.sheet==="guppies-shrimp"&&v.row===shrimpRows[x.id]&&x.morphs[0]?.pigment&&x.facts?.sexDifferences?.value);
+}
 function colorView(x){
+ const fan=fanModels[x?.id];
+ if(fan&&x.portrait&&x.morphs[0]?.displayGroup==="tone"){
+  return {model:fan[0],sheet:"plates-fans",width:1024,height:1536,rect:[0,fan[1],1024,fan[2]],paired:false};
+ }
  if(!x?.colorModel)return x?.colorView;
  const f=frames[x.id];
  if(!f||f[0]!==x.colorModel)return;
@@ -57,6 +67,17 @@ function validate(d){
    for(const m of x.morphs){
     const c=m.pigment;
     if(!c||!str(m.colorNote)||!livePlates[x.id][2].includes(c.pattern)||![c.body,c.fin,c.eye,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))throw Error("Ungültige Farbform");
+   }
+  }
+  if((fanModels[x.id]||shrimpRows[x.id]>2)&&x.morphs.some(m=>m.displayGroup!=null||m.pigment!=null)){
+   const fan=fanModels[x.id],v=x.illustration?.views?.[0];
+   if(x.colorModel||x.colorView||x.category!=="shrimp")throw Error("Falsches Garnelenprofil");
+   if(fan&&x.portrait&&(x.portrait.sheet!=="plates-fans"||JSON.stringify(x.portrait.rect)!==JSON.stringify([0,fan[1],1024,fan[2]])))throw Error("Falscher Fächerausschnitt");
+   if(!fan&&x.illustration&&(v?.sheet!=="guppies-shrimp"||v.row!==shrimpRows[x.id]))throw Error("Falsche Garnelenansicht");
+   for(const m of x.morphs){
+    const c=m.pigment,group=m.displayGroup;
+    const patterns=fan?(group==="tone"?["native","tint"]:[]):shrimpRows[x.id]===6?(group==="amano"?["clear","snow","lemon","orange"]:[]):group==="bee"?["bands","snow","vband","hino","mosura"]:group==="shadow"?["bolt","shadow","line","panda"]:[];
+    if(!c||!str(m.colorNote)||!patterns.includes(c.pattern)||![c.body,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))throw Error("Garnelenzeichnung ungültig");
    }
   }
   if(x.id==="sc-0002"&&x.morphs.some(m=>m.pigment!=null)){
@@ -140,5 +161,5 @@ function screen(catalog,id,tank={}){
  if(tank?.liters>0&&tank.lengthCm>0&&tank.depthCm>0&&tank.heightCm>0&&tank.liters>tank.lengthCm*tank.depthCm*tank.heightCm/1000+1)invalid.push("liters");
  return {state:invalid.length?"invalid":outside.length?"outside":missing.length?"incomplete":"within",missing,outside,invalid,approved:false};
 }
-root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph,colorView,hasFinViews};
+root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph,colorView,hasFinViews,hasShrimpViews};
 })(typeof globalThis!=="undefined"?globalThis:this);

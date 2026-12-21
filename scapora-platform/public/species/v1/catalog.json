@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 11,
+  "revision": 12,
   "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
@@ -3141,7 +3141,19 @@
           "swatches": [
             "#d72722",
             "#fff5e7"
-          ]
+          ],
+          "aliases": [
+            "Red Bee",
+            "CRS",
+            "Rote Bienengarnele"
+          ],
+          "colorNote": "Kräftig rote Bänder wechseln mit hellen Abschnitten. Achte beim Hinterleib auf die Breite und den Verlauf der Bänder.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "bands",
+            "body": "#e33324",
+            "mark": "#fff5e9"
+          }
         },
         {
           "id": "m-002",
@@ -3149,21 +3161,55 @@
           "swatches": [
             "#222022",
             "#f8f5e1"
-          ]
+          ],
+          "aliases": [
+            "Black Bee",
+            "CBS",
+            "Schwarze Bienengarnele"
+          ],
+          "colorNote": "Schwarze bis dunkelbraune Bänder liegen auf einem cremeweißen Grund.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "bands",
+            "body": "#202127",
+            "mark": "#fff7e6"
+          }
         },
         {
           "id": "m-003",
           "name": "Taiwan Bee",
           "swatches": [
             "#132138"
-          ]
+          ],
+          "aliases": [
+            "Shadow Bee",
+            "Taiwangarnele",
+            "Black Shadow"
+          ],
+          "colorNote": "Taiwan Bee ist ein Sammelbegriff. Hier siehst du als Beispiel eine sehr dunkel gefärbte Shadow Bee mit einem hellen Schwanzfächer.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "shadow",
+            "body": "#121c2c",
+            "mark": "#d2edff"
+          }
         },
         {
           "id": "m-004",
           "name": "Snow White",
           "swatches": [
             "#f2f4ee"
-          ]
+          ],
+          "aliases": [
+            "Schneewittchen"
+          ],
+          "colorNote": "Der Panzer wirkt milchig weiß. An den Segmentgrenzen ist die Deckfarbe etwas durchscheinender.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "snow",
+            "body": "#f5f2e9",
+            "mark": "#fffefd"
+          }
         },
         {
           "id": "m-005",
@@ -3171,7 +3217,206 @@
           "swatches": [
             "#487ece",
             "#efebe0"
-          ]
+          ],
+          "aliases": [
+            "Bluebolt"
+          ],
+          "colorNote": "Blau schimmert durch die weiße Deckfarbe. In diesem Beispiel ist es am Kopf am kräftigsten.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "bolt",
+            "body": "#2374c4",
+            "mark": "#edf8fa"
+          }
+        },
+        {
+          "id": "m-006",
+          "name": "Red Bee V-Band",
+          "swatches": [
+            "#df3022",
+            "#fff6e8"
+          ],
+          "aliases": [
+            "V Band",
+            "V-Band Red Bee"
+          ],
+          "colorNote": "Das farbige Band auf dem Hinterleib läuft nach unten V-förmig zu.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "vband",
+            "body": "#df3022",
+            "mark": "#fff6e8"
+          }
+        },
+        {
+          "id": "m-007",
+          "name": "Red Bee Hinomaru",
+          "swatches": [
+            "#d72a25",
+            "#fff6e7"
+          ],
+          "aliases": [
+            "Hinomaru Rot",
+            "Red Hinomaru"
+          ],
+          "colorNote": "Auf dem Rücken sitzt ein runder roter Fleck. Er reicht nicht bis zur Unterkante des Panzers.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "hino",
+            "body": "#d72a25",
+            "mark": "#fff6e7"
+          }
+        },
+        {
+          "id": "m-008",
+          "name": "Black Bee Hinomaru",
+          "swatches": [
+            "#22232a",
+            "#fff9ec"
+          ],
+          "aliases": [
+            "Hinomaru Schwarz",
+            "Black Hinomaru"
+          ],
+          "colorNote": "Ein schwarzer Rückenfleck ersetzt das durchgehende Band auf dem Hinterleib.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "hino",
+            "body": "#22232a",
+            "mark": "#fff9ec"
+          }
+        },
+        {
+          "id": "m-009",
+          "name": "Red Bee Mosura",
+          "swatches": [
+            "#d83226",
+            "#fff9eb"
+          ],
+          "aliases": [
+            "Mosura Rot",
+            "Red Mosura"
+          ],
+          "colorNote": "Der Hinterleib ist fast vollständig weiß. Die rote Zeichnung konzentriert sich auf den Kopf.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "mosura",
+            "body": "#d83226",
+            "mark": "#fff9eb"
+          }
+        },
+        {
+          "id": "m-010",
+          "name": "Black Bee Mosura",
+          "swatches": [
+            "#20222b",
+            "#fff8ed"
+          ],
+          "aliases": [
+            "Mosura Schwarz",
+            "Black Mosura"
+          ],
+          "colorNote": "Die dunkle Zeichnung liegt vor allem am Kopf. Hinten kann ein kleiner Restfleck bleiben.",
+          "displayGroup": "bee",
+          "pigment": {
+            "pattern": "mosura",
+            "body": "#20222b",
+            "mark": "#fff8ed"
+          }
+        },
+        {
+          "id": "m-011",
+          "name": "King Kong",
+          "swatches": [
+            "#101820",
+            "#f2faff"
+          ],
+          "aliases": [
+            "Black King Kong",
+            "BKK"
+          ],
+          "colorNote": "Der Körper ist überwiegend schwarz. Eine schmale helle Linie unterbricht den dunklen Hinterleib.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "line",
+            "body": "#101820",
+            "mark": "#f2faff"
+          }
+        },
+        {
+          "id": "m-012",
+          "name": "Panda",
+          "swatches": [
+            "#151b26",
+            "#edf9ff"
+          ],
+          "aliases": [
+            "Black Panda",
+            "Panda Bee"
+          ],
+          "colorNote": "Breite weiße Bänder unterbrechen das tiefe Schwarz. Die Handelsbezeichnung umfasst unterschiedliche Zeichnungen.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "panda",
+            "body": "#151b26",
+            "mark": "#edf9ff"
+          }
+        },
+        {
+          "id": "m-013",
+          "name": "Red Ruby",
+          "swatches": [
+            "#b50f23",
+            "#fff4ea"
+          ],
+          "aliases": [
+            "Ruby Red",
+            "Red Shadow Single Line"
+          ],
+          "colorNote": "Ein schmaler weißer Streifen liegt auf einem dicht rubinrot gefärbten Körper.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "line",
+            "body": "#b50f23",
+            "mark": "#fff4ea"
+          }
+        },
+        {
+          "id": "m-014",
+          "name": "Wine Red",
+          "swatches": [
+            "#97192a",
+            "#fff8ed"
+          ],
+          "aliases": [
+            "Red Wine",
+            "Wine Red Bee"
+          ],
+          "colorNote": "Breite helle Bänder und ein heller Stirnfleck bilden einen Kontrast zum tiefen Weinrot.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "panda",
+            "body": "#97192a",
+            "mark": "#fff8ed"
+          }
+        },
+        {
+          "id": "m-015",
+          "name": "Red Bolt",
+          "swatches": [
+            "#ed7a55",
+            "#fff8f1"
+          ],
+          "aliases": [
+            "Redbolt"
+          ],
+          "colorNote": "Unter dem Weiß scheint ein warmer, rötlich oranger Farbton durch. Der Kopf wirkt hier besonders intensiv.",
+          "displayGroup": "shadow",
+          "pigment": {
+            "pattern": "bolt",
+            "body": "#ed7a55",
+            "mark": "#fff8f1"
+          }
         }
       ],
       "description": "Die Wildform zeigt orange, schwarze und weiße Bereiche. Die Farbintensität kann sich je nach Futter und Wasser verändern.",
@@ -3207,6 +3452,31 @@
             "url": "https://www.shrimpfarm-frankfurt.de/beratung/die-bed%C3%BCrfnisse-von-s%C3%BC%C3%9Fwassergarnelen/caridina-logemanni/",
             "title": "Shrimpfarm Frankfurt · Bienengarnele",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelenhaus · Zeichnungen der Bienengarnelen",
+            "url": "https://www.garnelenhaus.de/wiki/bienengarnelen-grades-der-grade-guide",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Bienengarnele und Taiwan Bee",
+            "url": "https://www.garnelenhaus.de/wiki/bienengarnele-oder-taiwangarnele",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Herkunft der Taiwan Bees",
+            "url": "https://www.garnelenhaus.de/wiki/taiwan-bee-shadow-bee",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Muster der Shadow Bees",
+            "url": "https://www.garnelenhaus.de/wiki/klassische-taiwan-bee-grades",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Red Bolt",
+            "url": "https://www.garnelenhaus.de/wiki/red-bolt",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3283,7 +3553,79 @@
           "name": "Transparent",
           "swatches": [
             "#d2d3c3"
-          ]
+          ],
+          "aliases": [
+            "Wildfarbe",
+            "Natur",
+            "Wildform"
+          ],
+          "colorNote": "In der Ansicht „Hinterleib“ kannst du die Punktreihen des Männchens mit den kurzen Strichen des Weibchens vergleichen.",
+          "displayGroup": "amano",
+          "pigment": {
+            "pattern": "clear",
+            "body": "#b3ad94",
+            "mark": "#472e1c"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Snow",
+          "swatches": [
+            "#fffef6",
+            "#cabdae"
+          ],
+          "aliases": [
+            "Snow White Amano",
+            "Weiße Amanogarnele",
+            "Amano Snow"
+          ],
+          "colorNote": "Die milchweiße Deckfarbe lässt die seitliche Zeichnung fast verschwinden. Vergleiche deshalb auch die Körperform.",
+          "displayGroup": "amano",
+          "pigment": {
+            "pattern": "snow",
+            "body": "#fffef6",
+            "mark": "#cabdae"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Orange",
+          "swatches": [
+            "#f99031",
+            "#9c3d19"
+          ],
+          "aliases": [
+            "Orange Amano",
+            "Amano Orange"
+          ],
+          "colorNote": "Durch den orangefarbenen Panzer schimmert die seitliche Zeichnung. Die Intensität kann sich verändern.",
+          "displayGroup": "amano",
+          "pigment": {
+            "pattern": "orange",
+            "body": "#f99031",
+            "mark": "#9c3d19"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Yellow Lemon",
+          "swatches": [
+            "#fdd844",
+            "#997027"
+          ],
+          "aliases": [
+            "Lemon",
+            "Gelbe Amanogarnele",
+            "Zitronengelb",
+            "Amano Gelb"
+          ],
+          "colorNote": "Ein feiner Gelbton liegt über dem durchscheinenden Körper. Die Zeichnung ist hier nur schwach sichtbar.",
+          "displayGroup": "amano",
+          "pigment": {
+            "pattern": "lemon",
+            "body": "#fdd844",
+            "mark": "#997027"
+          }
         }
       ],
       "description": "Die durchscheinende Amanogarnele trägt Reihen kleiner brauner Flecken. Im Vergleich zu vielen Zwerggarnelen nutzt sie deutlich mehr freien Schwimmraum.",
@@ -3325,6 +3667,21 @@
             "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/zwerggarnelen/amanogarnelen/",
             "title": "Wirbellosen Aquarium · Amanogarnele",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelio · Amanogarnelen im Aquarium",
+            "url": "https://www.garnelio.de/blogs/blog/amanogarnelen-im-aquarium",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Aquarium Glaser · Orange und Snow",
+            "url": "https://www.aquariumglaser.de/fischarchiv/caridina-multidentata-orange-und-snow/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Kölle Zoo · Farbige Amanogarnelen",
+            "url": "https://www.koelle-zoo.at/blog/suesswasser/steckbriefe-fische-garnelen-co./steckbrief-suesswassergarnelen/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -3358,9 +3715,10 @@
           ]
         },
         "sexDifferences": {
-          "value": "Am unteren Hinterleib tragen Weibchen häufig eine Reihe aus länglichen Strichen und Punkten. Männchen zeigen dort meist einzelne Punkte.",
+          "value": "Bei der wildfarbenen Amanogarnele zeigen Männchen seitlich meist einzelne Punkte. Bei Weibchen sind die unteren Flecken oft zu kurzen waagerechten Strichen verlängert. Weibchen haben außerdem einen runderen Hinterleib. Bei hellen Zuchtformen kann das Muster kaum zu erkennen sein.",
           "sourceUrls": [
-            "https://www.garnelenhaus.de/wiki/amanogarnele"
+            "https://www.garnelenhaus.de/wiki/amanogarnele",
+            "https://www.garnelio.de/blogs/blog/amanogarnelen-im-aquarium"
           ]
         },
         "compatibility": {
@@ -6992,7 +7350,71 @@
           "swatches": [
             "#95603d",
             "#f4ddaa"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Über den braun gestreiften Panzer verläuft ein heller Rückenstrich.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "native",
+            "body": "#95603d",
+            "mark": "#f4ddaa"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Beige",
+          "swatches": [
+            "#dab88e",
+            "#fff3cf"
+          ],
+          "aliases": [
+            "Sandfarben"
+          ],
+          "colorNote": "Auf dem sandfarbenen Panzer bleiben die seitlichen Längsstreifen sichtbar.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#dab88e",
+            "mark": "#fff3cf"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Olivgrün",
+          "swatches": [
+            "#80904d",
+            "#f0e2b9"
+          ],
+          "aliases": [
+            "Grün",
+            "Grünlich"
+          ],
+          "colorNote": "Ein olivgrüner Grundton betont die dunkleren Längsstreifen.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#80904d",
+            "mark": "#f0e2b9"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Rotbraun",
+          "swatches": [
+            "#ba542e",
+            "#ffdcaf"
+          ],
+          "aliases": [
+            "Rostrot",
+            "Rötlich"
+          ],
+          "colorNote": "Warme Rot- und Brauntöne ziehen sich vom Kopf bis zum Schwanzfächer.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#ba542e",
+            "mark": "#ffdcaf"
+          }
         }
       ],
       "description": "Die Garnele hält ihre Fächer in die Strömung und streift die eingefangenen Partikel am Mund ab. Oft sitzen mehrere Tiere nebeneinander an einer Wurzel.",
@@ -7034,6 +7456,11 @@
             "url": "https://www.garnelen-guemmer.de/faechergarnele-xl-molukkenfaechergarnele-atyopsis-moluccensis",
             "title": "Garnelen Gümmer · Molukken-Fächergarnele",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Natürliche Farbvarianten",
+            "url": "https://www.aquariumglaser.de/fischarchiv/atyopsis-moluccensis/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -7054,6 +7481,12 @@
           "value": "Die Brauntöne variieren. Der helle Rückenstrich ist besonders bei jungen Tieren gut sichtbar.",
           "sourceUrls": [
             "https://www.wirbellosen-aquarium.de/garnelen/arten/faechergarnelen/molukkenfaechergarnele/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Bei erwachsenen Männchen ist das erste Schreitbeinpaar hinter den Fächern verdickt. Die Färbung allein ist kein verlässliches Merkmal.",
+          "sourceUrls": [
+            "https://www.aquariumglaser.de/fischarchiv/atyopsis-moluccensis/"
           ]
         }
       },
@@ -7118,7 +7551,89 @@
           "swatches": [
             "#618ba1",
             "#91a3ae"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Die blaugraue Grundfarbe lässt die einzelnen Panzersegmente deutlich hervortreten.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "native",
+            "body": "#618ba1",
+            "mark": "#91a3ae"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Hellblau",
+          "swatches": [
+            "#85b9da",
+            "#cee6f4"
+          ],
+          "aliases": [
+            "Eisblau"
+          ],
+          "colorNote": "Helles Blau liegt über dem Panzer und den kräftigen Schreitbeinen.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#85b9da",
+            "mark": "#cee6f4"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Dunkelblau",
+          "swatches": [
+            "#264f8c",
+            "#8eb4d8"
+          ],
+          "aliases": [
+            "Tiefblau"
+          ],
+          "colorNote": "Die helle Fächerzeichnung hebt sich vom tiefblauen Körper ab.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#264f8c",
+            "mark": "#8eb4d8"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Rotbraun",
+          "swatches": [
+            "#9d583e",
+            "#e6ae88"
+          ],
+          "aliases": [
+            "Rostbraun",
+            "Rötlich"
+          ],
+          "colorNote": "Auch ein rostbrauner Farbton kommt bei dieser Art vor.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#9d583e",
+            "mark": "#e6ae88"
+          }
+        },
+        {
+          "id": "m-005",
+          "name": "Weißlich",
+          "swatches": [
+            "#d7d1c5",
+            "#fffef5"
+          ],
+          "aliases": [
+            "Creme",
+            "Weiß"
+          ],
+          "colorNote": "Der helle Panzer zeigt noch graue Schattierungen an den Gelenken.",
+          "displayGroup": "tone",
+          "pigment": {
+            "pattern": "tint",
+            "body": "#d7d1c5",
+            "mark": "#fffef5"
+          }
         }
       ],
       "description": "Trotz ihrer kräftigen Beine lebt die große Garnele vom Filtern feiner Schwebstoffe. Neben blauen kommen auch graue und rötliche Tiere vor.",
@@ -7160,6 +7675,11 @@
             "url": "https://www.garnelen-guemmer.de/blaue-monsterfaechergarnele-gabun-riesenfaechergarnele-atya-gabonensis",
             "title": "Garnelen Gümmer · Blaue Monsterfächergarnele",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "GarnelenTV · Farbvarianten der Gabun-Fächergarnele",
+            "url": "https://garnelentv-shop.de/products/blaue-gabunfaecherhandgarnele-atyagabonensis",
+            "checkedAt": "2026-12-21"
           }
         ]
       },

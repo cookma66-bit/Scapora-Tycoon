@@ -105,6 +105,11 @@ function smallSpecies(v,side,m,img){
   ctx.putImageData(ScaporaPigment.livebearer(pixels,v,side?"w":"m",m.pigment),0,0);
   return cv;
  }
+ if(v.sheet==="guppies-shrimp"&&[4,6].includes(v.row)&&m.pigment){
+  const pixels=ctx.getImageData(0,0,480,220);
+  ctx.putImageData(ScaporaPigment.caridina(pixels,v.row,side?"w":"m",m.pigment),0,0);
+  return cv;
+ }
  if(v.sheet==="guppies-shrimp"&&v.row===2&&m.pigment){
   const pixels=ctx.getImageData(0,0,480,220);
   ctx.putImageData(ScaporaPigment.shrimp(pixels,side?"w":"m",m.pigment),0,0);
@@ -168,7 +173,7 @@ async function draw(canvas,v,sex,m,url){
    painted.set(key,bitmap);
    if(painted.size>22)painted.delete(painted.keys().next().value);
   }
-  const crop=ScaporaPigment.finCrop(v,sex,canvas.dataset.part);
+  const crop=ScaporaPigment.detailCrop(v,sex,canvas.dataset.part);
   const target=canvas.getContext("2d");
   if(crop)target.drawImage(bitmap,...crop,0,0,canvas.width,canvas.height);
   else target.drawImage(bitmap,0,0,canvas.width,canvas.height);
@@ -195,7 +200,8 @@ async function drawPair(canvas,p,side,m,url){
    if(pairs.size>4)pairs.delete(pairs.keys().next().value);
   }
   const w=bitmap.width,h=bitmap.height,zoom=canvas.dataset.zoom==="1";
-  canvas.getContext("2d").drawImage(bitmap,0,zoom?h*.11:0,zoom?w*.43:w,zoom?h*.72:h,0,0,canvas.width,canvas.height);
+  const crop=ScaporaPigment.detailCrop(p,side,canvas.dataset.part)||[0,zoom?h*.11:0,zoom?w*.43:w,zoom?h*.72:h];
+  canvas.getContext("2d").drawImage(bitmap,...crop,0,0,canvas.width,canvas.height);
   canvas.parentNode.classList.add("ready");
  }catch(error){
   if(!canvas.isConnected)return;
