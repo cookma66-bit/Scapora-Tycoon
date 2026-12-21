@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 13,
+  "revision": 14,
   "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
@@ -869,7 +869,63 @@
           "name": "Braun",
           "swatches": [
             "#9d7040"
-          ]
+          ],
+          "pigment": {
+            "body": "#b48453",
+            "mark": "#65301e",
+            "fin": "#9d7958",
+            "eye": "#29201b",
+            "pattern": "natural"
+          },
+          "colorNote": "Achte auf die feinen dunklen Flecken entlang der Windungen."
+        },
+        {
+          "id": "m-002",
+          "name": "Sandbeige",
+          "swatches": [
+            "#e7cda2",
+            "#8c5c37"
+          ],
+          "pigment": {
+            "body": "#e7cda2",
+            "mark": "#8c5c37",
+            "fin": "#a47c5a",
+            "eye": "#29201b",
+            "pattern": "natural"
+          },
+          "colorNote": "Auf dem hellen Gehäuse fallen die braunen Tupfen besonders auf."
+        },
+        {
+          "id": "m-003",
+          "name": "Dunkelbraun",
+          "swatches": [
+            "#694735",
+            "#301e18"
+          ],
+          "pigment": {
+            "body": "#694735",
+            "mark": "#301e18",
+            "fin": "#957258",
+            "eye": "#29201b",
+            "pattern": "natural"
+          },
+          "colorNote": "Auch auf dem dunklen Haus bleibt die feine Struktur der Windungen sichtbar."
+        },
+        {
+          "id": "m-004",
+          "name": "Rotbraun",
+          "swatches": [
+            "#bc603d",
+            "#702e22"
+          ],
+          "pigment": {
+            "body": "#bc603d",
+            "mark": "#702e22",
+            "fin": "#9c7756",
+            "eye": "#29201b",
+            "pattern": "natural"
+          },
+          "colorNote": "Das rötliche Braun betrifft hier das Gehäuse. Der Fuß behält seinen Grundton."
         }
       ],
       "description": "Tagsüber verraten oft nur feine Spuren im Sand, wo sich die Schnecke eingegraben hat. In der Dämmerung kommt sie mit ihrem langen, spitzen Gehäuse zum Vorschein.",
@@ -910,12 +966,12 @@
           {
             "title": "Aquarienmagazin · Melanoides tuberculata",
             "url": "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.garnelen-guemmer.de/turmdeckelschnecke-melanoides-tuberculata",
             "title": "Garnelen Gümmer · Turmdeckelschnecke",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -982,7 +1038,8 @@
           "https://aquarienmagazin.com/aquarienbewohner/schnecken/kronenschnecken/malaiische-turmdeckelschnecke/",
           "https://www.garnelen-guemmer.de/turmdeckelschnecke-melanoides-tuberculata"
         ]
-      }
+      },
+      "detailModel": "trumpet"
     },
     {
       "id": "sc-0004",
@@ -1335,7 +1392,15 @@
           "name": "Silber",
           "swatches": [
             "#b2bfc6"
-          ]
+          ],
+          "pigment": {
+            "body": "#becad1",
+            "mark": "#212328",
+            "fin": "#c9c6ba",
+            "eye": "#b19464",
+            "pattern": "natural"
+          },
+          "colorNote": "Vergleiche von oben die Breite direkt hinter den Brustflossen. In der Seitenansicht erkennst du den Längsstreifen."
         }
       ],
       "description": "Über die silbrige Flanke läuft ein dunkler Streifen. Anders als viele größere Panzerwelse schwimmt der Zwergpanzerwels häufig mit seiner Gruppe im freien Wasser.",
@@ -1368,7 +1433,7 @@
           {
             "title": "Seriously Fish · Gastrodermus pygmaeus",
             "url": "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/corydoras_pygmaeus.htm",
@@ -1463,7 +1528,8 @@
           "https://www.seriouslyfish.com/species/gastrodermus-pygmaeus/",
           "https://www.aquarium-guide.de/corydoras_pygmaeus.htm"
         ]
-      }
+      },
+      "detailModel": "pygmy"
     },
     {
       "id": "sc-0006",
@@ -2880,7 +2946,15 @@
           "swatches": [
             "#a59b78",
             "#453f30"
-          ]
+          ],
+          "pigment": {
+            "body": "#ab9e73",
+            "mark": "#362d24",
+            "fin": "#c6b88c",
+            "eye": "#a98656",
+            "pattern": "natural"
+          },
+          "colorNote": "Vergleiche von oben den Umriss hinter dem Kopf. Ein voller Bauch allein verrät das Geschlecht nicht. Dieses Beispiel steht für die Gattung Otocinclus."
         }
       ],
       "description": "Die kleinen Welse weiden tagsüber Blattflächen, Holz und Scheiben ab. Ein gut gefüllter, leicht gerundeter Bauch hilft einzuschätzen, ob ein Tier genug Nahrung findet.",
@@ -2916,6 +2990,11 @@
             "title": "Practical Fishkeeping · Otocinclus",
             "url": "https://www.practicalfishkeeping.co.uk/features/articles/keeping-otocinclus-catfish-in-the-aquarium",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Avid Aquarist · Geschlechtsmerkmale bei Otocinclus",
+            "url": "https://avidaquarist.com/otocinclus-male-or-female/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -2941,7 +3020,8 @@
         "sexDifferences": {
           "value": "Geschlechtsreife Weibchen sind oft etwas größer und von oben breiter, besonders mit Laichansatz.",
           "sourceUrls": [
-            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish"
+            "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish",
+            "https://avidaquarist.com/otocinclus-male-or-female/"
           ]
         },
         "specialNotes": {
@@ -2970,7 +3050,8 @@
           "https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish",
           "https://www.practicalfishkeeping.co.uk/features/articles/keeping-otocinclus-catfish-in-the-aquarium"
         ]
-      }
+      },
+      "detailModel": "oto"
     },
     {
       "id": "sc-0012",
@@ -2989,7 +3070,15 @@
           "swatches": [
             "#f0aa65",
             "#3e271c"
-          ]
+          ],
+          "pigment": {
+            "body": "#efa44e",
+            "mark": "#382119",
+            "fin": "#dcb77e",
+            "eye": "#c38842",
+            "pattern": "natural"
+          },
+          "colorNote": "Die dunklen Bänder reichen vom Rücken über die Flanken. Der Bauch bleibt überwiegend hell."
         },
         {
           "id": "m-002",
@@ -2998,6 +3087,22 @@
             "#4f3427"
           ],
           "legacyOnly": true
+        },
+        {
+          "id": "m-003",
+          "name": "Hellgelber Grund",
+          "swatches": [
+            "#f8d685",
+            "#493020"
+          ],
+          "pigment": {
+            "body": "#f8d685",
+            "mark": "#493020",
+            "fin": "#ecd5a4",
+            "eye": "#c38842",
+            "pattern": "natural"
+          },
+          "colorNote": "Auf dem hellgelben Grund siehst du die Unterkante der Bänder besonders gut."
         }
       ],
       "description": "Dunkle Querbänder auf hellem Grund sind typisch. Die Zeichnung variiert von Tier zu Tier. Einfarbig braune Dornaugen sind im Atlas separat unter Pangio oblonga zu finden.",
@@ -3030,7 +3135,7 @@
           {
             "title": "Seriously Fish · Pangio semicincta",
             "url": "https://www.seriouslyfish.com/species/pangio-semicincta",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://deltaaquarium.co.uk/product/striped-kuhli-loach/",
@@ -3121,7 +3226,8 @@
           "https://www.seriouslyfish.com/species/pangio-semicincta",
           "https://deltaaquarium.co.uk/product/striped-kuhli-loach/"
         ]
-      }
+      },
+      "detailModel": "saddle"
     },
     {
       "id": "sc-0013",
@@ -4869,10 +4975,40 @@
           "swatches": [
             "#ebe5d6",
             "#2c2d30"
+          ],
+          "pigment": {
+            "body": "#ecd6b6",
+            "mark": "#252326",
+            "fin": "#d3c2a9",
+            "eye": "#b79c66",
+            "pattern": "natural"
+          },
+          "colorNote": "In der Seitenansicht siehst du die typische Augenmaske, die dunkle Rückenflosse und den Fleck an der Schwanzwurzel."
+        },
+        {
+          "id": "m-002",
+          "name": "Snow White",
+          "swatches": [
+            "#f7e6dd",
+            "#eed3c9"
+          ],
+          "pigment": {
+            "body": "#f7e6dd",
+            "mark": "#eed3c9",
+            "fin": "#f7eee5",
+            "eye": "#715444",
+            "pattern": "snow"
+          },
+          "colorNote": "Bei dieser hellen Zuchtform bleiben die Augen dunkel. Die drei markanten schwarzen Flecken der klassischen Form fehlen weitgehend.",
+          "aliases": [
+            "Panda weiß",
+            "Weiß mit schwarzen Augen",
+            "Schneeweiß",
+            "Panda weiss"
           ]
         }
       ],
-      "description": "Eine dunkle Augenmaske, ein Fleck an der Rückenflosse und einer an der Schwanzwurzel prägen die Zeichnung des Panda-Panzerwelses. In der Gruppe durchsuchen die Tiere sandige Flächen nach Futter.",
+      "description": "Eine dunkle Augenmaske, ein Fleck an der Rückenflosse und einer an der Schwanzwurzel prägen die klassische Zeichnung des Panda-Panzerwelses. In der Gruppe durchsuchen die Tiere sandige Flächen nach Futter.",
       "care": {
         "temperatureC": [
           22,
@@ -4907,12 +5043,17 @@
           {
             "title": "Seriously Fish · Hoplisoma panda",
             "url": "https://www.seriouslyfish.com/species/hoplisoma-panda/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/mobil/h3_wel_panda-panzerwels.htm",
             "title": "Aquarium Guide · Panda-Panzerwels",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Zierfischtreff · Panda-Panzerwels Snow White",
+            "url": "https://www.zierfischtreff.de/Corydoras-panda-snow-white-Panda-Panzerwels-Liefergroesse-ca-2-4-cm",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -5000,7 +5141,8 @@
           "https://www.seriouslyfish.com/species/hoplisoma-panda/",
           "https://www.aquarium-guide.de/mobil/h3_wel_panda-panzerwels.htm"
         ]
-      }
+      },
+      "detailModel": "panda"
     },
     {
       "id": "sc-0021",
@@ -5391,7 +5533,31 @@
           "swatches": [
             "#bda889",
             "#19191a"
-          ]
+          ],
+          "pigment": {
+            "body": "#caba89",
+            "mark": "#201e19",
+            "fin": "#d6ceae",
+            "eye": "#a98856",
+            "pattern": "natural"
+          },
+          "colorNote": "Folge dem Längsstreifen bis in die Schwanzflosse. Der Ausschnitt zeigt den Übergang am Schwanzstiel."
+        },
+        {
+          "id": "m-002",
+          "name": "Blasser Streifen",
+          "swatches": [
+            "#caba89",
+            "#897e6c"
+          ],
+          "pigment": {
+            "body": "#caba89",
+            "mark": "#897e6c",
+            "fin": "#d6ceae",
+            "eye": "#a98856",
+            "pattern": "pale"
+          },
+          "colorNote": "Der Streifen kann zum Beispiel bei Stress verblassen. Ein blasser Streifen allein erklärt die Ursache nicht."
         }
       ],
       "description": "Ein dunkler Längsstreifen, die spitze Schnauze und durchsichtige Flossen prägen die schlanke Rüsselbarbe. Junge Tiere weiden unermüdlich Oberflächen ab. Mit zunehmender Größe fressen sie auch gern das Futter ihrer Mitbewohner.",
@@ -5431,7 +5597,7 @@
           {
             "title": "DRTA-Archiv · Siamesische Rüsselbarben",
             "url": "https://www.drta-archiv.de/siamesische-ruesselbarben/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/mobil/w1_kar_siamesische_ruesselbarbe.htm",
@@ -5467,7 +5633,7 @@
           ]
         },
         "sexDifferences": {
-          "value": "Beide Geschlechter sehen einander sehr ähnlich. Weibchen wirken mitunter fülliger.",
+          "value": "Weibchen wirken bisweilen etwas fülliger. Anhand der Färbung oder der Stärke des Längsstreifens lässt sich das Geschlecht nicht zuverlässig bestimmen.",
           "sourceUrls": [
             "https://www.aquariumglaser.de/fischarchiv/neue_namen_altbekannte_fische_haufige_verwechslung_de/"
           ]
@@ -5525,7 +5691,8 @@
           "https://www.drta-archiv.de/siamesische-ruesselbarben/",
           "https://www.aquarium-guide.de/mobil/w1_kar_siamesische_ruesselbarbe.htm"
         ]
-      }
+      },
+      "detailModel": "siam"
     },
     {
       "id": "sc-0024",
@@ -5946,7 +6113,31 @@
           "swatches": [
             "#795341",
             "#43332c"
-          ]
+          ],
+          "pigment": {
+            "body": "#805240",
+            "mark": "#4a3128",
+            "fin": "#b2957a",
+            "eye": "#926c49",
+            "pattern": "natural"
+          },
+          "colorNote": "Vergleiche die Bauchlinie beider Tiere. Der Rücken ist gleichmäßig braun und trägt keine Querbänder."
+        },
+        {
+          "id": "m-002",
+          "name": "Fast schwarz",
+          "swatches": [
+            "#443735",
+            "#201c1a"
+          ],
+          "pigment": {
+            "body": "#443735",
+            "mark": "#201c1a",
+            "fin": "#887767",
+            "eye": "#826449",
+            "pattern": "natural"
+          },
+          "colorNote": "Beim sehr dunklen Beispiel ist der Übergang vom Rücken zum helleren Bauch besonders deutlich."
         }
       ],
       "description": "Diesem schlanken Bodenfisch fehlen die auffälligen Querbänder des Halbgebänderten Dornauges. Unter dem Namen Pangio oblonga werden möglicherweise mehrere nahe verwandte Arten geführt.",
@@ -5979,12 +6170,17 @@
           {
             "title": "Seriously Fish · Pangio oblonga",
             "url": "https://www.seriouslyfish.com/species/pangio-oblonga",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://my-fish.org/my-fishothek/pangio-sp-dornauge/",
             "title": "my-fish · Dornaugen der Gattung Pangio",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Zierfisch Aquarium Austria · Pangio oblonga",
+            "url": "https://zierfische-aquarium.at/product/pangio-oblonga/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -6074,7 +6270,8 @@
           "https://www.seriouslyfish.com/species/pangio-oblonga",
           "https://my-fish.org/my-fishothek/pangio-sp-dornauge/"
         ]
-      }
+      },
+      "detailModel": "plainkuhli"
     },
     {
       "id": "sc-0027",
@@ -7943,7 +8140,31 @@
           "swatches": [
             "#33261e",
             "#e6bc52"
-          ]
+          ],
+          "pigment": {
+            "body": "#edb843",
+            "mark": "#362317",
+            "fin": "#d5b894",
+            "eye": "#3c3023",
+            "pattern": "natural"
+          },
+          "colorNote": "Die gelben und dunklen Bänder laufen um das Gehäuse. Am Kopf ist der lange Sipho gut zu sehen."
+        },
+        {
+          "id": "m-002",
+          "name": "Beige und Braun",
+          "swatches": [
+            "#e5c597",
+            "#623d2a"
+          ],
+          "pigment": {
+            "body": "#e5c597",
+            "mark": "#623d2a",
+            "fin": "#d5b894",
+            "eye": "#3c3023",
+            "pattern": "natural"
+          },
+          "colorNote": "Hier wirken die hellen Bänder sandfarben und die dunklen Bänder braun."
         }
       ],
       "description": "Diese Schnecke jagt andere Schnecken. Wer Posthornschnecken oder Rennschnecken erhalten möchte, sollte sie in einem getrennten Aquarium halten.",
@@ -7973,7 +8194,7 @@
           {
             "title": "Garnelen Gümmer · Anentome helena",
             "url": "https://www.garnelen-guemmer.de/raubschnecke-clea-helena",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "title": "MolluscaBase · Anentome helena",
@@ -7984,6 +8205,11 @@
             "url": "https://garnele-online.de/articles/clea-helena",
             "title": "Garnele Online · Raubschnecke",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Dehner · Raubschnecke",
+            "url": "https://www.dehner.de/tipps-trends/zoo/aquaristik-terraristik/raubschnecke",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -8011,6 +8237,12 @@
           "sourceUrls": [
             "https://www.garnelen-guemmer.de/raubschnecke-clea-helena",
             "https://www.molluscabase.org/aphia.php?p=image&pic=160710"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Männchen und Weibchen lassen sich von außen nicht zuverlässig unterscheiden. Die Gehäusebänder geben keinen Hinweis auf das Geschlecht.",
+          "sourceUrls": [
+            "https://www.dehner.de/tipps-trends/zoo/aquaristik-terraristik/raubschnecke"
           ]
         }
       },
@@ -8043,7 +8275,8 @@
           "https://www.molluscabase.org/aphia.php?p=image&pic=160710",
           "https://garnele-online.de/articles/clea-helena"
         ]
-      }
+      },
+      "detailModel": "assassin"
     }
   ]
 }

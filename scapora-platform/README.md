@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 13).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 14).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -108,3 +108,11 @@ Bei den Bienengarnelen steht die Zuchtgruppe Taiwan Bees zum Vergleich in einem 
 37 Profile enthalten 165 sichtbare Farb- und Musteransichten. Beim Funkensalmler, Perlhuhnbärbling, Moskitobärbling, Mosaikfadenfisch und Diamant-Regenbogenfisch lassen sich beide Geschlechter in der Ganzansicht sowie an Kopf und Flossen vergleichen. Dezent und Kräftig zeigen die natürliche Farbintensität derselben Farbform. Die Auswahl bleibt beim Wechsel des Geschlechts und des Ausschnitts erhalten.
 
 Die Android-Vorschau de.ceoka.scapora.atlas.preview0100 läuft offline und führt eine eigene Merkliste.
+
+## Atlas 0.11.0 · Katalogrevision 14
+
+Alle 37 Profile bieten interaktive Bilder. Die 173 Farb- und Musteransichten zählen auch natürliche Farbtöne und vorübergehende Veränderungen der Zeichnung. Zwergpanzerwels, Panda-Panzerwels und Otocinclus zeigen den Geschlechtervergleich von oben. Die Seitenansicht dient als gemeinsames Artbeispiel. Beim Panda-Panzerwels lässt sich auch die Zuchtform Snow White auswählen. Beide Dornaugen haben eigene Seitenprofile mit Kopf- und Bauchausschnitt.
+
+Die Rüsselbarbe zeigt den Längsstreifen in zwei Zuständen. Bei Turmdeckelschnecke und Raubschnecke gibt es vergrößerte Kopf- und Gehäuseansichten. Für diese drei Profile ist keine Geschlechterauswahl vorgesehen.
+
+Die lokale Android-Vorschau de.ceoka.scapora.atlas.preview0110 enthält alle Vorlagen und hat eine eigene Merkliste.

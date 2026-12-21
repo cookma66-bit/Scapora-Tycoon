@@ -183,6 +183,21 @@ function ramirezi(image,side,c){
 }
 // Colour and detail geometry are evaluated on each unscaled plate.
 function detailCrop(view,side,part){
+ if(view.sheet==="bottom-pairs"){
+  if(view.dorsal&&part==="body")return [65,Math.floor(view.rect[3]/2)-101,293,202];
+  if(part==="head")return [0,38,151,117];
+  if(part==="body")return [86,44,267,108];
+ }
+ if(view.model==="siam"){
+  if(part==="head")return [0,85,175,134];
+  if(part==="tail")return [311,68,201,187];
+ }
+ if(view.model==="trumpet"||view.model==="assassin"){
+  const helena=view.model==="assassin";
+  if(part==="head")return helena?[6,89,253,261]:[29,164,218,162];
+  if(part==="shell")return helena?[202,63,402,218]:[194,16,422,210];
+ }
+ 
  if(view.sheet==="display-pairs"){
   const h=view.rect[3];
   if(part==="head")return [0,Math.round(h*.23),189,Math.round(h*.61)];
@@ -310,7 +325,71 @@ function displayFish(image,model,side,c){
  }
  return image;
 }
+// Eye centres in source pixels. Dorsal views have a second visible eye.
+const detailEyes={
+ pygmy:[[93,113,169,12],[71,112,168,12]],panda:[[92,120,199,15],[70,120,199,15]],oto:[[92,100,183,15],[70,98,184,15]],
+ saddle:[[54,101,0,7],[44,101,0,7]],plainkuhli:[[54,104,0,7],[44,105,0,7]],
+ pygmySide:[[96,168,0,16]],pandaSide:[[107,162,0,15]],otoSide:[[77,152,0,13]],siam:[[73,162,0,12]],
+ trumpet:[[157,262,0,4]],assassin:[[193,238,0,5]]
+};
+function bottomColor(image,model,side,c){
+ const {width:w,height:h,data:d}=image;
+ const b=rgb(c.body),m=rgb(c.mark),f=rgb(c.fin),e=rgb(c.eye);
+ const [cx,cy,other,r]=detailEyes[model][side==="w"?1:0]||detailEyes[model][0];
+ const shell=model==="trumpet"||model==="assassin",loach=model==="saddle"||model==="plainkuhli";
+ const snow=c.pattern==="snow",panda=model==="panda"||model==="pandaSide";
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3])continue;
+  const lum=.3*d[p]+.58*d[p+1]+.12*d[p+2],dy=other?Math.min(Math.abs(y-cy),Math.abs(y-other)):Math.abs(y-cy);
+  const dist=((x-cx)**2+dy**2)/(r*r);
+  if(dist<1.12){
+   const ring=smooth((dist-.34)*4)*(1-smooth((lum-195)/55));
+   for(let i=0;i<3;i++)d[p+i]=lum+ring*(e[i]*.78-lum);
+   continue;
+  }
+  let fin=0,mark=0,light=lum/164;
+  if(shell){
+   const foot=model==="trumpet"?221+.21*Math.max(0,x-214):212+.35*Math.max(0,x-210);
+   fin=Math.max(smooth((y-foot+12)/21),smooth(((model==="trumpet"?173:129)-x)/24));
+   if(model==="assassin"&&x<195&&y<211&&d[p+2]>d[p]*.8)fin=1;
+   mark=smooth((148-lum)/89)*(1-fin);
+   light=.44+.57*lum/156;
+  }else if(loach){
+   fin=Math.max(smooth((x-448)/17),smooth((y-124)/12)*smooth((146-x)/24),smooth((76-y)/15)*smooth((x-290)/40));
+   mark=smooth((126-lum)/59);
+   light=.69+.31*lum/150;
+   if(model==="plainkuhli"){
+    const belly=smooth((lum-107)/66)*.6;
+    fin=Math.max(fin,belly);
+    light+=.17;
+   }
+  }else{
+   if(other){
+    const edge=Math.abs(y-(cy+other)*.5);
+    fin=Math.max(smooth((x-390)/38),smooth((edge-(panda?79:57))/20));
+   }else{
+    fin=Math.max(smooth((x-404)/32),smooth((88-y)/48),smooth((y-207)/25));
+   }
+   mark=smooth(((panda?100:111)-lum)/(panda?51:66));
+   if(panda)fin*=1-mark;
+   if(snow){
+    mark=0;
+    light=.91+.105*lum/155;
+   }else if(c.pattern==="pale"){
+    light=.86+.14*lum/160;
+   }else light=.49+.51*lum/156;
+  }
+  const gloss=smooth((lum-201)/54);
+  for(let i=0;i<3;i++){
+   const tone=b[i]+(m[i]-b[i])*mark;
+   const value=(tone+(f[i]-tone)*fin)*light;
+   d[p+i]=value+(lum-value)*gloss;
+  }
+ }
+ return image;
+}
 function colorView(image,model,side,c){
+ if(Object.hasOwn(detailEyes,model))return bottomColor(image,model,side,c);
  if(Object.hasOwn(displayBounds,model))return displayFish(image,model,side,c);
  if(model==="bamboo"||model==="gabon")return fanShrimp(image,model,c);
  if(model==="ramirezi")return ramirezi(image,side,c);

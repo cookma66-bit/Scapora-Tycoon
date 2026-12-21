@@ -20,17 +20,35 @@ const template=ScaporaSpecies.colorView;
 const fins=ScaporaSpecies.hasFinViews;
 const detailed=x=>fins(x)||ScaporaSpecies.hasShrimpViews(x);
 const fanView=x=>x?.morphs?.[0]?.displayGroup==="tone"&&!!template(x);
-const plateDetail=x=>fanView(x)||!!x?.displayModel;
-const sections=x=>x?.displayModel?{whole:"Ganzansicht",head:"Kopf",fins:"Flossen"}:fanView(x)?{whole:"Ganzansicht",fan:"Fächer",shell:"Panzer"}:ScaporaSpecies.hasShrimpViews(x)?{whole:"Ganzansicht",body:"Hinterleib",head:"Kopf"}:{whole:"Ganzansicht",anal:"Afterflosse",tail:"Schwanz"};
+const plateDetail=x=>fanView(x)||!!x?.displayModel||!!x?.detailModel;
+const activeMorphs=x=>x.morphs.filter(m=>!m.legacyOnly);
+function detailSections(x){
+ const v=template(x);
+ if(v.dorsal)return {whole:"Draufsicht",body:"Körperbreite",side:"Seitenansicht"};
+ if(x.category==="snail")return {whole:"Ganzansicht",head:"Kopf",shell:"Gehäuse"};
+ if(v.model==="siam")return {whole:"Ganzansicht",head:"Kopf",tail:"Schwanz"};
+ return {whole:"Ganzansicht",head:"Kopf",body:"Bauchlinie"};
+}
+function detailChoices(x,button){
+ const options=activeMorphs(x);
+ const link=x.id==="sc-0012"?'<p><a href="#sc-0026">Zum Braunen Dornauge</a></p>':x.id==="sc-0026"?'<p><a href="#sc-0012">Zum Halbgebänderten Dornauge</a></p>':"";
+ if(options.length===1)return "";
+ const panda=x.detailModel==="panda",siam=x.detailModel==="siam";
+ const title=panda?"Farbformen":siam?"Längsstreifen":x.category==="snail"?"Gehäusefarben":"Natürliche Farbtöne";
+ const help=siam?"Die Stärke des Streifens kann sich beim selben Tier ändern.":panda?"Die helle Zuchtform lässt sich auch in der Seitenansicht vergleichen.":"Die Farben zeigen Beispiele für die natürliche Variation innerhalb der Art.";
+ return '<div class="variants pairChoices"><div class="bar"><h2>'+title+'</h2><small>'+options.length+' Ansichten</small></div><p class="notice">'+help+'</p><div class="paint" role="group" aria-label="'+title+'">'+options.map(button).join("")+'</div>'+link+'</div>';
+}
+
+const sections=x=>x?.detailModel?detailSections(x):x?.displayModel?{whole:"Ganzansicht",head:"Kopf",fins:"Flossen"}:fanView(x)?{whole:"Ganzansicht",fan:"Fächer",shell:"Panzer"}:ScaporaSpecies.hasShrimpViews(x)?{whole:"Ganzansicht",body:"Hinterleib",head:"Kopf"}:{whole:"Ganzansicht",anal:"Afterflosse",tail:"Schwanz"};
 const paired=x=>!!(template(x)||x?.morphs?.[0]?.pair||detailed(x));
 const singleView=x=>template(x)?.paired===false;
 function pairImage(x,m,sex,zoom=false,lazy=false){
  if(detailed(x))return sprite(x.illustration.views[0],sex,x,lazy,m,zoom);
- const p=template(x)||x.pigmentation||m.pair,half=p.rect?.[2]||p.width/2,row=p.rect?.[3]||p.rowHeight,left=sex==="m"?0:half;
+ const p=template(x,zoom)||x.pigmentation||m.pair,half=p.rect?.[2]||p.width/2,row=p.rect?.[3]||p.rowHeight,left=sex==="m"?0:half;
  const crop=plateDetail(x)&&ScaporaPigment.detailCrop(p,sex,zoom);
  const head=zoom===true;
  const w=crop?crop[2]:head?half*.43:half,h=crop?crop[3]:head?row*.72:row,top=head?(p.top||0)+row*.11:p.top;
- const label=[x.name,m.displayName||m.name,...(singleView(x)?[]:[sexes[sex]]),head?"Kopfausschnitt":sections(x)[zoom]||"Ganzansicht"].join(" · ");
+ const label=[x.name,m.displayName||m.name,...(singleView(x)||zoom==="side"?[]:[sexes[sex]]),head?"Kopfausschnitt":sections(x)[zoom]||"Ganzansicht"].join(" · ");
  if(template(x)||x.pigmentation){
   const scale=lazy?.42:1;
   return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><canvas role="img" aria-label="'+esc(label)+'" width="'+Math.round(w*scale)+'" height="'+Math.round(h*scale)+'" data-species="'+x.id+'" data-side="'+sex+'" data-color="'+m.id+'" data-zoom="'+Number(head)+'" data-part="'+(plateDetail(x)&&zoom||'whole')+'"></canvas></span>';
@@ -38,8 +56,8 @@ function pairImage(x,m,sex,zoom=false,lazy=false){
  return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><img alt="'+esc(label)+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' src="'+artURL(p.sheet)+'" style="width:'+100*p.width/w+'%;height:'+100*p.height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%"></span>';
 }
 function comparison(x){
- const single=singleView(x);
  const {morph,sex,zoom}=viewState(x);
+ const single=singleView(x)||zoom==="side";
  const shown=sex==="both"?["m","w"]:[sex];
  const images=single?'<div class="portrait">'+pairImage(x,morph,"m",zoom)+'</div>':shown.map(k=>{
   const target=sex==="both"?k:"both";
@@ -50,19 +68,19 @@ function comparison(x){
  const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
  const button=m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.displayName||m.name)+'</button>';
  const grouped=x.id==="sc-0013"&&morph.displayGroup;
- const choices=grouped?[["bee","Bienengarnelen"],["shadow","Taiwan Bees · Caridina sp."]].map(([key,title])=>'<b style="flex-basis:100%;margin-top:8px">'+title+'</b>'+x.morphs.filter(m=>m.displayGroup===key).map(button).join("")).join(""):x.morphs.map(button).join("");
+ const choices=x.detailModel?"":grouped?[["bee","Bienengarnelen"],["shadow","Taiwan Bees · Caridina sp."]].map(([key,title])=>'<b style="flex-basis:100%;margin-top:8px">'+title+'</b>'+x.morphs.filter(m=>m.displayGroup===key).map(button).join("")).join(""):x.morphs.map(button).join("");
  const heading=x.displayModel?"Farbintensität":fanView(x)?"Natürliche Farbtöne":grouped?"Farben und Zeichnungen":"Farbformen";
  const note=x.displayModel?"Die beiden Ansichten zeigen, wie unterschiedlich kräftig die natürliche Färbung ausfallen kann. Beide gehören zur selben Farbform.":fanView(x)?"Die Farbtöne zeigen Beispiele innerhalb der Art. Aus der Farbe lässt sich keine eigene Zuchtlinie ableiten.":grouped?"Taiwan Bees sind eine eigene Zuchtgruppe mit Kreuzungsgeschichte. Sie stehen hier zum Vergleich. Die Muster sind Beispiele und erlauben keine sichere Aussage über Abstammung oder Zuchtgrad.":"";
- return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom&&zoom!=='whole'?'heads':'whole')+'">'+images+'</div>'+(single&&!fanView(x)?'':mode)+
- '<div class="caption" aria-live="polite">'+esc((morph.displayGroup==="shadow"?"Taiwan Bees · ":"")+morph.name+(x.displayModel&&morph.id==="m-001"?" · dezent":""))+'</div><p class="colorNote">'+esc(morph.colorNote||morph.pair?.note)+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait?.credit||x.illustration?.credit)+(template(x)||x.pigmentation||detailed(x)?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
- '<div class="variants pairChoices"><div class="bar"><h2>'+heading+'</h2><small>'+x.morphs.length+(x.displayModel?" Ansichten":" Varianten")+'</small></div>'+(note?'<p class="notice">'+note+'</p>':'')+'<div class="paint" role="group" aria-label="'+heading+'">'+choices+'</div></div>'+
- (single?'':'<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>');
+ return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom&&zoom!=="whole"&&zoom!=="side"?"heads":"whole")+'">'+images+'</div>'+(single&&!plateDetail(x)?'':mode)+
+ '<div class="caption" aria-live="polite">'+esc((morph.displayGroup==="shadow"?"Taiwan Bees · ":"")+morph.name+(x.displayModel&&morph.id==="m-001"?" · dezent":""))+'</div><p class="colorNote">'+esc((zoom==="side"?"Seitenansicht als Artbeispiel. Für den Geschlechtervergleich wähle die Draufsicht. ": "")+(morph.colorNote||morph.pair?.note||""))+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait?.credit||x.illustration?.credit)+(template(x)||x.pigmentation||detailed(x)?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
+ (x.detailModel?detailChoices(x,button):'<div class="variants pairChoices"><div class="bar"><h2>'+heading+'</h2><small>'+x.morphs.length+(x.displayModel?" Ansichten":" Varianten")+'</small></div>'+(note?'<p class="notice">'+note+'</p>':'')+'<div class="paint" role="group" aria-label="'+heading+'">'+choices+'</div></div>')+
+ (singleView(x)?'':'<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>');
 }
 function viewState(x){
  const [,id,s,mid]=location.hash.slice(1).split("/");
  if(detailed(x)||plateDetail(x)){
   const part=location.hash.split("/")[4];
-  return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:plateDetail(x)?{id:"pair"}:x.illustration.views[0],sex:fanView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:Object.hasOwn(sections(x),part)?part:"whole"};
+  return {morph:activeMorphs(x).find(m=>m.id===mid)||defaultMorph(x),view:plateDetail(x)?{id:"pair"}:x.illustration.views[0],sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:Object.hasOwn(sections(x),part)?part:"whole"};
  }
  if(paired(x))return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:{id:"pair"},sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:!singleView(x)&&location.hash.split("/")[4]==="head"};
  const views=x.illustration.views;
@@ -83,7 +101,7 @@ function paint(root){
   const {species,form,side,color}=canvas.dataset,x=data.species.find(s=>s.id===species);
   const m=x.morphs.find(m=>m.id===color);
   if(template(x)||x.pigmentation){
-   const p=template(x)||x.pigmentation;
+   const p=template(x,canvas.dataset.part)||x.pigmentation;
    AtlasColors.drawPair(canvas,p,side,m,artURL(p.sheet));continue;
   }
   const v=x.illustration.views.find(v=>v.id===form);
@@ -177,7 +195,7 @@ function card(x){
  const q=$("query").value.trim().toLowerCase();
  const views=x.illustration?.views||[];
  const view=views.find(v=>v.id===q||v.name?.toLowerCase()===q)||views.find(v=>v.name?.toLowerCase().includes(q)||v.group?.toLowerCase().includes(q))||views[0];
- const preview=im?photo(im,x.name):paired(x)?'<span class="thumbnail plate">'+pairImage(x,defaultMorph(x),"m",false,true)+'<span class="tag">'+(fanView(x)?'Farbtöne':singleView(x)?'Farbformen':'♂ / ♀ vergleichen')+'</span></span>':view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
+ const preview=im?photo(im,x.name):paired(x)?'<span class="thumbnail plate">'+pairImage(x,defaultMorph(x),"m",template(x)?.dorsal?"side":false,true)+'<span class="tag">'+(x.detailModel&&singleView(x)?'Details':fanView(x)?'Farbtöne':singleView(x)?'Farbformen':'♂ / ♀ vergleichen')+'</span></span>':view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
  const link="#"+x.id+(paired(x)&&q?(detailed(x)?"/standard/both/":"/pair/both/")+defaultMorph(x).id:view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
  return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
 }
@@ -246,8 +264,8 @@ $("profile").addEventListener("click",e=>{
  const part=choice.partView||zoom;
  const suffix=detailed(x)||plateDetail(x)?(part==="whole"?"":"/"+part):paired(x)&&(toggled?!zoom:zoom)?"/head":"";
  history.replaceState(history.state,"","#"+[x.id,choice.form||view.id,choice.portrait||choice.sex||sex,choice.morph||morph.id].join("/")+suffix);
- const galleryEl=$("gallery"), scroll=galleryEl.querySelector(".paint").scrollTop;
- galleryEl.innerHTML=gallery(x);paint(galleryEl);galleryEl.querySelector(".paint").scrollTop=scroll;
+ const galleryEl=$("gallery"), scroll=galleryEl.querySelector(".paint")?.scrollTop||0;
+ galleryEl.innerHTML=gallery(x);paint(galleryEl);const palette=galleryEl.querySelector(".paint");if(palette)palette.scrollTop=scroll;
  const selector=choice.partView?"[data-part-view]":choice.morph?"[data-morph]":choice.form?"[data-form]":"[data-sex]";
  galleryEl.querySelector(toggled?"[data-zoom]":selector+'[aria-pressed="true"]').focus({preventScroll:true});
  if(galleryEl.getBoundingClientRect().top<0)galleryEl.scrollIntoView({block:"start"});
