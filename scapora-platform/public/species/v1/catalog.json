@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 12,
+  "revision": 13,
   "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
@@ -6265,7 +6265,40 @@
           "swatches": [
             "#ea6928",
             "#f5ac48"
-          ]
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Dezent",
+          "pigment": {
+            "body": "#dc7633",
+            "fin": "#e89a45",
+            "bodyW": "#e89549",
+            "finW": "#edae68",
+            "mark": "#f9bc73",
+            "eye": "#e99b40",
+            "pattern": "normal"
+          },
+          "colorNote": "Achte auf die Bauchlinie zwischen Brust- und Afterflosse."
+        },
+        {
+          "id": "m-002",
+          "name": "Glutorange · kräftig",
+          "swatches": [
+            "#fa5112",
+            "#ff7d19",
+            "#ff9c42"
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Kräftig",
+          "pigment": {
+            "body": "#fa5112",
+            "fin": "#ff7d19",
+            "bodyW": "#f77e26",
+            "finW": "#ff9c42",
+            "mark": "#f9bc73",
+            "eye": "#e99b40",
+            "pattern": "intense"
+          },
+          "colorNote": "Achte auf die Bauchlinie zwischen Brust- und Afterflosse."
         }
       ],
       "description": "Zwischen Pflanzen fällt der kleine Salmler durch seine orange Färbung auf. In einer größeren Gruppe trauen sich die Tiere häufiger ins freie Wasser.",
@@ -6303,7 +6336,7 @@
           {
             "url": "https://www.fischologie.de/Residents/Funkensalmler.html",
             "title": "Fischologie · Funkensalmler",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -6327,9 +6360,9 @@
           ]
         },
         "sexDifferences": {
-          "value": "Männchen werden zur Balz farbintensiver. Reife Weibchen sind rundlicher.",
+          "value": "Ausgewachsene Weibchen wirken in der Bauchpartie meist runder. Männchen zeigen oft ein kräftigeres Orange. Vergleiche möglichst mehrere gleich alte Tiere.",
           "sourceUrls": [
-            "https://www.seriouslyfish.com/species/hyphessobrycon-amandae"
+            "https://www.fischologie.de/Residents/Funkensalmler.html"
           ]
         }
       },
@@ -6377,7 +6410,8 @@
           "https://www.seriouslyfish.com/species/hyphessobrycon-amandae",
           "https://www.fischologie.de/Residents/Funkensalmler.html"
         ]
-      }
+      },
+      "displayModel": "ember"
     },
     {
       "id": "sc-0029",
@@ -6398,7 +6432,40 @@
             "#303f55",
             "#f8dc9c",
             "#e24d32"
-          ]
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Dezent",
+          "pigment": {
+            "body": "#567592",
+            "fin": "#d7613d",
+            "bodyW": "#74968a",
+            "finW": "#e49a58",
+            "mark": "#ffe1a2",
+            "eye": "#e8c599",
+            "pattern": "normal"
+          },
+          "colorNote": "In der Flossenansicht siehst du die Bänder der Schwanzflosse und die hellen Punkte auf der Flanke."
+        },
+        {
+          "id": "m-002",
+          "name": "Perlenzeichnung · kräftig",
+          "swatches": [
+            "#29528a",
+            "#ff3518",
+            "#ff8338"
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Kräftig",
+          "pigment": {
+            "body": "#29528a",
+            "fin": "#ff3518",
+            "bodyW": "#598e86",
+            "finW": "#ff8338",
+            "mark": "#ffe1a2",
+            "eye": "#e8c599",
+            "pattern": "intense"
+          },
+          "colorNote": "In der Flossenansicht siehst du die Bänder der Schwanzflosse und die hellen Punkte auf der Flanke."
         }
       ],
       "description": "Helle Punkte auf dunklem Körper und rot gezeichnete Flossen machen den Perlhuhnbärbling gut erkennbar. Rivalisierende Männchen zeigen bei ihren Auseinandersetzungen besonders viel Rot.",
@@ -6431,7 +6498,7 @@
           {
             "title": "Seriously Fish · Danio margaritatus",
             "url": "https://www.seriouslyfish.com/species/danio-margaritatus/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/perlhuhnbaerbling.htm",
@@ -6460,7 +6527,7 @@
           ]
         },
         "sexDifferences": {
-          "value": "Beim Männchen ist das Rot in den Flossen meist kräftiger. Weibchen wirken fülliger.",
+          "value": "Beim Männchen heben sich rote und schwarze Streifen in den Flossen vom stahlblauen Körper ab. Weibchen sind oft rundlicher, mit blaugrüner Grundfarbe und dezenterem Orange in den Flossen.",
           "sourceUrls": [
             "https://www.seriouslyfish.com/species/danio-margaritatus/"
           ]
@@ -6510,7 +6577,8 @@
           "https://www.seriouslyfish.com/species/danio-margaritatus/",
           "https://www.aquarium-guide.de/perlhuhnbaerbling.htm"
         ]
-      }
+      },
+      "displayModel": "galaxy"
     },
     {
       "id": "sc-0030",
@@ -6531,7 +6599,40 @@
           "swatches": [
             "#df3e31",
             "#213542"
-          ]
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Dezent",
+          "pigment": {
+            "body": "#df5b45",
+            "fin": "#dc7147",
+            "bodyW": "#d98168",
+            "finW": "#e99870",
+            "mark": "#243847",
+            "eye": "#f09255",
+            "pattern": "normal"
+          },
+          "colorNote": "Vergleiche das Rot oberhalb und unterhalb des dunklen Längsbands."
+        },
+        {
+          "id": "m-002",
+          "name": "Rot mit Längsband · kräftig",
+          "swatches": [
+            "#ff2414",
+            "#ff4323",
+            "#ff7051"
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Kräftig",
+          "pigment": {
+            "body": "#ff2414",
+            "fin": "#ff4323",
+            "bodyW": "#f4583c",
+            "finW": "#ff7051",
+            "mark": "#243847",
+            "eye": "#f09255",
+            "pattern": "intense"
+          },
+          "colorNote": "Vergleiche das Rot oberhalb und unterhalb des dunklen Längsbands."
         }
       ],
       "description": "Der winzige Bärbling trägt einen dunklen Längsstreifen auf rotem Grund. Zur Laichzeit verteidigen einzelne Männchen vorübergehend kleine Bereiche.",
@@ -6564,7 +6665,7 @@
           {
             "title": "Seriously Fish · Boraras brigittae",
             "url": "https://www.seriouslyfish.com/species/boraras-brigittae/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/h8_kar_moskito-rasbora.htm",
@@ -6594,6 +6695,12 @@
         },
         "specialNotes": {
           "value": "Beim ähnlichen Boraras urophthalmoides sitzt am Schwanzstiel ein deutlicher dunkler Fleck.",
+          "sourceUrls": [
+            "https://www.seriouslyfish.com/species/boraras-brigittae/"
+          ]
+        },
+        "sexDifferences": {
+          "value": "Geschlechtsreife Weibchen sind häufig etwas größer und am Bauch runder. Männchen können ein intensiveres Rot zeigen. Die Farbe allein reicht für eine sichere Zuordnung nicht aus.",
           "sourceUrls": [
             "https://www.seriouslyfish.com/species/boraras-brigittae/"
           ]
@@ -6647,7 +6754,8 @@
           "https://www.seriouslyfish.com/species/boraras-brigittae/",
           "https://www.aquarium-guide.de/h8_kar_moskito-rasbora.htm"
         ]
-      }
+      },
+      "displayModel": "chili"
     },
     {
       "id": "sc-0031",
@@ -6870,7 +6978,40 @@
             "#b9a98e",
             "#f9ead1",
             "#ca6030"
-          ]
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Dezent",
+          "pigment": {
+            "body": "#ac997d",
+            "fin": "#d97441",
+            "bodyW": "#b6a68e",
+            "finW": "#c4a986",
+            "mark": "#fff4d8",
+            "eye": "#edac5b",
+            "pattern": "normal"
+          },
+          "colorNote": "Unter „Kopf“ kannst du die Kehle vergleichen. Unter „Flossen“ erkennst du die Spitzen der Rücken- und Afterflosse."
+        },
+        {
+          "id": "m-002",
+          "name": "Perlmuster · kräftig",
+          "swatches": [
+            "#b5976e",
+            "#fe4c15",
+            "#e6b57d"
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Kräftig",
+          "pigment": {
+            "body": "#b5976e",
+            "fin": "#fe4c15",
+            "bodyW": "#c4ae87",
+            "finW": "#e6b57d",
+            "mark": "#fff4d8",
+            "eye": "#edac5b",
+            "pattern": "intense"
+          },
+          "colorNote": "Unter „Kopf“ kannst du die Kehle vergleichen. Unter „Flossen“ erkennst du die Spitzen der Rücken- und Afterflosse."
         }
       ],
       "description": "Die hellen Punkte auf Körper und Flossen erinnern an Perlen. Die langen Bauchflossen dienen dem Paar bei der Balz als Tastorgane.",
@@ -6900,7 +7041,7 @@
           {
             "title": "Seriously Fish · Trichopodus leerii",
             "url": "https://www.seriouslyfish.com/species/trichopodus-leerii/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "title": "Flowgrow · Trichopodus leerii",
@@ -6934,7 +7075,7 @@
           ]
         },
         "sexDifferences": {
-          "value": "Reife Männchen zeigen eine orange bis rote Kehle und verlängerte Rücken- und Afterflossen.",
+          "value": "Bei ausgewachsenen Männchen fällt die orange bis rote Kehle auf. Rücken- und Afterflosse sind länger ausgezogen. Weibchen wirken meist fülliger, ihre Kehle bleibt blasser.",
           "sourceUrls": [
             "https://www.seriouslyfish.com/species/trichopodus-leerii/"
           ]
@@ -6985,7 +7126,8 @@
           "https://www.flowgrow.de/db/fische/trichogaster-leerii",
           "https://www.aquarium-guide.de/lab_mosaikfadenfisch.htm"
         ]
-      }
+      },
+      "displayModel": "pearl"
     },
     {
       "id": "sc-0033",
@@ -7219,7 +7361,40 @@
           "swatches": [
             "#48a9c5",
             "#dc5440"
-          ]
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Dezent",
+          "pigment": {
+            "body": "#64a9c5",
+            "fin": "#d75741",
+            "bodyW": "#8db9c1",
+            "finW": "#e0a444",
+            "mark": "#cdecff",
+            "eye": "#d3bc85",
+            "pattern": "normal"
+          },
+          "colorNote": "Vergleiche die Farbe der Schwanzflosse und die Höhe des Rückens in der Ganzansicht."
+        },
+        {
+          "id": "m-002",
+          "name": "Blau mit farbigem Flossensaum · kräftig",
+          "swatches": [
+            "#229cde",
+            "#ff3022",
+            "#ffb221"
+          ],
+          "displayGroup": "intensity",
+          "displayName": "Kräftig",
+          "pigment": {
+            "body": "#229cde",
+            "fin": "#ff3022",
+            "bodyW": "#56b6ce",
+            "finW": "#ffb221",
+            "mark": "#cdecff",
+            "eye": "#d3bc85",
+            "pattern": "intense"
+          },
+          "colorNote": "Vergleiche die Farbe der Schwanzflosse und die Höhe des Rückens in der Ganzansicht."
         }
       ],
       "description": "Der Körper schimmert beim Wenden blau. In einer gemischten Gruppe fallen die unterschiedlich gefärbten Flossensäume besonders auf.",
@@ -7249,7 +7424,7 @@
           {
             "title": "Maidenhead Aquatics · Melanotaenia praecox",
             "url": "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "title": "Flowgrow · Melanotaenia praecox",
@@ -7283,7 +7458,7 @@
           ]
         },
         "sexDifferences": {
-          "value": "Männchen werden mit dem Alter hochrückiger und tragen eher rote Flossen. Die der Weibchen sind oft gelb bis orange mit silbrigem Rand.",
+          "value": "Ältere Männchen werden meist hochrückiger und zeigen rote Flossen. Die Flossen der Weibchen sind häufig gelb bis orange und können einen silbrigen Rand tragen.",
           "sourceUrls": [
             "https://www.fishkeeper.co.uk/fish/freshwater/rainbow-fish/dwarf-neon-rainbowfish"
           ]
@@ -7330,7 +7505,8 @@
           "https://www.flowgrow.de/db/fische/melanotaenia-praecox",
           "https://www.aquarium-guide.de/diamant-regenbogenfisch.htm"
         ]
-      }
+      },
+      "displayModel": "rainbow"
     },
     {
       "id": "sc-0035",

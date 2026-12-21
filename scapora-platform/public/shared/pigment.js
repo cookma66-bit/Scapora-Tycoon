@@ -183,6 +183,12 @@ function ramirezi(image,side,c){
 }
 // Colour and detail geometry are evaluated on each unscaled plate.
 function detailCrop(view,side,part){
+ if(view.sheet==="display-pairs"){
+  const h=view.rect[3];
+  if(part==="head")return [0,Math.round(h*.23),189,Math.round(h*.61)];
+  if(part==="fins")return [184,0,328,h];
+  return null;
+ }
  if(view.sheet==="guppies-shrimp"&&[2,4,6].includes(view.row)){
   if(part==="body")return [65,side==="w"?26:42,214,129];
   if(part==="head")return [222,14,177,128];
@@ -264,7 +270,48 @@ function fanShrimp(image,model,c){
  }
  return image;
 }
+// Eye centres and fin edges in the original transparent plate, left and right.
+const displayBounds={
+ ember:[[87,142,18,390,95,193],[64,143,18,358,92,207]],
+ galaxy:[[80,143,17,391,91,188],[60,136,18,359,86,208]],
+ chili:[[89,134,18,387,94,172],[66,134,18,360,87,195]],
+ pearl:[[72,143,18,390,68,227],[64,147,18,380,75,225]],
+ rainbow:[[78,164,17,391,74,236],[65,168,17,382,97,217]]
+};
+function displayFish(image,model,side,c){
+ const {width:w,height:h,data:d}=image,female=side==="w";
+ const [cx,cy,r,tail,back,belly]=displayBounds[model][+female];
+ const b=rgb(female?c.bodyW:c.body),f=rgb(female?c.finW:c.fin),m=rgb(c.mark),e=rgb(c.eye);
+ const pearl=model==="pearl",rainbow=model==="rainbow",dots=pearl||model==="galaxy";
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3])continue;
+  const lum=.3*d[p]+.58*d[p+1]+.12*d[p+2];
+  const eye=((x-cx)**2+(y-cy)**2)/(r*r);
+  if(eye<1.04){
+   const ring=smooth((eye-.28)*5)*(1-smooth((lum-195)/50));
+   for(let i=0;i<3;i++)d[p+i]=lum*(1+ring*(e[i]/160-1));
+   continue;
+  }
+  const along=(x-cx)/(tail-cx),edge=(along-.43)**2;
+  const dorsal=smooth((back+edge*128+7-y)/15)*smooth((along-.2)*8);
+  const lower=smooth((y-belly+edge*130+7)/16)*smooth((along-.27)*10);
+  let fin=Math.max(smooth((x-tail+10)/24),dorsal,lower);
+  if(pearl)fin=Math.max(.5*fin,smooth((y-cy+1)/50)*smooth((.8-along)*1.6));
+  const fleck=dots?smooth((lum-(pearl?154:133))/61)*(pearl?1:1-fin):0;
+  const band=pearl||model==="chili"?smooth((99-lum)/60)*(1-smooth((Math.abs(y-cy)-9)/17)):0;
+  const mark=Math.max(fleck,band);
+  const silver=smooth((lum-188)/68)*.83;
+  const light=(rainbow?.91:.98)*(lum/155)**1.11;
+  for(let i=0;i<3;i++){
+   const base=b[i]+(f[i]-b[i])*fin;
+   const tone=band>0&&pearl?lum*.58:(base+(m[i]-base)*mark)*light;
+   d[p+i]=tone+(lum-tone)*silver;
+  }
+ }
+ return image;
+}
 function colorView(image,model,side,c){
+ if(Object.hasOwn(displayBounds,model))return displayFish(image,model,side,c);
  if(model==="bamboo"||model==="gabon")return fanShrimp(image,model,c);
  if(model==="ramirezi")return ramirezi(image,side,c);
  if(model==="neon"||model==="cardinal"||model==="harlequin")return school(image,model,c);

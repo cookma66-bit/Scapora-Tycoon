@@ -11,7 +11,10 @@ function hasShrimpViews(x){
  const v=x?.illustration?.views?.[0];
  return !!(v?.sheet==="guppies-shrimp"&&v.row===shrimpRows[x.id]&&x.morphs[0]?.pigment&&x.facts?.sexDifferences?.value);
 }
+const displayPlates={"sc-0028":["ember",30,266],"sc-0029":["galaxy",310,260],"sc-0030":["chili",575,250],"sc-0032":["pearl",830,320],"sc-0034":["rainbow",1160,310]};
 function colorView(x){
+ const plate=displayPlates[x?.id];
+ if(plate&&plate[0]===x.displayModel)return {model:plate[0],sheet:"display-pairs",width:1024,height:1536,rect:[0,plate[1],512,plate[2]],paired:true};
  const fan=fanModels[x?.id];
  if(fan&&x.portrait&&x.morphs[0]?.displayGroup==="tone"){
   return {model:fan[0],sheet:"plates-fans",width:1024,height:1536,rect:[0,fan[1],1024,fan[2]],paired:false};
@@ -84,6 +87,12 @@ function validate(d){
    for(const m of x.morphs){
     const c=m.pigment;
     if(!c||!str(m.colorNote)||!["wild","solid","fire","rili","blueRili","stripe"].includes(c.pattern)||![c.body,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v))||!Number.isFinite(c.opacity)||c.opacity<0||c.opacity>1)throw Error("Ungültige Garnelenfarbe");
+   }
+  }
+  if(x.displayModel!=null||x.morphs.some(m=>m.displayGroup==="intensity")){
+   if(!str(x.displayModel,30)||displayPlates[x.id]?.[0]!==x.displayModel||x.category!=="fish"||!x.portrait||x.colorView||x.colorModel||pairs.length||x.illustration||x.pigmentation||!str(x.facts?.sexDifferences?.value)||x.morphs.length!==2)throw Error("Fischvergleich unvollständig");
+   for(const [i,m] of x.morphs.entries()){
+    if(m.displayGroup!=="intensity"||!str(m.displayName,50)||!str(m.colorNote)||m.pigment?.pattern!==(i?"intense":"normal")||!["body","bodyW","fin","finW","eye","mark"].every(key=>/^#[a-f0-9]{6}$/i.test(m.pigment[key])))throw Error("Farbintensität ungültig");
    }
   }
   if(x.colorModel!=null&&(!str(x.colorModel,40)||x.colorView!=null||!colorView(x)))throw Error("Unbekanntes Farbmodell");
