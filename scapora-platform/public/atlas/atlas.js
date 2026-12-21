@@ -17,9 +17,12 @@ function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 const stateName=x=>({draft:"Entwurf",partial:"Teilweise geprüft",verified:"Geprüft"})[x.review.status];
 const active=()=>data?.species.find(x=>x.id===location.hash.slice(1).split("/")[0]);
 const template=ScaporaSpecies.colorView;
-const paired=x=>!!(template(x)||x?.morphs?.[0]?.pair);
+const fins=ScaporaSpecies.hasFinViews;
+const sections={whole:"Ganzansicht",anal:"Afterflosse",tail:"Schwanz"};
+const paired=x=>!!(template(x)||x?.morphs?.[0]?.pair||fins(x));
 const singleView=x=>template(x)?.paired===false;
 function pairImage(x,m,sex,zoom=false,lazy=false){
+ if(fins(x))return sprite(x.illustration.views[0],sex,x,lazy,m,zoom);
  const p=template(x)||x.pigmentation||m.pair,half=p.rect?.[2]||p.width/2,row=p.rect?.[3]||p.rowHeight,left=sex==="m"?0:half;
  const w=zoom?half*.43:half,h=zoom?row*.72:row,top=zoom?(p.top||0)+row*.11:p.top;
  const label=[x.name,m.name,...(singleView(x)?[]:[sexes[sex]]),zoom?"Kopfausschnitt":"Ganzansicht"].join(" · ");
@@ -38,16 +41,20 @@ function comparison(x){
   const label=target==="both"?"Beide vergleichen":sexes[k]+" einzeln anzeigen";
   return '<button class="portrait" data-portrait="'+target+'" aria-label="'+label+'">'+pairImage(x,morph,k,zoom)+'<span>'+sexes[k]+'</span></button>';
  }).join("");
- const mode='<button class="headToggle" data-zoom aria-pressed="'+zoom+'">'+(zoom?'Ganzes Tier zeigen':'Kopf vergrößern')+'</button>';
+ const mode=fins(x)?'<div class="choices" role="group" aria-label="Bildausschnitt">'+Object.entries(sections).map(([k,label])=>'<button data-part-view="'+k+'" aria-pressed="'+(k===zoom)+'">'+label+'</button>').join("")+'</div>':'<button class="headToggle" data-zoom aria-pressed="'+zoom+'">'+(zoom?'Ganzes Tier zeigen':'Kopf vergrößern')+'</button>';
  const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
  const choices=x.morphs.map(m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.name)+'</button>').join("");
- return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom?'heads':'whole')+'">'+images+'</div>'+(single?'':mode)+
- '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.colorNote||morph.pair?.note)+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait.credit)+(template(x)||x.pigmentation?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
+ return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom&&zoom!=='whole'?'heads':'whole')+'">'+images+'</div>'+(single?'':mode)+
+ '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.colorNote||morph.pair?.note)+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait?.credit||x.illustration?.credit)+(template(x)||x.pigmentation||fins(x)?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
  '<div class="variants pairChoices"><div class="bar"><h2>Farbformen</h2><small>'+x.morphs.length+' Varianten</small></div><div class="paint" role="group" aria-label="Farbformen">'+choices+'</div></div>'+
  (single?'':'<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>');
 }
 function viewState(x){
  const [,id,s,mid]=location.hash.slice(1).split("/");
+ if(fins(x)){
+  const part=location.hash.split("/")[4];
+  return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:x.illustration.views[0],sex:Object.hasOwn(sexes,s)?s:"both",zoom:Object.hasOwn(sections,part)?part:"whole"};
+ }
  if(paired(x))return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:{id:"pair"},sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:!singleView(x)&&location.hash.split("/")[4]==="head"};
  const views=x.illustration.views;
  return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:views.find(v=>v.id===id)||views[0],sex:Object.hasOwn(sexes,s)?s:"m"};
@@ -74,13 +81,15 @@ function paint(root){
   if(v&&m?.swatches)AtlasColors.draw(canvas,v,side,m,artURL(v.sheet));
  }
 }
-function sprite(view,sex,x,lazy=false,m=defaultMorph(x)){
+function sprite(view,sex,x,lazy=false,m=defaultMorph(x),part=false){
  const female=sex==="w",betta=view.sheet.startsWith("betta-");
- const [width,height,left,top,w,h]=betta
+ let [width,height,left,top,w,h]=betta
   ?[1024,1536,female?522:0,384*view.row,female?502:520,384]
   :[480,1760,0,(view.row+Number(female))*220,480,220];
- const canvas=m?.swatches?'<canvas width="'+(betta?520:480)+'" height="'+h+'" data-species="'+x.id+'" data-form="'+view.id+'" data-side="'+sex+'" data-color="'+m.id+'" aria-hidden="true"></canvas>':'';
- const desc=esc([x.name,view.name,m?.name,sexes[sex]].filter(Boolean).join(" · "));
+ const crop=part&&ScaporaPigment.finCrop(view,sex,part);
+ if(crop){left+=crop[0];top+=crop[1];w=crop[2];h=crop[3]}
+ const canvas=m?.swatches?'<canvas width="'+(betta?520:w)+'" height="'+h+'" data-species="'+x.id+'" data-form="'+view.id+'" data-side="'+sex+'" data-color="'+m.id+'" data-part="'+(part||'whole')+'" aria-hidden="true"></canvas>':'';
+ const desc=esc([x.name,view.name,m?.name,sexes[sex],part&&sections[part]].filter(Boolean).join(" · "));
  return '<span class="sprite'+(betta?'':' wide')+'" style="--ratio:'+w+'/'+h+'"><img alt="'+desc+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+
   ' src="'+artURL(view.sheet)+'" style="width:'+100*width/w+'%;height:'+100*height/h+'%;left:'+(-100*left/w)+'%;top:'+(-100*top/h)+'%">'+canvas+'</span>';
 }
@@ -160,7 +169,7 @@ function card(x){
  const views=x.illustration?.views||[];
  const view=views.find(v=>v.id===q||v.name?.toLowerCase()===q)||views.find(v=>v.name?.toLowerCase().includes(q)||v.group?.toLowerCase().includes(q))||views[0];
  const preview=im?photo(im,x.name):paired(x)?'<span class="thumbnail plate">'+pairImage(x,defaultMorph(x),"m",false,true)+'<span class="tag">'+(singleView(x)?'Farbformen':'♂ / ♀ vergleichen')+'</span></span>':view?'<span class="thumbnail">'+sprite(view,"m",x,true)+'<span class="tag">Illustration</span></span>':x.portrait?plate(x):'';
- const link="#"+x.id+(paired(x)&&q?"/pair/both/"+defaultMorph(x).id:view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
+ const link="#"+x.id+(paired(x)&&q?(fins(x)?"/standard/both/":"/pair/both/")+defaultMorph(x).id:view&&q?"/"+view.id+"/m/"+defaultMorph(x).id:"");
  return '<div class="row'+(preview?'':' compact')+'"><a href="'+link+'">'+preview+'<span class="cardText"><b>'+esc(x.name)+'</b><small>'+esc(x.scientificName)+'</small><span class="pill">'+stateName(x)+'</span></span></a><button class="fav" data-fav="'+x.id+'" aria-label="Merkliste: '+esc(x.name)+'" aria-pressed="'+marked+'">'+(marked?"★":"☆")+'</button></div>';
 }
 function renderList(){
@@ -221,15 +230,16 @@ function mark(id){
  render();
 }
 $("profile").addEventListener("click",e=>{
- const b=e.target.closest("button[data-portrait],button[data-sex],button[data-form],button[data-morph],button[data-zoom]"),x=active();
+ const b=e.target.closest("button[data-portrait],button[data-sex],button[data-form],button[data-morph],button[data-part-view],button[data-zoom]"),x=active();
  if(!b||!x||(!x.illustration&&!paired(x)))return;
  const {view,sex,morph,zoom}=viewState(x),choice=b.dataset;
  const toggled=choice.zoom!==undefined;
- const suffix=paired(x)&&(toggled?!zoom:zoom)?"/head":"";
+ const part=choice.partView||zoom;
+ const suffix=fins(x)?(part==="whole"?"":"/"+part):paired(x)&&(toggled?!zoom:zoom)?"/head":"";
  history.replaceState(history.state,"","#"+[x.id,choice.form||view.id,choice.portrait||choice.sex||sex,choice.morph||morph.id].join("/")+suffix);
  const galleryEl=$("gallery"), scroll=galleryEl.querySelector(".paint").scrollTop;
  galleryEl.innerHTML=gallery(x);paint(galleryEl);galleryEl.querySelector(".paint").scrollTop=scroll;
- const selector=choice.morph?"[data-morph]":choice.form?"[data-form]":"[data-sex]";
+ const selector=choice.partView?"[data-part-view]":choice.morph?"[data-morph]":choice.form?"[data-form]":"[data-sex]";
  galleryEl.querySelector(toggled?"[data-zoom]":selector+'[aria-pressed="true"]').focus({preventScroll:true});
  if(galleryEl.getBoundingClientRect().top<0)galleryEl.scrollIntoView({block:"start"});
 });

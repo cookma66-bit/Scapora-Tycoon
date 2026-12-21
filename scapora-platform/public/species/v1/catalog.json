@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 10,
+  "revision": 11,
   "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
@@ -16,28 +16,71 @@
           "name": "Gold",
           "swatches": [
             "#e2b443"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Goldene Flanken und ein warmer Gelbton in der Schwanzflosse prägen diese Ansicht.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#eabd50",
+            "fin": "#ffc43a",
+            "mark": "#edae29",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-002",
           "name": "Rot",
           "swatches": [
             "#df392b"
-          ]
+          ],
+          "aliases": [
+            "Red Tail",
+            "Rotschwanz"
+          ],
+          "colorNote": "Das Rot sitzt vor allem auf Rücken- und Schwanzflosse. Der vordere Körper bleibt heller.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#e77754",
+            "fin": "#eb342b",
+            "mark": "#b62017",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-003",
           "name": "Blau",
           "swatches": [
             "#3189ea"
-          ]
+          ],
+          "aliases": [
+            "Blue Tail"
+          ],
+          "colorNote": "Die Flossen sind kräftig blau. Am Körper bleibt der silbrige Schimmer sichtbar.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#65a9df",
+            "fin": "#266eed",
+            "mark": "#405fe8",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-004",
           "name": "Wild",
           "swatches": [
             "#908c65"
-          ]
+          ],
+          "aliases": [
+            "Wildfarbe"
+          ],
+          "colorNote": "Die Zeichnung des Männchens besteht aus einzelnen schwarzen und farbigen Flecken. Die Flossenform folgt hier der gemeinsamen Guppy-Vorlage.",
+          "pigment": {
+            "pattern": "wild",
+            "body": "#a6a086",
+            "fin": "#ea8f25",
+            "mark": "#151922",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-005",
@@ -45,7 +88,20 @@
           "swatches": [
             "#dfaa48",
             "#2c3529"
-          ]
+          ],
+          "aliases": [
+            "Kobra",
+            "Snakeskin",
+            "Schlangenhaut"
+          ],
+          "colorNote": "Feine, gewundene Linien und Flecken bilden ein netzartiges Muster.",
+          "pigment": {
+            "pattern": "cobra",
+            "body": "#e8c15a",
+            "fin": "#dfa830",
+            "mark": "#242820",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-006",
@@ -53,7 +109,165 @@
           "swatches": [
             "#f0a350",
             "#182638"
-          ]
+          ],
+          "aliases": [
+            "Halbschwarz",
+            "Half Black"
+          ],
+          "colorNote": "Die dunkle hintere Körperhälfte grenzt sich von der helleren Vorderseite und der orangefarbenen Flosse ab.",
+          "pigment": {
+            "pattern": "tux",
+            "body": "#e9c88d",
+            "fin": "#ff9f26",
+            "mark": "#182638",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-007",
+          "name": "Full Red",
+          "swatches": [
+            "#e62524",
+            "#f02e1d",
+            "#c81812"
+          ],
+          "aliases": [
+            "Vollrot",
+            "Ganzrot"
+          ],
+          "colorNote": "Beim Männchen reicht das kräftige Rot von der Kopfregion über den Körper bis in die Flossen.",
+          "pigment": {
+            "pattern": "full",
+            "body": "#e62524",
+            "fin": "#f02e1d",
+            "mark": "#c81812",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-008",
+          "name": "Blue Grass",
+          "swatches": [
+            "#89bbd7",
+            "#55a9ff",
+            "#151f39"
+          ],
+          "aliases": [
+            "Bluegrass",
+            "Blau Grass"
+          ],
+          "colorNote": "Feine dunkle Punkte verteilen sich über die blauen Rücken- und Schwanzflossen.",
+          "pigment": {
+            "pattern": "grass",
+            "body": "#89bbd7",
+            "fin": "#55a9ff",
+            "mark": "#151f39",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-009",
+          "name": "Red Grass",
+          "swatches": [
+            "#e8b99a",
+            "#f35b40",
+            "#29191e"
+          ],
+          "aliases": [
+            "Redgrass"
+          ],
+          "colorNote": "Auf den roten Flossen sitzen viele kleine dunkle Punkte. In der Schwanzansicht lässt sich ihre Verteilung gut erkennen.",
+          "pigment": {
+            "pattern": "grass",
+            "body": "#e8b99a",
+            "fin": "#f35b40",
+            "mark": "#29191e",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-010",
+          "name": "Red Mosaic",
+          "swatches": [
+            "#85b9bf",
+            "#ff542d",
+            "#231b2b"
+          ],
+          "aliases": [
+            "Rotes Mosaik",
+            "Red Mosaik"
+          ],
+          "colorNote": "Die dunklen Flächen in den roten Flossen sind größer und unregelmäßiger als beim Red Grass.",
+          "pigment": {
+            "pattern": "mosaic",
+            "body": "#85b9bf",
+            "fin": "#ff542d",
+            "mark": "#231b2b",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-011",
+          "name": "Moscow Blue",
+          "swatches": [
+            "#174ab4",
+            "#102d93",
+            "#53c7ff"
+          ],
+          "aliases": [
+            "Moskau Blau",
+            "Blue Moscow"
+          ],
+          "colorNote": "Das tiefe Blau schimmert besonders am Kopf und am vorderen Rücken metallisch.",
+          "pigment": {
+            "pattern": "metal",
+            "body": "#174ab4",
+            "fin": "#102d93",
+            "mark": "#53c7ff",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-012",
+          "name": "Moscow Green",
+          "swatches": [
+            "#087d6d",
+            "#07584c",
+            "#76efba"
+          ],
+          "aliases": [
+            "Moskau Grün",
+            "Green Moscow"
+          ],
+          "colorNote": "Grün und Türkis glänzen auf dem Vorderkörper. Die Schwanzflosse wirkt dunkler.",
+          "pigment": {
+            "pattern": "metal",
+            "body": "#087d6d",
+            "fin": "#07584c",
+            "mark": "#76efba",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-013",
+          "name": "Full Black",
+          "swatches": [
+            "#20222e",
+            "#141620",
+            "#161a24"
+          ],
+          "aliases": [
+            "Vollschwarz",
+            "Schwarz"
+          ],
+          "colorNote": "Körper und Flossen sind tief dunkel. Auf den Schuppen bleiben feine Lichtreflexe sichtbar.",
+          "pigment": {
+            "pattern": "full",
+            "body": "#20222e",
+            "fin": "#141620",
+            "mark": "#161a24",
+            "eye": "#171617"
+          }
         }
       ],
       "description": "Ein lebendgebärender Zahnkarpfen mit zahlreichen Zuchtformen. Pflanzen bieten Jungtieren Deckung.",
@@ -95,6 +309,31 @@
             "url": "https://mobil.aquarium-guide.de/l_guppy.htm",
             "title": "Aquarium Guide · Guppy",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Fishes of Australia · Guppy",
+            "url": "https://fishesofaustralia.net.au/home/species/3637",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "James Cook University · Guppy",
+            "url": "https://www.jcu.edu.au/discover-nature-at-jcu/animals/fish-by-scientific-name/poecilia-reticulata",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "IKGH · Grundfarben und Deckfarben",
+            "url": "https://www.justguppies.co.uk/IKGH-2020.pdf#page=41",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "IKGH · Muster auf Rücken- und Schwanzflosse",
+            "url": "https://justguppies.co.uk/IKGH%20Standards%202020%20publication.pdf#page=43",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Guppy Color Bank · Farblinien",
+            "url": "https://www.petbh.com.br/guppy/wp-content/uploads/2017/12/08-Guppy-Color-Bank.pdf#page=17",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -140,6 +379,15 @@
           "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
           "https://mobil.aquarium-guide.de/l_guppy.htm"
         ]
+      },
+      "facts": {
+        "sexDifferences": {
+          "value": "Schau auf die Afterflosse unter dem Bauch, kurz vor dem Schwanzstiel. Beim geschlechtsreifen Männchen ist sie zu einem schmalen, nach hinten gerichteten Gonopodium umgebildet. Beim Weibchen bleibt sie fächerförmig. Weibchen sind meist größer. Die Färbung kann je nach Zuchtlinie stark variieren.",
+          "sourceUrls": [
+            "https://fishesofaustralia.net.au/home/species/3637",
+            "https://www.jcu.edu.au/discover-nature-at-jcu/animals/fish-by-scientific-name/poecilia-reticulata"
+          ]
+        }
       }
     },
     {
@@ -754,7 +1002,18 @@
           "swatches": [
             "#e14a23",
             "#fdd03d"
-          ]
+          ],
+          "aliases": [
+            "Sonnenuntergang"
+          ],
+          "colorNote": "Gelb am Kopf geht zum Schwanz hin in Orange und Rot über.",
+          "pigment": {
+            "pattern": "sunset",
+            "body": "#ffdc53",
+            "fin": "#f04a20",
+            "mark": "#eb461d",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-002",
@@ -762,7 +1021,19 @@
           "swatches": [
             "#161922",
             "#f49a25"
-          ]
+          ],
+          "aliases": [
+            "Gold Wagtail",
+            "Gold Wag"
+          ],
+          "colorNote": "Die dunklen Flossen heben sich vom orangegoldenen Körper ab.",
+          "pigment": {
+            "pattern": "wag",
+            "body": "#ffa527",
+            "fin": "#171820",
+            "mark": "#161922",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-003",
@@ -770,14 +1041,140 @@
           "swatches": [
             "#ffc042",
             "#202020"
-          ]
+          ],
+          "aliases": [
+            "Micky Maus",
+            "Mickey-Mouse-Platy"
+          ],
+          "colorNote": "Ein großer Fleck und zwei kleinere sitzen an der Schwanzwurzel.",
+          "pigment": {
+            "pattern": "mouse",
+            "body": "#ffbc3d",
+            "fin": "#f49c2a",
+            "mark": "#151520",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-004",
           "name": "Coral",
           "swatches": [
             "#fa6544"
-          ]
+          ],
+          "aliases": [
+            "Korallenplaty",
+            "Korallenrot"
+          ],
+          "colorNote": "Ein gleichmäßiges Korallenrot zieht sich über den Körper und die Flossen.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#fa4d38",
+            "fin": "#f13c27",
+            "mark": "#f94f36",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-005",
+          "name": "Blue Calico",
+          "swatches": [
+            "#89c8e4",
+            "#ed994c",
+            "#1a2435"
+          ],
+          "aliases": [
+            "Blau gescheckt"
+          ],
+          "colorNote": "Blaue Flanken tragen unregelmäßige dunkle Sprenkel und orangefarbene Akzente.",
+          "pigment": {
+            "pattern": "calico",
+            "body": "#89c8e4",
+            "fin": "#ed994c",
+            "mark": "#1a2435",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-006",
+          "name": "Bumblebee",
+          "swatches": [
+            "#ffbf21",
+            "#f5a825",
+            "#231e1a"
+          ],
+          "aliases": [
+            "Bumble Bee",
+            "Hummelplaty",
+            "Gelb-Schwarz"
+          ],
+          "colorNote": "Größere dunkle Flecken unterbrechen das warme Gelb. Die Verteilung ist bei jedem Tier anders.",
+          "pigment": {
+            "pattern": "bumble",
+            "body": "#ffbf21",
+            "fin": "#f5a825",
+            "mark": "#231e1a",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-007",
+          "name": "Gold Tuxedo",
+          "swatches": [
+            "#ffce38",
+            "#ffad18",
+            "#211e22"
+          ],
+          "aliases": [
+            "Goldener Tuxedo"
+          ],
+          "colorNote": "Auf der goldgelben Flanke liegt ein großes dunkles Feld. Die Schwanzflosse bleibt hell.",
+          "pigment": {
+            "pattern": "tux",
+            "body": "#ffce38",
+            "fin": "#ffad18",
+            "mark": "#211e22",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-008",
+          "name": "White Mickey Mouse",
+          "swatches": [
+            "#e5e9db",
+            "#f4eee6",
+            "#201e22"
+          ],
+          "aliases": [
+            "Weißer Micky Maus Platy"
+          ],
+          "colorNote": "Die drei schwarzen Flecken am Schwanzansatz sind auf dem hellen Körper besonders deutlich.",
+          "pigment": {
+            "pattern": "mouse",
+            "body": "#e5e9db",
+            "fin": "#f4eee6",
+            "mark": "#201e22",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-009",
+          "name": "Sunset Wagtail",
+          "swatches": [
+            "#ffdb3a",
+            "#171821",
+            "#ef4219"
+          ],
+          "aliases": [
+            "Sunset Wag"
+          ],
+          "colorNote": "Das Gelb des Vorderkörpers geht in Rot über. Die Flossen sind dunkel.",
+          "pigment": {
+            "pattern": "sunwag",
+            "body": "#ffdb3a",
+            "fin": "#171821",
+            "mark": "#ef4219",
+            "eye": "#171617"
+          }
         }
       ],
       "description": "Der Platy ist ein kompakter, lebendgebärender Zahnkarpfen. Die Männchen haben eine schmale, umgebildete Afterflosse. Der lange Fortsatz an der Schwanzflosse, den man vom Schwertträger kennt, fehlt ihnen.",
@@ -821,6 +1218,26 @@
             "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/platy-xiphophorus-maculatus",
             "title": "Aqua-Spider · Platy",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "AquaInfo · Platy-Zuchtformen",
+            "url": "https://aquainfo.nl/en/article/xiphophorus-maculatus-platy-southern-platyfish/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "5D Tropical · Handelsformen beim Platy",
+            "url": "https://5dtropical.com/platies",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Emeraldking Aquatics · Zeichnungsmuster",
+            "url": "https://www.emeraldking-aquatics.com/xiphophorus-2",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Seriously Fish · Zuchtformen und Kreuzungen",
+            "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -1061,21 +1478,113 @@
           "swatches": [
             "#f3a927",
             "#292319"
-          ]
+          ],
+          "aliases": [
+            "Yellow Tiger"
+          ],
+          "colorNote": "Schwarze Streifen liegen auf gelbem Grund. Unter dem Namen Tiger werden auch Kreuzungen mit dem Guppy angeboten.",
+          "pigment": {
+            "pattern": "tiger",
+            "body": "#f1bd23",
+            "fin": "#fc9823",
+            "mark": "#211e14",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-002",
           "name": "Japan Blue",
           "swatches": [
             "#48d7ff"
-          ]
+          ],
+          "aliases": [
+            "Japanblau"
+          ],
+          "colorNote": "Ein leuchtendes Blau zieht sich über die hintere Flanke. Der Handelsname allein belegt keine reine Abstammung.",
+          "pigment": {
+            "pattern": "blue",
+            "body": "#41cffe",
+            "fin": "#f59d3b",
+            "mark": "#163f63",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-003",
           "name": "Orange",
           "swatches": [
             "#ff7728"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Orangefarbene Felder und dunkle Flecken wechseln sich auf der Flanke ab.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#ff7824",
+            "fin": "#ff9326",
+            "mark": "#30201b",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Black Bar",
+          "swatches": [
+            "#52bb92",
+            "#ff8829",
+            "#14191a"
+          ],
+          "aliases": [
+            "Blackbar",
+            "Schwarzer Balken"
+          ],
+          "colorNote": "Ein kräftiger schwarzer Balken hebt sich von orangefarbenen und blaugrünen Feldern ab.",
+          "pigment": {
+            "pattern": "bar",
+            "body": "#52bb92",
+            "fin": "#ff8829",
+            "mark": "#14191a",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-005",
+          "name": "Blue Star",
+          "swatches": [
+            "#55b1db",
+            "#2461ae",
+            "#142958"
+          ],
+          "aliases": [
+            "Bluestar"
+          ],
+          "colorNote": "Das Stahlblau des Männchens wird zum Schwanz hin dunkler.",
+          "pigment": {
+            "pattern": "star",
+            "body": "#55b1db",
+            "fin": "#2461ae",
+            "mark": "#142958",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-006",
+          "name": "El Tigre",
+          "swatches": [
+            "#ffce47",
+            "#fc6421",
+            "#201a19"
+          ],
+          "aliases": [
+            "El Tigre Endler"
+          ],
+          "colorNote": "Auf gelbem Grund sitzen orange und schwarze Felder entlang der Körpermitte. Ein dunkler Balken zieht sich in Richtung Rückenflosse.",
+          "pigment": {
+            "pattern": "tigre",
+            "body": "#ffce47",
+            "fin": "#fc6421",
+            "mark": "#201a19",
+            "eye": "#171617"
+          }
         }
       ],
       "description": "Ein kleiner lebendgebärender Zahnkarpfen. Sehr kleine Futterpartikel können für diese Art geeignet sein.",
@@ -1117,6 +1626,26 @@
             "url": "https://www.aquarium-guide.de/poecilia_wingei.htm",
             "title": "Aquarium Guide · Endler-Guppy",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Guide · Endlers Guppy",
+            "url": "https://www.aquarium-guide.de/zah_endlers_guppy.htm",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Everything Fishkeeping · Endler-Farbformen",
+            "url": "https://www.everythingfishkeeping.com/endlers-livebearer/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Aquarium Guide · Gonopodium",
+            "url": "https://www.aquarium-guide.de/mobil/lexikon_g.htm",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Marty’s Fish · Black Bar und weitere Linien",
+            "url": "https://martysfish.com/adrianhds-contributions-to-endlers-livebearer-strains-variations/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -1162,6 +1691,16 @@
           "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-guppies-and-mollies/",
           "https://www.aquarium-guide.de/poecilia_wingei.htm"
         ]
+      },
+      "facts": {
+        "sexDifferences": {
+          "value": "Das kleinere Männchen trägt ein schmales Gonopodium anstelle der fächerförmigen Afterflosse. Weibchen sind meist kräftiger und grau bis bräunlich gefärbt. Die Farbform lässt sich bei ihnen oft nicht sicher ablesen. Deshalb bleibt die weibliche Vergleichsansicht bei allen sechs Formen gleich.",
+          "sourceUrls": [
+            "https://www.aquarium-guide.de/zah_endlers_guppy.htm",
+            "https://www.everythingfishkeeping.com/endlers-livebearer/",
+            "https://www.aquarium-guide.de/mobil/lexikon_g.htm"
+          ]
+        }
       }
     },
     {
@@ -3661,14 +4200,37 @@
           "name": "Roter Schwertträger",
           "swatches": [
             "#dc3326"
-          ]
+          ],
+          "aliases": [
+            "Red Swordtail"
+          ],
+          "colorNote": "Körper und Flossen zeigen ein kräftiges Rot. Das Schwert ist beim Männchen gut sichtbar.",
+          "pigment": {
+            "pattern": "plain",
+            "body": "#e53524",
+            "fin": "#f03c1f",
+            "mark": "#df381d",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-002",
           "name": "Grüner Schwertträger",
           "swatches": [
             "#77985c"
-          ]
+          ],
+          "aliases": [
+            "Green Swordtail",
+            "Wildfarbe"
+          ],
+          "colorNote": "Über die olivgrüne Flanke zieht sich eine schmale rötliche Linie.",
+          "pigment": {
+            "pattern": "green",
+            "body": "#80a477",
+            "fin": "#bfbc4e",
+            "mark": "#8d4130",
+            "eye": "#171617"
+          }
         },
         {
           "id": "m-003",
@@ -3677,7 +4239,121 @@
             "#e84923",
             "#f5e4d7",
             "#242124"
-          ]
+          ],
+          "aliases": [
+            "Koi Swordtail"
+          ],
+          "colorNote": "Orange und schwarze Flecken liegen auf einer hellen Grundfarbe. Dieses Beispiel zeigt eine dreifarbige Zeichnung.",
+          "pigment": {
+            "pattern": "koi",
+            "body": "#f7e9d8",
+            "fin": "#f05530",
+            "mark": "#24212a",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Red Wagtail",
+          "swatches": [
+            "#f03922",
+            "#171921",
+            "#161822"
+          ],
+          "aliases": [
+            "Roter Wagtail",
+            "Red Wag"
+          ],
+          "colorNote": "Die dunklen Flossen kontrastieren mit dem leuchtend roten Körper.",
+          "pigment": {
+            "pattern": "wag",
+            "body": "#f03922",
+            "fin": "#171921",
+            "mark": "#161822",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-005",
+          "name": "Berliner Schwertträger",
+          "swatches": [
+            "#f0492d",
+            "#f34a2b",
+            "#161b22"
+          ],
+          "aliases": [
+            "Berlin",
+            "Berlin Swordtail"
+          ],
+          "colorNote": "Auf rotem Grund liegen unterschiedlich große schwarze Flecken. Die historische Berliner Zuchtform geht auf eine Kreuzung mit Platys zurück.",
+          "pigment": {
+            "pattern": "berlin",
+            "body": "#f0492d",
+            "fin": "#f34a2b",
+            "mark": "#161b22",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-006",
+          "name": "Red Tuxedo",
+          "swatches": [
+            "#ee4929",
+            "#e13920",
+            "#242029"
+          ],
+          "aliases": [
+            "Tuxedo Rot"
+          ],
+          "colorNote": "Ein zusammenhängendes dunkles Feld nimmt einen großen Teil der roten Flanke ein.",
+          "pigment": {
+            "pattern": "tux",
+            "body": "#ee4929",
+            "fin": "#e13920",
+            "mark": "#242029",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-007",
+          "name": "Yellow Pineapple",
+          "swatches": [
+            "#ffd85b",
+            "#ff9228",
+            "#e96026"
+          ],
+          "aliases": [
+            "Ananas",
+            "Pineapple Swordtail"
+          ],
+          "colorNote": "Auf gelbem Grund sind orange bis rötliche Akzente an den Schuppen zu sehen.",
+          "pigment": {
+            "pattern": "pine",
+            "body": "#ffd85b",
+            "fin": "#ff9228",
+            "mark": "#e96026",
+            "eye": "#171617"
+          }
+        },
+        {
+          "id": "m-008",
+          "name": "Marigold Wagtail",
+          "swatches": [
+            "#ffcf38",
+            "#1e1c25",
+            "#f9881b"
+          ],
+          "aliases": [
+            "Marigold Wag"
+          ],
+          "colorNote": "Ein goldgelber bis orangefarbener Körper trifft auf dunkle Flossen.",
+          "pigment": {
+            "pattern": "sunwag",
+            "body": "#ffcf38",
+            "fin": "#1e1c25",
+            "mark": "#f9881b",
+            "eye": "#171617"
+          }
         }
       ],
       "description": "Das namensgebende Schwert ist eine Verlängerung der unteren Schwanzflossenstrahlen des Männchens. Trotz ihrer Verwandtschaft mit Platys brauchen die größeren Schwertträger deutlich längere Schwimmstrecken.",
@@ -3718,6 +4394,21 @@
             "url": "https://aqua-spider.de/lebendgebaerende-zahnkarpfen/schwerttraeger-xiphophorus-hellerii",
             "title": "Aqua-Spider · Schwertträger",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Berliner Schwertträger",
+            "url": "https://www.aquariumglaser.de/fischarchiv/xiphophorus-hellerii-berlin/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Tropicali · Farblinien beim Schwertträger",
+            "url": "https://www.tropicalifish.com/fish/swordtail/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Smith’s Aquatics · Schwertträger und Farbformen",
+            "url": "https://smithsaquatics.co.uk/fish/tropical/swordtail-fish/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },

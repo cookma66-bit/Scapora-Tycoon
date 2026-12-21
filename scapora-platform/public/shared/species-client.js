@@ -12,6 +12,11 @@ function colorView(x){
  const [model,sheet,width,height,rect,paired]=f;
  return {model,sheet,width,height,rect:rect.slice(),paired};
 }
+const livePlates={"sc-0001":["guppies-shrimp",0,["cobra","full","grass","metal","mosaic","plain","tux","wild"]],"sc-0004":["livebearers",4,["bumble","calico","mouse","plain","sunset","sunwag","tux","wag"]],"sc-0006":["livebearers",0,["bar","blue","plain","star","tiger","tigre"]],"sc-0019":["livebearers",6,["berlin","green","koi","pine","plain","sunwag","tux","wag"]]};
+function hasFinViews(x){
+ const plate=livePlates[x?.id],v=x?.illustration?.views?.[0];
+ return !!(plate&&v&&v.sheet===plate[0]&&v.row===plate[1]&&x.morphs[0]?.pigment&&x.facts?.sexDifferences?.value);
+}
 function validate(d){
  if(!d||d.schemaVersion!==1||!Number.isSafeInteger(d.revision)||d.revision<1||!Array.isArray(d.species)||d.species.length>10000)throw Error("Ungültige Katalogversion");
  const ids=new Set();
@@ -46,6 +51,13 @@ function validate(d){
    const {sheet,width,height,top,rowHeight,sourceUrls,note,credit}=m.pair;
    const sheets={"ancistrus-classic":[1254,1254],"ancistrus-pattern":[1254,1254],"ancistrus-white":[2172,724]};
    if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!Number.isSafeInteger(top)||!Number.isSafeInteger(rowHeight)||top<0||rowHeight<1||top+rowHeight>height||!str(note)||!str(credit)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(url=>x.review.sources.some(s=>s.url===url)))throw Error("Ungültiges Bildpaar");
+  }
+  if(livePlates[x.id]&&x.morphs.some(m=>m.pigment!=null)){
+   if(x.illustration&&(!Array.isArray(x.illustration.views)||x.illustration.views[0]?.sheet!==livePlates[x.id][0]||x.illustration.views[0]?.row!==livePlates[x.id][1]))throw Error("Falsche Flossenvorlage");
+   for(const m of x.morphs){
+    const c=m.pigment;
+    if(!c||!str(m.colorNote)||!livePlates[x.id][2].includes(c.pattern)||![c.body,c.fin,c.eye,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))throw Error("Ungültige Farbform");
+   }
   }
   if(x.id==="sc-0002"&&x.morphs.some(m=>m.pigment!=null)){
    for(const m of x.morphs){
@@ -128,5 +140,5 @@ function screen(catalog,id,tank={}){
  if(tank?.liters>0&&tank.lengthCm>0&&tank.depthCm>0&&tank.heightCm>0&&tank.liters>tank.lengthCm*tank.depthCm*tank.heightCm/1000+1)invalid.push("liters");
  return {state:invalid.length?"invalid":outside.length?"outside":missing.length?"incomplete":"within",missing,outside,invalid,approved:false};
 }
-root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph,colorView};
+root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph,colorView,hasFinViews};
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -6,15 +6,15 @@ android {
     applicationId 'de.ceoka.scapora.atlas'
     minSdk 26
     targetSdk 35
-    versionCode 11
-    versionName '0.7.0-preview'
+    versionCode 12
+    versionName '0.8.0-preview'
     manifestPlaceholders = [atlasLabel: "Scapora Atlas"]
  }
  buildTypes {
     debug {
       if (project.hasProperty("parallelPreview")) {
-        applicationIdSuffix ".preview070"
-        manifestPlaceholders = [atlasLabel: "Atlas 0.7.0"]
+        applicationIdSuffix ".preview080"
+        manifestPlaceholders = [atlasLabel: "Atlas 0.8.0"]
       }
     }
  }

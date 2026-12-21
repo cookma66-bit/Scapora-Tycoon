@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 10).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 11).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -90,3 +90,9 @@ Die 37 Profile enthalten 100 sichtbare Einträge. Die alte Zuordnung Dunkelbraun
 Die 37 Profile enthalten 120 sichtbare Farbformen. Bei Neocaridina stehen 18 Formen mit getrennten Körperansichten für beide Geschlechter zur Wahl. Die Suche findet auch Handelsnamen wie Black Rose. Neonsalmler, Roter Neon und Keilfleckbärbling nutzen ihre bisherigen transparenten Vorlagen. Beim Schmetterlingsbuntbarsch lassen sich vier Varianten nebeneinander nach Geschlecht vergleichen. Alle Farben und Muster werden lokal berechnet.
 
 Android verwendet dieselben Daten. Die Vorschau de.ceoka.scapora.atlas.preview070 verwaltet ihre Merkliste separat.
+
+## Atlas 0.8.0 · Katalogrevision 11
+
+37 Artprofile enthalten 140 sichtbare Farbformen. Guppy, Endler-Guppy, Platy und Schwertträger haben zusammen 36 auswählbare Varianten. Die vorhandenen transparenten Vorlagen beider Geschlechter dienen der Ganzansicht und den Ausschnitten für Afterflosse und Schwanz. Beim Endler-Guppy verwenden alle Varianten dasselbe dezente Weibchen als Vergleich.
+
+Die offline nutzbare Android-Vorschau de.ceoka.scapora.atlas.preview080 hat ihre eigene Merkliste.
