@@ -83,3 +83,7 @@ Projektstandard für Atlas, Studio und Tycoon ist die dynamische Einfärbung tra
 - Die Einzelansichten von sc-0003, sc-0023 und sc-0037 verwenden die bestehenden transparenten Bildausschnitte. ScaporaPigment.colorView berechnet die Farben aus body, mark, fin und eye sowie der Helligkeit der Vorlage. pattern unterscheidet natural, snow und pale. Nur snow bezeichnet hier eine eigene Zuchtform. Keine Ableitung von Spielwerten oder Vererbung aus der Grafik.
 - ScaporaPigment.detailCrop liefert artspezifische Ausschnitte für body, head, shell oder tail. Seitenansichten der Welse teilen sich die Farbwahl mit der Draufsicht. Beispielpfad #sc-0020/pair/both/m-002/body. Die gespeicherte Geschlechterauswahl gilt wieder, sobald die Seitenansicht verlassen wird.
 - Keine neuen Berechtigungen, Events oder externen Dienste. Eine weitere lokal verfügbare Bilddatei enthält alle zehn Geschlechtsvorlagen. Die Offline-Ausgabe liefert alle Bildquellen mit.
+
+## Atlas 0.11.1 · Ansichtsauswahl
+
+Die Atlas-Oberfläche öffnet die drei Profile mit Draufsicht standardmäßig von der Seite. Das gilt auch für Suchergebnisse mit vorausgewählter Farbe. Die Pfade /side, /whole und /body wählen Seitenansicht, Draufsicht und Körperbreite. Ältere direkte Links mit einem ausdrücklich gewählten Geschlecht ohne Ausschnitt öffnen weiterhin die entsprechende Draufsicht. Die öffentliche Schnittstelle ScaporaSpecies.colorView, die Artkennungen und die Katalogrevision 14 bleiben unverändert.

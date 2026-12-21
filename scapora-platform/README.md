@@ -116,3 +116,7 @@ Alle 37 Profile bieten interaktive Bilder. Die 173 Farb- und Musteransichten zä
 Die Rüsselbarbe zeigt den Längsstreifen in zwei Zuständen. Bei Turmdeckelschnecke und Raubschnecke gibt es vergrößerte Kopf- und Gehäuseansichten. Für diese drei Profile ist keine Geschlechterauswahl vorgesehen.
 
 Die lokale Android-Vorschau de.ceoka.scapora.atlas.preview0110 enthält alle Vorlagen und hat eine eigene Merkliste.
+
+## Atlas 0.11.1
+
+Zwergpanzerwels, Otocinclus und Panda-Panzerwels öffnen sich in der Seitenansicht. Die Draufsicht und der Ausschnitt für die Körperbreite stehen direkt über dem Bild zur Auswahl. Die Android-Vorschau de.ceoka.scapora.atlas.preview0111 verwendet eine eigene Merkliste.

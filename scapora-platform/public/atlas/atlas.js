@@ -24,7 +24,7 @@ const plateDetail=x=>fanView(x)||!!x?.displayModel||!!x?.detailModel;
 const activeMorphs=x=>x.morphs.filter(m=>!m.legacyOnly);
 function detailSections(x){
  const v=template(x);
- if(v.dorsal)return {whole:"Draufsicht",body:"Körperbreite",side:"Seitenansicht"};
+ if(v.dorsal)return {side:"Seitenansicht",whole:"Draufsicht",body:"Körperbreite"};
  if(x.category==="snail")return {whole:"Ganzansicht",head:"Kopf",shell:"Gehäuse"};
  if(v.model==="siam")return {whole:"Ganzansicht",head:"Kopf",tail:"Schwanz"};
  return {whole:"Ganzansicht",head:"Kopf",body:"Bauchlinie"};
@@ -57,7 +57,7 @@ function pairImage(x,m,sex,zoom=false,lazy=false){
 }
 function comparison(x){
  const {morph,sex,zoom}=viewState(x);
- const single=singleView(x)||zoom==="side";
+ const single=singleView(x)||zoom==="side",dorsal=template(x)?.dorsal;
  const shown=sex==="both"?["m","w"]:[sex];
  const images=single?'<div class="portrait">'+pairImage(x,morph,"m",zoom)+'</div>':shown.map(k=>{
   const target=sex==="both"?k:"both";
@@ -71,16 +71,17 @@ function comparison(x){
  const choices=x.detailModel?"":grouped?[["bee","Bienengarnelen"],["shadow","Taiwan Bees · Caridina sp."]].map(([key,title])=>'<b style="flex-basis:100%;margin-top:8px">'+title+'</b>'+x.morphs.filter(m=>m.displayGroup===key).map(button).join("")).join(""):x.morphs.map(button).join("");
  const heading=x.displayModel?"Farbintensität":fanView(x)?"Natürliche Farbtöne":grouped?"Farben und Zeichnungen":"Farbformen";
  const note=x.displayModel?"Die beiden Ansichten zeigen, wie unterschiedlich kräftig die natürliche Färbung ausfallen kann. Beide gehören zur selben Farbform.":fanView(x)?"Die Farbtöne zeigen Beispiele innerhalb der Art. Aus der Farbe lässt sich keine eigene Zuchtlinie ableiten.":grouped?"Taiwan Bees sind eine eigene Zuchtgruppe mit Kreuzungsgeschichte. Sie stehen hier zum Vergleich. Die Muster sind Beispiele und erlauben keine sichere Aussage über Abstammung oder Zuchtgrad.":"";
- return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom&&zoom!=="whole"&&zoom!=="side"?"heads":"whole")+'">'+images+'</div>'+(single&&!plateDetail(x)?'':mode)+
- '<div class="caption" aria-live="polite">'+esc((morph.displayGroup==="shadow"?"Taiwan Bees · ":"")+morph.name+(x.displayModel&&morph.id==="m-001"?" · dezent":""))+'</div><p class="colorNote">'+esc((zoom==="side"?"Seitenansicht als Artbeispiel. Für den Geschlechtervergleich wähle die Draufsicht. ": "")+(morph.colorNote||morph.pair?.note||""))+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait?.credit||x.illustration?.credit)+(template(x)||x.pigmentation||detailed(x)?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
+ return '<div class="stage pairStage">'+(dorsal?mode:'')+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom&&zoom!=="whole"&&zoom!=="side"?"heads":"whole")+'">'+images+'</div>'+(dorsal||single&&!plateDetail(x)?'':mode)+
+ '<div class="caption" aria-live="polite">'+esc((morph.displayGroup==="shadow"?"Taiwan Bees · ":"")+morph.name+(x.displayModel&&morph.id==="m-001"?" · dezent":""))+'</div><p class="colorNote">'+esc((zoom==="side"?"Wähle die Draufsicht, um Männchen und Weibchen zu vergleichen. ": "")+(morph.colorNote||morph.pair?.note||""))+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait?.credit||x.illustration?.credit)+(template(x)||x.pigmentation||detailed(x)?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
  (x.detailModel?detailChoices(x,button):'<div class="variants pairChoices"><div class="bar"><h2>'+heading+'</h2><small>'+x.morphs.length+(x.displayModel?" Ansichten":" Varianten")+'</small></div>'+(note?'<p class="notice">'+note+'</p>':'')+'<div class="paint" role="group" aria-label="'+heading+'">'+choices+'</div></div>')+
  (singleView(x)?'':'<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>');
 }
 function viewState(x){
  const [,id,s,mid]=location.hash.slice(1).split("/");
  if(detailed(x)||plateDetail(x)){
-  const part=location.hash.split("/")[4];
-  return {morph:activeMorphs(x).find(m=>m.id===mid)||defaultMorph(x),view:plateDetail(x)?{id:"pair"}:x.illustration.views[0],sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:Object.hasOwn(sections(x),part)?part:"whole"};
+  const part=location.hash.split("/")[4],options=sections(x);
+  const initial=options.side&&s!=="m"&&s!=="w"?"side":"whole";
+  return {morph:activeMorphs(x).find(m=>m.id===mid)||defaultMorph(x),view:plateDetail(x)?{id:"pair"}:x.illustration.views[0],sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:Object.hasOwn(options,part)?part:initial};
  }
  if(paired(x))return {morph:x.morphs.find(m=>m.id===mid)||defaultMorph(x),view:{id:"pair"},sex:singleView(x)?"m":Object.hasOwn(sexes,s)?s:"both",zoom:!singleView(x)&&location.hash.split("/")[4]==="head"};
  const views=x.illustration.views;
@@ -262,7 +263,7 @@ $("profile").addEventListener("click",e=>{
  const {view,sex,morph,zoom}=viewState(x),choice=b.dataset;
  const toggled=choice.zoom!==undefined;
  const part=choice.partView||zoom;
- const suffix=detailed(x)||plateDetail(x)?(part==="whole"?"":"/"+part):paired(x)&&(toggled?!zoom:zoom)?"/head":"";
+ const suffix=detailed(x)||plateDetail(x)?(part==="whole"&&!template(x)?.dorsal?"":"/"+part):paired(x)&&(toggled?!zoom:zoom)?"/head":"";
  history.replaceState(history.state,"","#"+[x.id,choice.form||view.id,choice.portrait||choice.sex||sex,choice.morph||morph.id].join("/")+suffix);
  const galleryEl=$("gallery"), scroll=galleryEl.querySelector(".paint")?.scrollTop||0;
  galleryEl.innerHTML=gallery(x);paint(galleryEl);const palette=galleryEl.querySelector(".paint");if(palette)palette.scrollTop=scroll;

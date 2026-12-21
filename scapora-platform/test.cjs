@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let code
 
 // Atlas 0.2 additive data contract; no test values are published.
 let ext=structuredClone(d);ext.species[0].facts={origin:{value:'Test only',sourceUrls:[ext.species[0].review.sources[0].url]}};c.validate(ext);ext.species[0].facts.origin.sourceUrls=['https://invalid.example/'];assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].review.status='draft';ext.species[0].care=null;
-ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v16'));
+ext.species[0].facts={habitat:{value:'Test',sourceUrls:[ext.species[0].review.sources[0].url]}};assert.throws(()=>c.validate(ext));ext=structuredClone(d);ext.species[0].images=[{url:'https://example.test/a.jpg',credit:'Test',license:'Test',licenseUrl:'https://example.test/license',morphId:'m-999'}];assert.throws(()=>c.validate(ext));const app=fs.readFileSync('scapora-platform/public/atlas/atlas.js','utf8');new Function(app);assert(app.includes('morphGrid'));assert(app.includes('rows.slice(0,limit)'));assert(sw.includes('scapora-atlas-shell-v17'));
 
 const home=fs.readFileSync('scapora-platform/public/index.html','utf8');new Function(home.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);assert(home.includes('href="atlas/"'));assert(home.includes('externer Dienst'));assert(html.includes('href="../" class="homeLink"'));assert(html.includes('href="../manifest.webmanifest"'));const manifest=JSON.parse(fs.readFileSync('scapora-platform/public/manifest.webmanifest','utf8'));assert.equal(manifest.name,'Scapora');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');const rootSw=fs.readFileSync('scapora-platform/public/sw.js','utf8');new Function(rootSw);assert(rootSw.includes('!shell.includes(e.request.url)'));console.log('PASS: shared product navigation, manifest and scoped home cache');
 
@@ -216,7 +216,7 @@ assert.equal(views9.length,9);
 assert.equal(views9.filter(x=>x.colorView.paired).length,4);
 assert.equal(views9.flatMap(x=>x.morphs).length,26);
 assert.equal(d.species.flatMap(x=>x.morphs).filter(m=>!m.legacyOnly).length,173);
-assert(sw.includes('fish-pairs.webp')&&html.includes('0.11.0'));
+assert(sw.includes('fish-pairs.webp')&&html.includes('0.11.1'));
 for(const mutate of [s=>s.colorView.sheet='../bad',s=>s.colorView.rect[1]=-1,s=>s.morphs[0].pigment.eye='bad',s=>delete s.morphs[0].pigment]){
  const copy=structuredClone(d);mutate(copy.species[7]);assert.throws(()=>c.validate(copy));
 }
@@ -383,3 +383,28 @@ for(const mutate of [s=>s.detailModel="oto",s=>s.portrait.rect[1]++,s=>delete s.
  const copy=structuredClone(d);mutate(copy.species[19]);assert.throws(()=>c.validate(copy));
 }
 console.log("PASS 8 detailed profiles, dorsal and lateral views, alpha, palette and adapter");
+
+{
+ const location={hash:"",href:"https://atlas.test/atlas/"};
+ const ui=vm.createContext({location,URL,ScaporaSpecies:c,ScaporaPigment,document:{getElementById:()=>({value:""})}});
+ vm.runInContext(app.slice(0,app.indexOf("function paint(")),ui);
+ const profiles=d.species.filter(x=>c.colorView(x)?.dorsal);
+ assert.equal(profiles.length,3);
+ for(const x of profiles){
+  for(const path of ["","/pair/both/m-001","/pair/both/m-001/side"]){
+   location.hash="#"+x.id+path;
+   const page=ui.comparison(x);
+   assert(page.includes('data-part-view="side" aria-pressed="true"'));
+   assert.deepEqual([...page.matchAll(/data-part-view="(\w+)"/g)].map(m=>m[1]),["side","whole","body"]);
+   assert.equal(page.split("<canvas ").length-1,1);
+   assert(!page.includes("data-sex="));
+  }
+  location.hash="#"+x.id+"/pair/both/m-001/whole";
+  const top=ui.comparison(x);
+  assert(top.includes('data-part-view="whole" aria-pressed="true"'));
+  assert.equal(top.split("<canvas ").length-1,2);
+  location.hash="#"+x.id+"/pair/w/m-001";
+  assert(ui.comparison(x).includes('data-sex="w" aria-pressed="true"'));
+ }
+}
+console.log("PASS side first, explicit top view and saved individual views");
