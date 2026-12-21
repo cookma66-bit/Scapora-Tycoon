@@ -73,7 +73,117 @@ function tint(image,side,recipe){
 }
 // Fixed landmarks in the unscaled transparent master. Coordinates are local to the row.
 const eyes={danio:[[81,140,17],[68,138,17]],molly:[[93,127,17],[79,123,17]],cory:[[125,171,18],[103,169,18]],honey:[[99,125,19],[88,128,19]],cray:[[326,115,16]]};
+// Neocaridina plates face right. Apply the pigment before scaling.
+function shrimp(image,side,c){
+ const {width:w,height:h,data:d}=image;
+ const female=side==="w",eye=female?340:343,ey=female?84:85;
+ const b=rgb(c.body),m=rgb(c.mark),style=c.pattern;
+ if(style==="wild")return image;
+ const line=style==="stripe",rili=style==="rili"||style==="blueRili";
+ for(let x=0;x<w;x++){
+  let top=0;
+  if(line)while(top<h&&d[(top*w+x)*4+3]<120)top++;
+  for(let y=0;y<h;y++){
+   const p=(y*w+x)*4;
+   if(!d[p+3]||x>400||(x-eye)**2+(y-ey)**2<63)continue;
+   const v=d[p]*.3+d[p+1]*.6+d[p+2]*.1;
+   let ink=c.opacity*(female?1:.91),mark=0;
+   if(rili){
+    const t=x+(y-104)*.32+noise(x/7,y/7,7)*7;
+    const window=smooth((t-131)/12)*smooth((244-t)/13);
+    if(style==="blueRili")mark=window;
+    ink*=1-window*(style==="blueRili"?.31:.98);
+   }
+   if(style==="fire")ink*=.12+.88*marble(x*4,y*5,35);
+   if(line&&x>59&&x<320)mark=.97*smooth((12-(y-top))/5);
+   ink*=(1-.62*smooth((y-142)/32))*(1-smooth((x-349)/49));
+   const light=.05+(v/174)**1.39,glint=Math.max(0,v-166)*1.57;
+   for(let k=0;k<3;k++){
+    const a=b[k]+(m[k]-b[k])*mark;
+    d[p+k]=d[p+k]*(1-ink)+ink*(a*light+glint);
+   }
+  }
+ }
+ return image;
+}
+// The tetra and rasbora masks follow the existing plate's colour channels.
+function school(image,model,c){
+ const {width:w,height:h,data:d}=image;
+ if(c.pattern==="original")return image;
+ const key=c.pattern,b=rgb(c.body),f=rgb(c.fin),m=rgb(c.mark),e=rgb(c.eye);
+ const ras=model==="harlequin",cx=ras?83:72,cy=ras?151:161;
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3])continue;
+  const r=d[p],g=d[p+1],a=d[p+2],v=.29*r+.59*g+.12*a;
+  const eye=(x-cx)**2+(y-cy)**2<17**2;
+  if(eye&&((ras&&(x-cx)**2+(y-cy)**2<105)||key==="diamond"||key==="gold"&&model==="neon"))continue;
+  const fin=smooth((x-409)/48)+smooth((94-y)/36)+smooth((y-210)/36);
+  const dark=smooth((110-v)/72);
+  const red=smooth((r-Math.max(g,a)-18)/85);
+  const stripe=smooth((a-r-12)/64);
+  const fleck=key==="diamond"&&y<161&&x<365?hash(x>>2,y>>2,41):0;
+  const shine=Math.max(0,v-185)*1.45;
+  for(let k=0;k<3;k++){
+   let col;
+   if(eye&&!ras)col=e[k]*(.8+v/320)+shine;
+   else if(ras){
+    const pigment=key==="black"?smooth((x-59)/48)*(1-sat(fin)):0;
+    const shade=key==="gold"?.66+v/391:.22+v/165;
+    col=(b[k]+(f[k]-b[k])*sat(fin))*shade;
+    col+=(m[k]-col)*Math.max(dark*smooth((x-195)/45),pigment*.42);
+    col+=shine+Math.max(0,v-144)*.44;
+   }else if(key==="diamond"){
+    const sheen=smooth((x-36)/55)*smooth((157-y)/25)*smooth((v-38)/68);
+    col=d[p+k]+(f[k]-d[p+k])*sheen*(.36+.63*fleck)+fleck*sheen*55;
+   }else{
+    col=b[k]+(f[k]-b[k])*stripe;
+    col+=(m[k]-col)*red;
+    col=col*(.66+v/406)+shine;
+    col+=(d[p+k]-col)*sat(fin)*.63;
+   }
+   d[p+k]=col;
+  }
+ }
+ return image;
+}
+function ramirezi(image,side,c){
+ const {width:w,height:h,data:d}=image;
+ const female=side==="w",cx=female?123:95,cy=female?255:253;
+ const b=rgb(c.body),f=rgb(c.fin),m=rgb(c.mark),eye=rgb(c.eye);
+ const wild=c.pattern==="wild",blue=c.pattern==="electric",black=c.pattern==="black";
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+  if(!d[p+3])continue;
+  const v=d[p],u=x-cx,t=y-cy,dist=u*u+t*t;
+  if(dist<30*30){
+   if(dist>148&&v>50&&v<207)for(let k=0;k<3;k++)d[p+k]=eye[k]*(.39+v/252)+Math.max(0,v-151);
+   continue;
+  }
+  const fl=sat(smooth((x-467)/91)+smooth((148-y)/39)+smooth((y-(female?367:348))/52));
+  const cheek=smooth((u-75)/200);
+  const belly=female&&wild?smooth(1.25-((u-144)/112)**2-((t-81)/69)**2):0;
+  const bar=smooth((31-Math.abs(u+.29*t))/15);
+  const spot=smooth((1-((u-194)/39)**2-((t+41)/53)**2)*2.8);
+  const ink=wild?Math.max(bar,spot,smooth((142-y)/39)*smooth((221-x)/36))*.95:0;
+  const speck=smooth((v-201)/37)*smooth((u-47)/70)*(black?.57:1);
+  const light=(v/176)**1.85;
+  const flash=Math.max(0,v-213)*1.25;
+  const orange=blue?smooth((149-u)/116)*smooth((-t-13)/65):0;
+  for(let k=0;k<3;k++){
+   let col=b[k];
+   if(wild)col+=([85,154,166][k]-col)*cheek;
+   col+=(f[k]-col)*fl;
+   col+=(m[k]-col)*ink;
+   col+=([255,112,148][k]-col)*belly;
+   col+=([255,143,44][k]-col)*orange;
+   col+=([108,232,255][k]-col)*speck*(wild||blue||black?1:.24);
+   d[p+k]=light*col+flash;
+  }
+ }
+ return image;
+}
 function colorView(image,model,side,c){
+ if(model==="ramirezi")return ramirezi(image,side,c);
+ if(model==="neon"||model==="cardinal"||model==="harlequin")return school(image,model,c);
  const {width:w,height:h,data:d}=image;
  const b=rgb(c.body),f=rgb(c.fin),m=rgb(c.mark),e=rgb(c.eye),female=side==="w",seed=female?591:218;
  const eye=eyes[model]?.[Number(female)]||[-60,-60,1];
@@ -158,5 +268,5 @@ function colorView(image,model,side,c){
  }
  return image;
 }
-root.ScaporaPigment=Object.freeze({tint,colorView});
+root.ScaporaPigment=Object.freeze({tint,colorView,shrimp});
 })(typeof globalThis!=="undefined"?globalThis:this);

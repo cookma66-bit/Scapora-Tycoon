@@ -100,6 +100,11 @@ function smallSpecies(v,side,m,img){
  const cv=raster11(480,220),ctx=cv.getContext("2d",{willReadFrequently:true});
  ctx.drawImage(img,0,(v.row+side)*220,480,220,0,0,480,220);
  const name=m.name;
+ if(v.sheet==="guppies-shrimp"&&v.row===2&&m.pigment){
+  const pixels=ctx.getImageData(0,0,480,220);
+  ctx.putImageData(ScaporaPigment.shrimp(pixels,side?"w":"m",m.pigment),0,0);
+  return cv;
+ }
  if(["Transparent","Wild","Crystal Black"].includes(name))return cv;
  const id=v.sheet+"/"+v.row,shrimp=id==="guppies-shrimp/2",bee=id==="guppies-shrimp/4";
  const data=ctx.getImageData(0,0,480,220),d=data.data;
@@ -148,7 +153,7 @@ function source(sheet,url){
  return sheets.get(sheet);
 }
 async function draw(canvas,v,sex,m,url){
- const side=Number(sex==="w"),key=[v.sheet,v.row,side,m.name].join(":");
+ const side=Number(sex==="w"),key=JSON.stringify([v.sheet,v.row,side,m.name,m.pigment,m.swatches]);
  try{
   let bitmap=painted.get(key);
   if(!bitmap){

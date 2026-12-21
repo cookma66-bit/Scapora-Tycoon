@@ -3,7 +3,7 @@
 Eigenständiges Projektverzeichnis, vorläufig im bestehenden Tycoon-Repository gehostet. Es enthält keine Änderungen an Tycoon-Spielwerten oder Android-Dateien.
 
 ## Komponenten
-- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 9).
+- public/species/v1/catalog.json: öffentliche, lesende JSON-Schnittstelle (Schema 1, Revision 10).
 - public/shared/species-client.js: Validierung, Suche, Cache und Synchronisation; in beliebige WebViews übernehmbar.
 - public/atlas/: eigenständiger Atlas.
 - integrations/tycoon-map.json: stabiler Schlüsselabgleich; noch keine aktive Integration.
@@ -84,3 +84,9 @@ Dynamische Einfärbung ist die feste Projektentscheidung für neue Farbvarianten
 Neun zusätzliche Profile verwenden dynamische Farben. Beim Zebrabärbling, Molly, Metallpanzerwels und Honiggurami lassen sich beide Geschlechter in jeder dieser Farben nebeneinander oder im Kopfzoom betrachten. Bei vier Schneckenprofilen und dem Zwergflusskrebs gibt es eine gemeinsame Ansicht je Farbform.
 
 Die 37 Profile enthalten 100 sichtbare Einträge. Die alte Zuordnung Dunkelbraun beim Halbgebänderten Dornauge bleibt für existierende Spielstände lesbar. Das Profil verweist auf das Braune Dornauge. Die Android-Vorschau de.ceoka.scapora.atlas.preview060 lässt sich separat installieren und hat eine eigene Merkliste.
+
+## Atlas 0.7.0 · Katalogrevision 10
+
+Die 37 Profile enthalten 120 sichtbare Farbformen. Bei Neocaridina stehen 18 Formen mit getrennten Körperansichten für beide Geschlechter zur Wahl. Die Suche findet auch Handelsnamen wie Black Rose. Neonsalmler, Roter Neon und Keilfleckbärbling nutzen ihre bisherigen transparenten Vorlagen. Beim Schmetterlingsbuntbarsch lassen sich vier Varianten nebeneinander nach Geschlecht vergleichen. Alle Farben und Muster werden lokal berechnet.
+
+Android verwendet dieselben Daten. Die Vorschau de.ceoka.scapora.atlas.preview070 verwaltet ihre Merkliste separat.

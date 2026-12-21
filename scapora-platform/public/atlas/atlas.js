@@ -16,13 +16,14 @@ if(data?.revision<3)data=null;
 function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const stateName=x=>({draft:"Entwurf",partial:"Teilweise geprüft",verified:"Geprüft"})[x.review.status];
 const active=()=>data?.species.find(x=>x.id===location.hash.slice(1).split("/")[0]);
-const paired=x=>!!(x?.colorView||x?.morphs?.[0]?.pair);
-const singleView=x=>x?.colorView?.paired===false;
+const template=ScaporaSpecies.colorView;
+const paired=x=>!!(template(x)||x?.morphs?.[0]?.pair);
+const singleView=x=>template(x)?.paired===false;
 function pairImage(x,m,sex,zoom=false,lazy=false){
- const p=x.colorView||x.pigmentation||m.pair,half=p.rect?.[2]||p.width/2,row=p.rect?.[3]||p.rowHeight,left=sex==="m"?0:half;
+ const p=template(x)||x.pigmentation||m.pair,half=p.rect?.[2]||p.width/2,row=p.rect?.[3]||p.rowHeight,left=sex==="m"?0:half;
  const w=zoom?half*.43:half,h=zoom?row*.72:row,top=zoom?(p.top||0)+row*.11:p.top;
  const label=[x.name,m.name,...(singleView(x)?[]:[sexes[sex]]),zoom?"Kopfausschnitt":"Ganzansicht"].join(" · ");
- if(x.colorView||x.pigmentation){
+ if(template(x)||x.pigmentation){
   const scale=lazy?.42:1;
   return '<span class="sprite wide" style="--ratio:'+w+'/'+h+'"><canvas role="img" aria-label="'+esc(label)+'" width="'+Math.round(w*scale)+'" height="'+Math.round(h*scale)+'" data-species="'+x.id+'" data-side="'+sex+'" data-color="'+m.id+'" data-zoom="'+Number(zoom)+'"></canvas></span>';
  }
@@ -41,7 +42,7 @@ function comparison(x){
  const controls=Object.entries(sexes).map(([k,label])=>'<button data-sex="'+k+'" aria-pressed="'+(k===sex)+'">'+label+'</button>').join("");
  const choices=x.morphs.map(m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.name)+'</button>').join("");
  return '<div class="stage pairStage">'+(single?'':'<div class="choices" role="group" aria-label="Geschlechter vergleichen">'+controls+'</div>')+'<div class="portraits '+(zoom?'heads':'whole')+'">'+images+'</div>'+(single?'':mode)+
- '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.colorNote||morph.pair?.note)+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait.credit)+(x.colorView||x.pigmentation?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
+ '<div class="caption" aria-live="polite">'+esc(morph.name)+'</div><p class="colorNote">'+esc(morph.colorNote||morph.pair?.note)+'</p><div class="credit">'+esc(morph.pair?.credit||x.portrait.credit)+(template(x)||x.pigmentation?" · Dynamisch eingefärbt":"")+' · Ausgewachsene Tiere</div></div>'+
  '<div class="variants pairChoices"><div class="bar"><h2>Farbformen</h2><small>'+x.morphs.length+' Varianten</small></div><div class="paint" role="group" aria-label="Farbformen">'+choices+'</div></div>'+
  (single?'':'<aside class="sexGuide"><h2>Woran erkenne ich das Geschlecht?</h2><p>'+esc(x.facts.sexDifferences.value)+'</p></aside>');
 }
@@ -65,8 +66,8 @@ function paint(root){
  for(const canvas of root.querySelectorAll("canvas[data-species]")){
   const {species,form,side,color}=canvas.dataset,x=data.species.find(s=>s.id===species);
   const m=x.morphs.find(m=>m.id===color);
-  if(x.colorView||x.pigmentation){
-   const p=x.colorView||x.pigmentation;
+  if(template(x)||x.pigmentation){
+   const p=template(x)||x.pigmentation;
    AtlasColors.drawPair(canvas,p,side,m,artURL(p.sheet));continue;
   }
   const v=x.illustration.views.find(v=>v.id===form);
@@ -103,7 +104,7 @@ function gallery(x){
   return '<button class="portrait" data-portrait="'+(compare?k:"both")+'" aria-label="'+(compare?sexes[k]+' einzeln anzeigen':'Männchen und Weibchen vergleichen')+'">'+sprite(view,k,x,false,morph)+'<span>'+(compare?sexes[k]:'Beide vergleichen')+'</span></button>';
  }).join("");
  const choices=x.morphs.map(m=>'<button data-morph="'+m.id+'" aria-pressed="'+(m.id===morph.id)+'">'+sample(m)+esc(m.name)+'</button>').join("");
- const stage='<div class="stage"><div class="choices" role="group" aria-label="Ansicht">'+controls+'</div><div class="portraits">'+figures+'</div><div class="caption" aria-live="polite">'+esc([view.name,morph.name].filter(Boolean).join(" · "))+'</div><div class="credit">KI-Illustration · Farben und Muster beispielhaft</div></div>'+
+ const stage='<div class="stage"><div class="choices" role="group" aria-label="Ansicht">'+controls+'</div><div class="portraits">'+figures+'</div><div class="caption" aria-live="polite">'+esc([view.name,morph.name].filter(Boolean).join(" · "))+'</div>'+(morph.colorNote?'<p class="colorNote" aria-live="polite">'+esc(morph.colorNote)+'</p>':'')+'<div class="credit">KI-Illustration · Farben und Muster beispielhaft</div></div>'+
  '<div class="variants"><div class="bar"><h2>Farbvarianten</h2><small>'+x.morphs.length+' '+(x.morphs.length===1?"Variante":"Varianten")+'</small></div><div class="paint" role="group" aria-label="Farbvarianten">'+choices+'</div></div>';
  if(views.length===1)return stage;
  const buttons=views.map(v=>'<button data-form="'+v.id+'" aria-pressed="'+(v===view)+'" aria-label="'+esc(v.name)+'">'+sprite(v,sex==="w"?"w":"m",x,true,morph)+'<span class="label">'+esc(v.name)+'</span></button>').join("");

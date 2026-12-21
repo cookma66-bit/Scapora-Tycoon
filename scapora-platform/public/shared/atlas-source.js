@@ -13,7 +13,7 @@
   const x=catalog.species.find(s=>s.id===id);
   if(!x)return null;
   return {id:x.id,name:x.name,aliases:x.aliases,scientificName:x.scientificName,category:x.category,
-   morphs:x.morphs,illustration:x.illustration||null,portrait:x.portrait||null,colorView:x.colorView||null,pigmentation:x.pigmentation||null,screening:x.screening||null,status:x.review.status,
+   morphs:x.morphs,illustration:x.illustration||null,portrait:x.portrait||null,colorView:root.ScaporaSpecies.colorView(x)||null,pigmentation:x.pigmentation||null,screening:x.screening||null,status:x.review.status,
    url:"https://ceoka.de/apps/scapora-atlas/#"+x.id,
    planningCare:x.review.status==="verified"?x.care:null};
  }

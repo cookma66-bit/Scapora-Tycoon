@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 9,
+  "revision": 10,
   "updatedAt": "2026-12-21",
   "language": "de",
   "species": [
@@ -161,21 +161,45 @@
           "name": "Red Sakura",
           "swatches": [
             "#e33430"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Die rote Deckfarbe zieht sich fast durchgehend über den Körper.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#e43125",
+            "mark": "#c4bab0",
+            "opacity": 0.96
+          }
         },
         {
           "id": "m-002",
           "name": "Blue Dream",
           "swatches": [
             "#2253c9"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Sattes Dunkelblau überzieht Kopf, Hinterleib und Schwanzfächer.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#124eb8",
+            "mark": "#c4bab0",
+            "opacity": 0.92
+          }
         },
         {
           "id": "m-003",
           "name": "Wild",
           "swatches": [
             "#978860"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Der durchscheinende Körper zeigt feine bräunliche Sprenkel und Linien.",
+          "pigment": {
+            "pattern": "wild",
+            "body": "#978860",
+            "mark": "#c4bab0",
+            "opacity": 0
+          }
         },
         {
           "id": "m-004",
@@ -184,28 +208,63 @@
             "#d63231",
             "#c4bab0",
             "#d63231"
-          ]
+          ],
+          "aliases": [
+            "Red Rili",
+            "Rot Rili"
+          ],
+          "colorNote": "Bei Red Rili bleibt zwischen dem roten Kopf und dem roten Hinterleib ein durchsichtiges Fenster.",
+          "pigment": {
+            "pattern": "rili",
+            "body": "#e82821",
+            "mark": "#c4bab0",
+            "opacity": 0.95
+          }
         },
         {
           "id": "m-005",
           "name": "Yellow Fire",
           "swatches": [
             "#ffd232"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Die Körperfarbe reicht von Zitronengelb bis zu einem warmen Goldgelb.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#ffca11",
+            "mark": "#c4bab0",
+            "opacity": 0.84
+          }
         },
         {
           "id": "m-006",
           "name": "Orange Sakura",
           "swatches": [
             "#fa7923"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Der Körper ist nahezu deckend orange.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#ff7111",
+            "mark": "#c4bab0",
+            "opacity": 0.96
+          }
         },
         {
           "id": "m-007",
           "name": "Blue Jelly",
           "swatches": [
             "#75cbef"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Die hellblaue Färbung lässt die inneren Strukturen durchscheinen.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#53caef",
+            "mark": "#c4bab0",
+            "opacity": 0.55
+          }
         },
         {
           "id": "m-008",
@@ -214,7 +273,194 @@
             "#222e42",
             "#c4bab0",
             "#222e42"
-          ]
+          ],
+          "aliases": [
+            "Black Rili"
+          ],
+          "colorNote": "Dunkle Farbfelder rahmen die durchscheinende Körpermitte ein.",
+          "pigment": {
+            "pattern": "rili",
+            "body": "#142033",
+            "mark": "#c4bab0",
+            "opacity": 0.97
+          }
+        },
+        {
+          "id": "m-009",
+          "name": "Red Fire",
+          "swatches": [
+            "#ea3827"
+          ],
+          "aliases": [
+            "Red Cherry",
+            "Cherry Shrimp"
+          ],
+          "colorNote": "Durch die rote Sprenkelung bleiben helle, durchscheinende Bereiche sichtbar.",
+          "pigment": {
+            "pattern": "fire",
+            "body": "#ea3827",
+            "mark": "#c4bab0",
+            "opacity": 0.76
+          }
+        },
+        {
+          "id": "m-010",
+          "name": "Bloody Mary",
+          "swatches": [
+            "#af071b"
+          ],
+          "aliases": [],
+          "colorNote": "Ein tiefes Kirschrot mit leicht durchscheinenden Rändern prägt diese Farbform.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#af071b",
+            "mark": "#c4bab0",
+            "opacity": 0.94
+          }
+        },
+        {
+          "id": "m-011",
+          "name": "Green Jade",
+          "swatches": [
+            "#147644"
+          ],
+          "aliases": [
+            "Grüne Jade"
+          ],
+          "colorNote": "Das Grün kann von einem hellen Blattgrün bis zu einem dunklen Jadegrün reichen.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#147644",
+            "mark": "#c4bab0",
+            "opacity": 0.93
+          }
+        },
+        {
+          "id": "m-012",
+          "name": "Schoko Sakura",
+          "swatches": [
+            "#66331e"
+          ],
+          "aliases": [
+            "Chocolate",
+            "Chocolate Sakura",
+            "Schokolade"
+          ],
+          "colorNote": "Der Panzer zeigt warme Schokoladentöne.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#66331e",
+            "mark": "#c4bab0",
+            "opacity": 0.94
+          }
+        },
+        {
+          "id": "m-013",
+          "name": "Black Sakura",
+          "swatches": [
+            "#19171c"
+          ],
+          "aliases": [
+            "Black Rose"
+          ],
+          "colorNote": "Der Körper erscheint fast durchgehend schwarz. Helle Reflexe bleiben auf dem Panzer sichtbar.",
+          "pigment": {
+            "pattern": "solid",
+            "body": "#19171c",
+            "mark": "#c4bab0",
+            "opacity": 0.98
+          }
+        },
+        {
+          "id": "m-014",
+          "name": "Orange Rili",
+          "swatches": [
+            "#ff7012",
+            "#c4bab0",
+            "#ff7012"
+          ],
+          "aliases": [],
+          "colorNote": "Kopf und Schwanz tragen Orange. Dazwischen liegt ein helles, transparentes Fenster.",
+          "pigment": {
+            "pattern": "rili",
+            "body": "#ff7012",
+            "mark": "#c4bab0",
+            "opacity": 0.96
+          }
+        },
+        {
+          "id": "m-015",
+          "name": "Yellow Rili",
+          "swatches": [
+            "#ffd400",
+            "#c4bab0",
+            "#ffd400"
+          ],
+          "aliases": [
+            "Gelbe Rili"
+          ],
+          "colorNote": "Transparente Flächen unterbrechen das Gelb. Lage und Größe variieren von Tier zu Tier.",
+          "pigment": {
+            "pattern": "rili",
+            "body": "#ffd400",
+            "mark": "#c4bab0",
+            "opacity": 0.91
+          }
+        },
+        {
+          "id": "m-016",
+          "name": "Blue Carbon Rili",
+          "swatches": [
+            "#101d33",
+            "#57bcf6",
+            "#101d33"
+          ],
+          "aliases": [
+            "Blue Black Rili",
+            "Blue/Black Rili"
+          ],
+          "colorNote": "Zwischen den dunklen Farbfeldern schimmert die Körpermitte blau.",
+          "pigment": {
+            "pattern": "blueRili",
+            "body": "#101d33",
+            "mark": "#57bcf6",
+            "opacity": 0.98
+          }
+        },
+        {
+          "id": "m-017",
+          "name": "Orange Fire",
+          "swatches": [
+            "#ff8321"
+          ],
+          "aliases": [],
+          "colorNote": "Die orangefarbene Zeichnung ist stellenweise durchscheinend und weniger dicht als bei Orange Sakura.",
+          "pigment": {
+            "pattern": "fire",
+            "body": "#ff8321",
+            "mark": "#c4bab0",
+            "opacity": 0.71
+          }
+        },
+        {
+          "id": "m-018",
+          "name": "Yellow Fire Neon",
+          "swatches": [
+            "#fbc00c",
+            "#fff89e"
+          ],
+          "aliases": [
+            "Yellow Neon",
+            "Neon Yellow",
+            "Yellow Fire Rückenstrich"
+          ],
+          "colorNote": "Ein breiter, hellgelber Streifen folgt der Rückenlinie.",
+          "pigment": {
+            "pattern": "stripe",
+            "body": "#fbc00c",
+            "mark": "#fff89e",
+            "opacity": 0.91
+          }
         }
       ],
       "description": "Red Sakura und Blue Dream sind Zuchtformen derselben Art. Hältst du verschiedene Farblinien zusammen, kann ein Teil der Nachkommen wieder die unauffällige Wildfärbung zeigen.",
@@ -261,6 +507,21 @@
             "url": "https://www.wirbellosen-aquarium.de/garnelen/arten/neocaridina/orange-sakura-garnele/",
             "title": "Wirbellosen Aquarium · Orange Sakura",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Garnelenhaus · Farbschläge von Neocaridina davidi",
+            "url": "https://www.garnelenhaus.de/wiki/neocaridina-davidi-farbschlaege-kurz-erklaert",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Farbvarianten im Vergleich",
+            "url": "https://www.garnelenhaus.de/wiki/artendatenbank/garnelen/?sFilterTags=Neocaridina+davidi",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Garnelenhaus · Yellow Fire Neon",
+            "url": "https://www.garnelenhaus.de/wiki/neocaridina-davidi-var-yellow-fire-neon",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -920,7 +1181,82 @@
           "swatches": [
             "#137dfe",
             "#ef3930"
-          ]
+          ],
+          "aliases": [
+            "Wildfarbe"
+          ],
+          "colorNote": "Das Leuchtband zieht sich über die Flanke. Das kräftige Rot beginnt erst in der hinteren Körperhälfte.",
+          "pigment": {
+            "pattern": "original",
+            "body": "#b0bec3",
+            "fin": "#00bfff",
+            "mark": "#e82523",
+            "eye": "#171511"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Goldneon",
+          "swatches": [
+            "#e8cb86",
+            "#a9ebed",
+            "#ed915e"
+          ],
+          "aliases": [
+            "Golden Neon",
+            "Gold Neon",
+            "Goldener Neonsalmler"
+          ],
+          "colorNote": "Die helle, goldbeige Zuchtform zeigt ein zartes Leuchtband. Das Rot am Schwanz kann sehr blass ausfallen.",
+          "pigment": {
+            "pattern": "gold",
+            "body": "#e8cb86",
+            "fin": "#a9ebed",
+            "mark": "#ed915e",
+            "eye": "#261b17"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Diamantneon",
+          "swatches": [
+            "#bdcbd3",
+            "#e3fcff",
+            "#eb302b"
+          ],
+          "aliases": [
+            "Diamond Head",
+            "Diamond Neon",
+            "Diamant-Neonsalmler"
+          ],
+          "colorNote": "Am Kopf und auf dem Rücken fallen helle, stark reflektierende Schuppen auf. Die hintere Flanke bleibt rot.",
+          "pigment": {
+            "pattern": "diamond",
+            "body": "#bdcbd3",
+            "fin": "#e3fcff",
+            "mark": "#eb302b",
+            "eye": "#1a1617"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Albino-Neon",
+          "swatches": [
+            "#f7d8c6",
+            "#d5effd",
+            "#ed725c"
+          ],
+          "aliases": [
+            "Albino Neon Tetra"
+          ],
+          "colorNote": "Die Augen erscheinen rötlich. Auf dem hellen Körper hebt sich das rote Band am Schwanz ab.",
+          "pigment": {
+            "pattern": "albino",
+            "body": "#f7d8c6",
+            "fin": "#d5effd",
+            "mark": "#ed725c",
+            "eye": "#c72244"
+          }
         }
       ],
       "description": "Beim Neonsalmler leuchtet vor allem die hintere Körperhälfte rot. Beim Roten Neon reicht das Rot deutlich weiter nach vorn.",
@@ -953,7 +1289,7 @@
           {
             "title": "Seriously Fish · Paracheirodon innesi",
             "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://www.aquarium-guide.de/neonsalmler_print.htm",
@@ -1030,7 +1366,8 @@
           "https://www.seriouslyfish.com/species/paracheirodon-innesi",
           "https://www.aquarium-guide.de/neonsalmler_print.htm"
         ]
-      }
+      },
+      "colorModel": "neon"
     },
     {
       "id": "sc-0008",
@@ -4707,7 +5044,38 @@
           "swatches": [
             "#137adf",
             "#ee2337"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Das rote Band reicht vom Kiemendeckel bis zum Schwanz. Darüber verläuft das blaue Leuchtband.",
+          "pigment": {
+            "pattern": "original",
+            "body": "#afc1ba",
+            "fin": "#1fbcf6",
+            "mark": "#db2120",
+            "eye": "#1a1414"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Goldener Roter Neon",
+          "swatches": [
+            "#ebc274",
+            "#bcf1ef",
+            "#f03d30"
+          ],
+          "aliases": [
+            "Gold Cardinal",
+            "Roter Neon Gold",
+            "Goldener Kardinaltetra"
+          ],
+          "colorNote": "Bei dieser Goldzuchtform bleibt das lange rote Band deutlich sichtbar. Das Blau wirkt heller und die Augen sind rötlich.",
+          "pigment": {
+            "pattern": "gold",
+            "body": "#ebc274",
+            "fin": "#bcf1ef",
+            "mark": "#f03d30",
+            "eye": "#b61c34"
+          }
         }
       ],
       "description": "Der rote Streifen reicht vom Schwanz weit nach vorn unter das leuchtende Blau. Beim ähnlichen Neonsalmler bleibt die vordere Bauchpartie weitgehend silbrig.",
@@ -4746,6 +5114,16 @@
             "url": "https://www.aquarium-guide.de/t_sal_roter_neon.htm",
             "title": "Aquarium Guide · Roter Neon",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Goldener Roter Neon",
+            "url": "https://www.aquariumglaser.de/fischarchiv/paracheirodon-axelrodi-gold/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Practical Fishkeeping · Goldener Roter Neon",
+            "url": "https://www.practicalfishkeeping.co.uk/fishkeeping-news/breeder-produces-gold-cardinal-tetras/",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -4817,7 +5195,8 @@
           "https://www.seriouslyfish.com/species/paracheirodon-axelrodi",
           "https://www.aquarium-guide.de/t_sal_roter_neon.htm"
         ]
-      }
+      },
+      "colorModel": "cardinal"
     },
     {
       "id": "sc-0028",
@@ -5238,7 +5617,80 @@
           "swatches": [
             "#d88656",
             "#222631"
-          ]
+          ],
+          "aliases": [],
+          "colorNote": "Der schwarze Keil ist in der Körpermitte am breitesten und läuft am Schwanzstiel spitz zu.",
+          "pigment": {
+            "pattern": "original",
+            "body": "#e78648",
+            "fin": "#ed9562",
+            "mark": "#191923",
+            "eye": "#231e18"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Schwarz",
+          "swatches": [
+            "#342941",
+            "#d47a54",
+            "#191628"
+          ],
+          "aliases": [
+            "Black Harlequin",
+            "Purple",
+            "Schwarzer Keilfleckbärbling"
+          ],
+          "colorNote": "Die dunkle Zeichnung bedeckt einen großen Teil der Flanke. Die Grenze zum Keil ist nur noch schwach zu erkennen.",
+          "pigment": {
+            "pattern": "black",
+            "body": "#342941",
+            "fin": "#d47a54",
+            "mark": "#191628",
+            "eye": "#161316"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Gold",
+          "swatches": [
+            "#ffcf70",
+            "#ffac69",
+            "#da944c"
+          ],
+          "aliases": [
+            "Goldener Keilfleckbärbling",
+            "Golden Harlequin"
+          ],
+          "colorNote": "Der Körper ist hellgolden. Der dunkle Keil ist bei dieser hellen Zuchtform stark abgeschwächt.",
+          "pigment": {
+            "pattern": "gold",
+            "body": "#ffcf70",
+            "fin": "#ffac69",
+            "mark": "#da944c",
+            "eye": "#171619"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Blau",
+          "swatches": [
+            "#45629c",
+            "#dc6c49",
+            "#1d2846"
+          ],
+          "aliases": [
+            "Blue Harlequin",
+            "Blauer Keilfleckbärbling"
+          ],
+          "colorNote": "Ein bläulicher Schimmer liegt über den Flanken. Die Flossen setzen dazu kupferfarbene Akzente.",
+          "pigment": {
+            "pattern": "blue",
+            "body": "#45629c",
+            "fin": "#dc6c49",
+            "mark": "#1d2846",
+            "eye": "#19181a"
+          }
         }
       ],
       "description": "Ein dunkler Keil zieht sich über die hintere Flanke zum Schwanzstiel. Besonders gut lässt sich das Balzverhalten unter breiten Blättern beobachten.",
@@ -5271,7 +5723,7 @@
           {
             "title": "Seriously Fish · Trigonostigma heteromorpha",
             "url": "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
-            "checkedAt": "2026-12-19"
+            "checkedAt": "2026-12-21"
           },
           {
             "url": "https://aqua-spider.de/baerblinge/keilfleckbaerbling",
@@ -5348,7 +5800,8 @@
           "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
           "https://aqua-spider.de/baerblinge/keilfleckbaerbling"
         ]
-      }
+      },
+      "colorModel": "harlequin"
     },
     {
       "id": "sc-0032",
@@ -5504,7 +5957,82 @@
             "#ecbf4f",
             "#3ba8cc",
             "#22202c"
-          ]
+          ],
+          "aliases": [
+            "German Blue Ram",
+            "Wildform"
+          ],
+          "colorNote": "Ein dunkler Streifen durch das Auge und ein Fleck auf der Flanke heben sich vom goldgelben Vorderkörper ab. Bei vielen Weibchen schimmert der Bauch rosa.",
+          "pigment": {
+            "pattern": "wild",
+            "body": "#ffb93d",
+            "fin": "#d69a65",
+            "mark": "#151b28",
+            "eye": "#e63122"
+          }
+        },
+        {
+          "id": "m-002",
+          "name": "Gold",
+          "swatches": [
+            "#ffc65a",
+            "#ff8e43",
+            "#ffe8ad"
+          ],
+          "aliases": [
+            "Gold Ram",
+            "Goldener Schmetterlingsbuntbarsch"
+          ],
+          "colorNote": "Warme Gelb- und Orangetöne dominieren. Augenstreifen und Flankenfleck sind bei dieser Zuchtform stark reduziert.",
+          "pigment": {
+            "pattern": "gold",
+            "body": "#ffc65a",
+            "fin": "#ff8e43",
+            "mark": "#ffe8ad",
+            "eye": "#eb5220"
+          }
+        },
+        {
+          "id": "m-003",
+          "name": "Electric Blue",
+          "swatches": [
+            "#1db9e1",
+            "#2899dc",
+            "#88f6ff"
+          ],
+          "aliases": [
+            "Elektroblau",
+            "Electric Blue Ram"
+          ],
+          "colorNote": "Das leuchtende Türkisblau reicht bis in die Flossen. Die Stirn kann einen warmen Orangeton zeigen.",
+          "pigment": {
+            "pattern": "electric",
+            "body": "#1db9e1",
+            "fin": "#2899dc",
+            "mark": "#88f6ff",
+            "eye": "#ed4425"
+          }
+        },
+        {
+          "id": "m-004",
+          "name": "Schwarz",
+          "swatches": [
+            "#292e3a",
+            "#282735",
+            "#101320"
+          ],
+          "aliases": [
+            "Black Ram",
+            "Schwarzer Schmetterlingsbuntbarsch"
+          ],
+          "colorNote": "Über dem dunklen Körper blitzen einzelne blaue Glanzpunkte auf. Die Geschlechter lassen sich anhand der Farbe allein kaum unterscheiden.",
+          "pigment": {
+            "pattern": "black",
+            "body": "#292e3a",
+            "fin": "#282735",
+            "mark": "#101320",
+            "eye": "#cd4528"
+          }
         }
       ],
       "description": "Bei der Nahrungssuche nimmt der Zwergbuntbarsch feinen Bodengrund auf und sortiert Fressbares heraus. Zur Brutzeit verteidigt das Paar seinen Laichplatz.",
@@ -5543,6 +6071,16 @@
             "url": "https://www.fishkeeper.co.uk/fish/freshwater/cichlids/ram",
             "title": "Maidenhead Aquatics · Südamerikanischer Schmetterlingsbuntbarsch",
             "checkedAt": "2026-12-19"
+          },
+          {
+            "title": "Aquarium Glaser · Electric Blue",
+            "url": "https://www.aquariumglaser.de/fischarchiv/mikrogeophagus_ramirezi_electric_blue__de/",
+            "checkedAt": "2026-12-21"
+          },
+          {
+            "title": "Aquaristik-Lexikon · Zuchtformen und Geschlechter",
+            "url": "https://aquaristik-lexikon.de/blog/schmetterlingsbuntbarsch-lat.-mikrogeophagus-ramirezi",
+            "checkedAt": "2026-12-21"
           }
         ]
       },
@@ -5612,7 +6150,8 @@
           "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/",
           "https://www.fishkeeper.co.uk/fish/freshwater/cichlids/ram"
         ]
-      }
+      },
+      "colorModel": "ramirezi"
     },
     {
       "id": "sc-0034",

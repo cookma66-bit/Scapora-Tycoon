@@ -3,6 +3,15 @@
 "use strict";
 const categories=["fish","shrimp","snail","cray","plant"]; // crab requires coordinated consumer upgrade
 const factKeys=["origin","habitat","lifespan","tankDimensions","groupSize","compatibility","sexDifferences","difficulty","zone","specialNotes"];
+// Resolve approved sheet coordinates locally. Older clients ignore new model IDs.
+const frames={"sc-0008":["danio","fish-pairs",1254,1254,[0,24,627,274],true,["gold","leopard","stripe"]],"sc-0015":["nerite","plates-shells",1254,1254,[627,56,627,340],false,["tiger","zebra"]],"sc-0016":["tylo","plates-shells",1254,1254,[0,420,627,386],false,["foot"]],"sc-0017":["cray","plates-fans",1024,1536,[0,54,1024,410],false,["natural","orange"]],"sc-0018":["molly","fish-pairs",1254,1254,[0,310,627,278],true,["dalm","dust","plain"]],"sc-0021":["cory","fish-pairs",1254,1254,[0,593,627,312],true,["albino","bronze"]],"sc-0022":["honey","fish-pairs",1254,1254,[0,909,627,335],true,["honey","wild"]],"sc-0024":["ram","plates-shells",1254,1254,[627,420,627,386],false,["shell"]],"sc-0025":["horn","plates-shells",1254,1254,[0,840,627,374],false,["band"]],"sc-0007":["neon","plates-schools",1086,1448,[0,45,543,280],false,["albino","diamond","gold","original"]],"sc-0027":["cardinal","plates-schools",1086,1448,[543,45,543,280],false,["gold","original"]],"sc-0031":["harlequin","plates-schools",1086,1448,[0,1118,543,275],false,["black","blue","gold","original"]],"sc-0033":["ramirezi","ramirezi",1536,512,[0,0,768,512],true,["black","electric","gold","wild"]]};
+function colorView(x){
+ if(!x?.colorModel)return x?.colorView;
+ const f=frames[x.id];
+ if(!f||f[0]!==x.colorModel)return;
+ const [model,sheet,width,height,rect,paired]=f;
+ return {model,sheet,width,height,rect:rect.slice(),paired};
+}
 function validate(d){
  if(!d||d.schemaVersion!==1||!Number.isSafeInteger(d.revision)||d.revision<1||!Array.isArray(d.species)||d.species.length>10000)throw Error("Ungültige Katalogversion");
  const ids=new Set();
@@ -38,9 +47,16 @@ function validate(d){
    const sheets={"ancistrus-classic":[1254,1254],"ancistrus-pattern":[1254,1254],"ancistrus-white":[2172,724]};
    if(typeof sheet!=="string"||!Object.hasOwn(sheets,sheet)||width!==sheets[sheet][0]||height!==sheets[sheet][1]||!Number.isSafeInteger(top)||!Number.isSafeInteger(rowHeight)||top<0||rowHeight<1||top+rowHeight>height||!str(note)||!str(credit)||!Array.isArray(sourceUrls)||!sourceUrls.length||!sourceUrls.every(url=>x.review.sources.some(s=>s.url===url)))throw Error("Ungültiges Bildpaar");
   }
-  if(x.colorView!=null){
-   const frames={"sc-0008":["danio","fish-pairs",1254,1254,[0,24,627,274],true,["gold","leopard","stripe"]],"sc-0015":["nerite","plates-shells",1254,1254,[627,56,627,340],false,["tiger","zebra"]],"sc-0016":["tylo","plates-shells",1254,1254,[0,420,627,386],false,["foot"]],"sc-0017":["cray","plates-fans",1024,1536,[0,54,1024,410],false,["natural","orange"]],"sc-0018":["molly","fish-pairs",1254,1254,[0,310,627,278],true,["dalm","dust","plain"]],"sc-0021":["cory","fish-pairs",1254,1254,[0,593,627,312],true,["albino","bronze"]],"sc-0022":["honey","fish-pairs",1254,1254,[0,909,627,335],true,["honey","wild"]],"sc-0024":["ram","plates-shells",1254,1254,[627,420,627,386],false,["shell"]],"sc-0025":["horn","plates-shells",1254,1254,[0,840,627,374],false,["band"]]};
-   const f=frames[x.id],p=x.colorView;
+  if(x.id==="sc-0002"&&x.morphs.some(m=>m.pigment!=null)){
+   for(const m of x.morphs){
+    const c=m.pigment;
+    if(!c||!str(m.colorNote)||!["wild","solid","fire","rili","blueRili","stripe"].includes(c.pattern)||![c.body,c.mark].every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v))||!Number.isFinite(c.opacity)||c.opacity<0||c.opacity>1)throw Error("Ungültige Garnelenfarbe");
+   }
+  }
+  if(x.colorModel!=null&&(!str(x.colorModel,40)||x.colorView!=null||!colorView(x)))throw Error("Unbekanntes Farbmodell");
+  if(x.colorView!=null||x.colorModel!=null){
+   
+   const f=frames[x.id],p=colorView(x);
    if(!f||!x.portrait||pairs.length||x.illustration||!x.morphs.length||p.paired&&!str(x.facts?.sexDifferences?.value)||JSON.stringify([p.model,p.sheet,p.width,p.height,p.rect,p.paired])!==JSON.stringify(f.slice(0,6)))throw Error("Farbvorlage ungültig");
    for(const m of x.morphs){
     const c=m.pigment;
@@ -112,5 +128,5 @@ function screen(catalog,id,tank={}){
  if(tank?.liters>0&&tank.lengthCm>0&&tank.depthCm>0&&tank.heightCm>0&&tank.liters>tank.lengthCm*tank.depthCm*tank.heightCm/1000+1)invalid.push("liters");
  return {state:invalid.length?"invalid":outside.length?"outside":missing.length?"incomplete":"within",missing,outside,invalid,approved:false};
 }
-root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph};
+root.ScaporaSpecies={validate,readCached,refresh,select,screen,matchMorph,colorView};
 })(typeof globalThis!=="undefined"?globalThis:this);
