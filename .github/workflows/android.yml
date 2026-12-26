@@ -65,7 +65,7 @@ jobs:
         with:
           name: scapora-tycoon-apk
           path: dist/*.apk
-          retention-days: 7
+          retention-days: 10
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
